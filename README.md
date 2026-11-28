@@ -166,8 +166,9 @@ cross-references between the arrays, score ranges, reward-table completeness, an
 source-link hosts. It also checks that the counts quoted in this README and in CLAUDE.md
 still match the data.
 
-`--selftest` then breaks the data in memory on purpose — a duplicated ID, an out-of-range
-score, a broken reference — and requires every check to fire. A validator that has only
+`--selftest` then injects 118 sabotages into the data in memory — a duplicated ID, an
+out-of-range score, a broken reference — and requires every one to fire. CI also runs a
+234-case offline suite. A validator that has only
 ever passed cannot tell you the data is sound. It can only tell you it ran.
 
 Research a game through the MediaWiki API. Fandom answers bots with a 403 over HTML, but
@@ -200,20 +201,3 @@ resolution for design study and commentary. Every image's source is recorded in
 their publishers. They are reproduced at 240px only to identify each game beside its
 design commentary. Each one's Wikipedia article and `File:` page are recorded in
 [`covers/SOURCES.md`](covers/SOURCES.md).
-
-## Experience Gained
-
-- Built a 2-job GitHub Actions CI/CD pipeline: a validation gate that blocks the deploy on
-  failure, with SHA-pinned third-party actions and least-privilege job permissions
-- Checked the data with a zero-dependency validator that proves it can fail: a self-check
-  injects 118 sabotages and fails the build unless every one is caught, and every
-  classification tag must quote a verbatim span of the record it labels. Backed by a
-  234-case offline suite and a CI diff gate that fails a PR on any unlogged edit
-- Deployed the 1-file static site to GitHub Pages, triggered only after checks pass
-- Built fail-closed data harvesters over Fandom wikis, Wikipedia, Wikidata and Metacritic: host
-  allowlists, range checks, retry with backoff on 429/5xx, a known-positive guard that refuses an
-  answer holding none of 54 known records, and a harvest that writes nothing if any of 1,027
-  records fails a check. Also an in-page probe that caps results at 12KB, so a 1.4MB
-  Cloudflare-gated guide is never fetched whole
-- Treated docs as code: CI checks that the figures quoted in the README and the agent docs
-  still match the data; the README check caught a real 2-batch drift the day it was added
