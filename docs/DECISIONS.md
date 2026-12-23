@@ -249,6 +249,8 @@ is how Final Fantasy Tactics' Move-Find Item and Propositions were found. Both b
 **Status:** B `rejected — the owner preferred the batch order`. C `rejected — it would leave about
 140 rows unsourced`. **Revisit hook:** none; the pass runs to the end.
 
+**Recipe:** "Sourcing an older row" in `docs/research/README.md`.
+
 **Built:** batch 1, the original nine games (M001–M085), landed on 2026-09-16 as #83–#93. Batch 2, the
 PS1 Squaresoft/Enix catalog and The Witcher 3 (M086–M132, g027–g035), landed on 2026-09-17 as #94–#101. Batch 3,
 the PS1 cult classics (M133–M159, g055–g067), landed on 2026-09-18 as #102–#110. Batch 4, Clair Obscur:

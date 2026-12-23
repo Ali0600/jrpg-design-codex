@@ -100,7 +100,8 @@ None. Dragon Quest V has no minigame rows.
 
 ## Unverified or contradicted
 
-- **A five-place wagon.** The wiki gives the Super Famicom wagon five places; Khronlk gives no number, and the PS2 guide's wagon holds four. The row gives no number [wiki:dragonquest.fandom.com/Dragon Quest V] [gf:59751 §08. MONSTER RECRUITMENT, threetimes v1.0]
+- **A five-place wagon.** The wiki's Dragon Quest V page gives the Super Famicom wagon five places and its Wagon page gives the game's wagon four, naming no release; Khronlk gives no number, and the PS2 guide's wagon holds four. The row gives no number [wiki:dragonquest.fandom.com/Dragon Quest V] [wiki:dragonquest.fandom.com/Wagon] [gf:59751 §08. MONSTER RECRUITMENT, threetimes v1.0]
+- **Where the wagon is sold.** The PS2 guide says Oraclebury, the wiki's Wagon page Fortuna, for 300 gold; no source read says whether those are one town. The row names neither [gf:59751 §08. MONSTER RECRUITMENT, threetimes v1.0] [wiki:dragonquest.fandom.com/Wagon]
 - **Orders.** The wiki says recruits take orders like anyone else; the PS2 guide says a monster ignores commands until its Wisdom reaches 20. The row leaves orders out [wiki:dragonquest.fandom.com/Dragon Quest V] [gf:59751 §08. MONSTER RECRUITMENT, threetimes v1.0]
 - **Very low odds.** M214 said many species join very rarely; Khronlk rates each from very easy to very hard without odds. The row says each has its own chance [gf:46428 §9. Recruitable Monster List, Khronlk vFinal]
 - **A family reshaped.** M215 said the choice reshapes the family you finish with; no source read says what differs beyond the bride. Cut [wiki:dragonquest.fandom.com/Dragon Quest V]

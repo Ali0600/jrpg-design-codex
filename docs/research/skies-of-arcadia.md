@@ -7,7 +7,7 @@ Codex: `Skies of Arcadia` (2000, Dreamcast) · GameFAQs: `/dreamcast/197237-skie
 
 A sources pass (plan section R, batch 6, the popular classics) for Skies of Arcadia's three mechanics rows, M209–M211. It has no
 minigame rows. No new rows; all three are edited in place. The Dreamcast page also files the GameCube's Skies of Arcadia Legends,
-and the walkthrough `pick()` names, Ins1ghtful's, is a Legends guide (it lists a Discovery 89 the Dreamcast lacks), so Kenshin_Leo's
+and the walkthrough `pick()` names, Ins1ghtful's, is a Legends guide (it counts up to a Discovery 89), so Kenshin_Leo's
 Dreamcast crew and discovery guide is the second source for what holds on the original. The Skies of Arcadia Wiki marks which
 discoveries are Legends-only.
 
@@ -17,7 +17,7 @@ discoveries are Legends-only.
 |---|---|---|---|---|---|---|---|
 | 55814 | Guide and Walkthrough | Ins1ghtful | 1.13 | 04/14/2009 | Full Game Guides | 241 | https://gamefaqs.gamespot.com/dreamcast/197237-skies-of-arcadia/faqs/55814 |
 | 9523 | Crew/Discovery Guide | Kenshin_Leo | 1.0 | 12/04/2000 | In-Depth Guides | 32 | https://gamefaqs.gamespot.com/dreamcast/197237-skies-of-arcadia/faqs/9523 |
-| wiki | Discoveries · Sailor's Guild · Crew Members · Crescent Isle · Swashbuckler Rating | — | — | — | skiesofarcadia.fandom.com | — | https://skiesofarcadia.fandom.com/wiki/Discoveries |
+| wiki | Discoveries · Sailor's Guild · Crew Members · Domingo · Crescent Isle · Swashbuckler Rating | — | — | — | skiesofarcadia.fandom.com | — | https://skiesofarcadia.fandom.com/wiki/Discoveries |
 
 Coverage 55814: single page, 241,065 chars, 311 sections; the GameCube guide. Read by `lines()`: 3.1 INTRODUCTION of the
 Swashbuckler rating (4270–4309), Crescent Isle after Piastol (2240–2255) and the opening of 8 CREW (5900–5939). Greps: discovery
@@ -82,10 +82,12 @@ No new rows. The blocks below source the three existing rows, each edited in pla
 ### M209 Discoveries (exploration that literally pays)
 pointers: [wiki:skiesofarcadia.fandom.com/Discoveries] [wiki:skiesofarcadia.fandom.com/Sailor's Guild] [gf:9523 §Introduction, Kenshin_Leo v1.0] [gf:9523 §V. How to find new discoveries ?, Kenshin_Leo v1.0] [gf:55814 §BOSS: SENTINEL, Ins1ghtful v1.13]
 row: M209
-- The Dreamcast release has 64 Discoveries; the GameCube's Legends adds more, numbered up to 89 [gf:9523 §Introduction, Kenshin_Leo v1.0] [wiki:skiesofarcadia.fandom.com/Discoveries] [gf:55814 §2.6 THE THREE SECRETS, Ins1ghtful v1.13]
+- The Dreamcast release has 64 Discoveries by its own guide's count; the wiki disagrees (see Unverified) [gf:9523 §Introduction, Kenshin_Leo v1.0]
+- The GameCube's Legends adds more, numbered up to 89 [wiki:skiesofarcadia.fandom.com/Discoveries] [gf:55814 §2.6 THE THREE SECRETS, Ins1ghtful v1.13]
 - They are found by flying near them, some above or below the clouds, and a compass panics when one is close; guilds sell clues [gf:9523 §V. How to find new discoveries ?, Kenshin_Leo v1.0] [wiki:skiesofarcadia.fandom.com/Discoveries]
 - The information is sold for gold at the Sailors' Guild, which has a branch in every port [wiki:skiesofarcadia.fandom.com/Sailor's Guild] [gf:55814 §BOSS: SENTINEL, Ins1ghtful v1.13]
-- A crewman, Domingo, joins once you have 30 and brings gifts at 50 and for the full log [gf:9523 §V. How to find new discoveries ?, Kenshin_Leo v1.0] [wiki:skiesofarcadia.fandom.com/Crew Members]
+- A crewman, Domingo, joins once you have 30 [gf:9523 §V. How to find new discoveries ?, Kenshin_Leo v1.0] [wiki:skiesofarcadia.fandom.com/Crew Members] [wiki:skiesofarcadia.fandom.com/Domingo]
+- He rewards the log as it fills, and again when it is complete [gf:9523 §V. How to find new discoveries ?, Kenshin_Leo v1.0] [wiki:skiesofarcadia.fandom.com/Domingo]
 
 ### M210 Crew recruitment -> base upgrades
 pointers: [wiki:skiesofarcadia.fandom.com/Crew Members] [wiki:skiesofarcadia.fandom.com/Crescent Isle] [gf:9523 §I. How to recruit the crew members ?, Kenshin_Leo v1.0] [gf:9523 §II. How can I use my crewmembers ?, Kenshin_Leo v1.0] [gf:55814 §8 CREW, Ins1ghtful v1.13] [gf:55814 §BOSS: Piastol, Ins1ghtful v1.13]
@@ -119,7 +121,9 @@ None. Skies of Arcadia has no minigame rows.
 ## Unverified or contradicted
 
 - **A value that decays.** M209 said a discovery's price depends on how well it was hidden and falls the longer it has been findable; no source read says so. Cut, and the notes' advice on decay with it [wiki:skiesofarcadia.fandom.com/Discoveries] [gf:9523 §V. How to find new discoveries ?, Kenshin_Leo v1.0]
-- **Eighty-nine.** M209 counted 89 Discoveries, the GameCube's number; the Dreamcast has 64 [gf:9523 §Introduction, Kenshin_Leo v1.0]
+- **Eighty-nine.** M209 counted 89 Discoveries, the GameCube's number; the Dreamcast guide counts 64 [gf:9523 §Introduction, Kenshin_Leo v1.0]
+- **Sixty-four or sixty-six.** Found on re-reading, 2026-12-24: the wiki lists 66 under "Both Games", the guide's 64 plus Moon Hamachou (88) and Golden Hamachou (89), and keeps 23 for Legends alone. M209 still says 64, on the Dreamcast guide's word [gf:9523 §Introduction, Kenshin_Leo v1.0] [wiki:skiesofarcadia.fandom.com/Discoveries]
+- **A gift at 50.** Found on re-reading, 2026-12-24: only Kenshin_Leo puts a number on Domingo's gifts. The wiki gives stat-boosting seeds, then a White Map, then Domingo's Papers for the complete log, with no thresholds. M209 still says 50, to be cut at its next edit [gf:9523 §V. How to find new discoveries ?, Kenshin_Leo v1.0] [wiki:skiesofarcadia.fandom.com/Domingo]
 - **Domingo the rival.** The wiki notes that once recruited Domingo can no longer make discoveries himself, which implies he makes them before; no guide read says how [wiki:skiesofarcadia.fandom.com/Crew Members]
 - **Shopkeepers who notice.** The wiki says shopkeepers start using Vyse's title at Determined and all do at Respected; no guide read says so. Cut from M211 [wiki:skiesofarcadia.fandom.com/Swashbuckler Rating]
 - **The whole island's mood.** M210 said funding the crew visibly improves the island's mood and appearance; the sources give upgraded services and stock, and a redesign by two crew members. The row says services [wiki:skiesofarcadia.fandom.com/Crescent Isle]

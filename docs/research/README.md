@@ -145,3 +145,61 @@ fingerprint, `get_page_text` / `read_page` on a GameFAQs page (the consent dialo
 | `## Unverified or contradicted` | single-source facts and conflicts, so the next pass doesn't redo them |
 | `## Codex rows` | a paste-ready `js` block, ids as placeholders |
 | `## Codex delta` | the ids assigned after the splice |
+
+## Sourcing an older row (the sources pass)
+
+Rows written before the GameFAQs pilot (2026-09-05) carried no `refs`. The sources pass checks each of
+them against two distinct sources and puts the links in the data, in the batch order
+[`docs/DECISIONS.md`](../DECISIONS.md) records. This lists what is still owed, by game:
+
+```bash
+node --input-type=module -e 'import { readFileSync } from "node:fs";
+import { extractScript, extractData } from "./scripts/validate_codex.mjs";
+const src = extractData(extractScript(readFileSync("JRPG_Design_Codex.html", "utf8")));
+const rows = new Function(src + "; return [...BASE_MECHS, ...MINIGAMES];")();
+const owed = {};
+for (const r of rows) if (!r.refs) (owed[r.game || r.g] ??= []).push(r.id);
+console.log(owed);'
+```
+
+**What is checked.** A mechanic's `name` and `how`; a minigame's `p`, `r` and `rt`. `loop` is derived, so
+it changes only when it restates a wrong `how`. `notes` is design advice and needs no source, unless it
+leans on a claim that was cut.
+
+**The rule, claim by claim.** Two distinct raw sources, both read, or the claim is cut from the row and
+recorded under `## Unverified or contradicted`. When sources disagree the digest keeps both readings, and
+the row follows the two that agree or states neither.
+
+### Per game
+
+1. **Dump the claims**: the rows' text, plus every line `docs/verbs.md` and `docs/lineages.md` quote from them.
+2. **GameFAQs**, by runbook steps 2 and 3 above: the whole listing into `## Triage` in listing order, then
+   the guide `pick()` names, grepped for the rows' own nouns. If the page files another release beside the
+   original, read the pick but take the original's facts from a guide for that release.
+3. **The game's wiki**, through `scripts/wiki_fetch.py`. Where it has no page for a system, the second
+   source is a second GameFAQs author. A page that covers a remaster uses the remaster's names and numbers.
+4. **The digest**: extend the game's existing file, never start a second one. Each row gets a
+   `### M123 <exact row name>` block with `pointers:`, `row: M123` and its facts, **one claim to a bullet**.
+   Two pointers on a bullet that makes three claims can each cover a different one, and the linter counts
+   pointers, not claims (M209 kept a one-source number that way). `## Codex rows` says no new rows. Stamp a new
+   digest with `node scripts/game_rows.mjs --game "<title>" --set digest=<slug> --write`.
+5. **The row**: rewrite it in place, renaming it if the name overclaims, and append two or three `refs`
+   labelled with the page and its source. Then **find every number and name in the finished row on two of the
+   cited pages**. If a span the ledgers quote is gone, re-quote it and run `node scripts/verb_tags.mjs --write`.
+6. **The changelog**: the ids go in today's `CHANGES` entry under `updated`, one entry per local day. A row that
+   entry already names cannot be edited again until the next day.
+7. **The gates**, each read unpiped: `validate_codex.mjs --selftest`, the workflow's `node --test` line,
+   `check_changes.mjs --base origin/main` (it must name exactly the rows you edited) and `digest_lint.mjs`.
+   The `refs` and `digest` counts in CLAUDE.md move with every PR.
+8. **The browser**: every card shows its links as links, and an UPDATED pill.
+
+A game with five or more owed rows gets its own PR; smaller games go two or three to a PR. When a batch
+closes, CLAUDE.md gains one paragraph and the DECISIONS entry's *Built* line gains the batch.
+
+### Traps
+
+- A pointer's section holds 40 characters. A longer heading still parses, reading its tail as the author's
+  name, so cite a guide whose headings fit. Never shorten one, and print it whole before copying it.
+- The boxes of generated questions and answers at the top of some Fandom pages are not the article.
+- `pick()` cannot tell another game's guide on the same page (Yakuza 0's page files thirteen of them).
+- Every flair shares one class, so read its text: `HTML` goes in the flags column, `PS2` or `DS` does not.

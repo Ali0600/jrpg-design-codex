@@ -547,7 +547,7 @@ breaks search as well as naming: the Dragon Quest Wiki lists Dragon Quest VII's 
 names, and a grep of the PlayStation walkthrough for "mini medal" returned nothing at all, because that release calls them
 TinyMedals. Zero hits read like "this guide does not cover it" until the old edition's own word was tried. The sources
 pass met it with a number instead of a name: Skies of Arcadia's row counted 89 Discoveries, which is the GameCube
-re-release's count; a Dreamcast-era FAQ, and the wiki's own split of its list by release, give the original the codex names 64.
+re-release's count; a Dreamcast-era FAQ gives the original the codex names 64, and the wiki's own split of its list by release, 66.
 
 **Takeaway:** when a source covers several editions, treat every name and number in it as
 belonging to the newest until an edition-specific source confirms otherwise — and make the
@@ -587,3 +587,27 @@ already there to count with.
 **Takeaway:** when a source hands you a canonical id (a Wikidata item, an ISBN, a MusicBrainz
 id), store it with the record even if nothing reads it yet. A join you can do by id later is
 one you will never have to do by name.
+
+## A citation at the end of a compound sentence hides the clause it does not cover
+Two sources behind a sentence that makes three claims may be one source behind each claim. The sentence
+looks doubly supported, and a checker that counts citations agrees.
+
+**Why it came up:** the codex needs two sources per claim. One digest bullet said a Skies of Arcadia
+crewman joins at 30 discoveries, brings a gift at 50 and another for the full log, and cited a guide and a
+wiki page. The guide says all three; the wiki page says only the 30, and no other wiki page read mentions 50. The
+linter passed it, and the number went live in the row; it surfaced only when the pages were re-read for each
+number separately.
+
+**Takeaway:** write one claim per cited line, then check in the other direction: take each number in the
+finished text and find it on every page cited for it.
+
+## A document that nothing in the repo holds can vanish without breaking anything
+Versioned docs can point at a file that is not versioned: a planning tool's folder, a scratch directory, a
+chat. When that file goes, no test fails and no link checker notices.
+
+**Why it came up:** CLAUDE.md named three plan files in a tool's working folder, and one of them held the
+only written recipe for a pass still two batches short of done. By December the folder no longer held any of
+them. The text came back only by replaying the edits recorded in old session transcripts.
+
+**Takeaway:** a plan is disposable, a procedure is not. Once a plan contains steps that will be run again,
+move those steps into the repo, and let docs point only at things the repo itself holds.

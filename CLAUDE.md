@@ -914,7 +914,8 @@ gated on `needs: validate`, so nothing unvalidated ever ships. Actions are SHA-p
 ## Research playbook (the system for "research <game>")
 The Games tab is a pipeline: its research-pipeline sort orders cards Researching -> To Research -> Researched, each
 shows its mechanics/minigames coverage counts, and queued cards carry a `why` written as
-a research BRIEF (the question this game should answer). When the owner asks to research
+a research BRIEF (the question this game should answer). To put sources on an EXISTING row, follow
+"Sourcing an older row" in `docs/research/README.md`. When the owner asks to research
 a game (or to work the queue):
 1. Set/confirm the game's BASE_GAMES entry, status "Researching" (add the row if new,
    with a BRIEF-style `why`).
@@ -1016,37 +1017,18 @@ MISSING — the one claim no test can hold true — so check it against the code
 citing it.** Four lines were cut on that date because the thing they asked for was
 already built or deliberately retired.
 
-Owner-chosen order for the next sessions (AskUserQuestion, 2026-09-07), planned in
-`~/.claude/plans/i-want-you-to-eager-riddle.md` under "NEXT":
-1. **Make the 281 rows analysable.** Verb tagging via a quoted evidence ledger; lineages in
-   release order with quoted nodes; a pillar-coverage read-out on the My Game board,
-   owner-judged, never derived from `cat`. Four PRs. **PR 0 landed as #27 (2026-09-12)**:
-   the `verbs` carve-out, the sabotage-count gate and the restore contract. **PR 1, the verb
-   pass, landed as #28 (2026-09-13)**: `docs/verbs.md` and its writer, tags re-derived from
-   the rows' own text. **PR 2, lineages, landed as #29 (2026-09-13)**: 3 chains became 12 in
-   release order with an explicit `best`, every node quoted in `docs/lineages.md`, 64
-   sabotages. GitHub shows #29 CLOSED, not merged: its merge call returned 502 after moving
-   `main`, so the content is squash `e5143de` and the deploy ran by `workflow_dispatch`.
-   **PR 3, pillar coverage, landed as #33 (2026-09-14)**, completing Direction A: owner-judged
-   pillar chips on the My Game board, counted there and on the Design Pillars tab. The thin verbs (*The fleeing rare*,
-   *Vista sketch*, and since 2026-09-16 *The wanderer*) are research targets for whoever next picks a game.
-   **Facets came first, at the owner's request (2026-09-13)**: PR 1 made every platform, genre,
-   studio, series and year a filter over the data the rows already hold (#30). PR 2 added the
-   script-owned `infobox` field from each game's Wikipedia infobox, bringing every platform and
-   every credited person (#31). A third, picked from the owner's audit of unused research data,
-   made chosen Wikipedia categories into themes, features and awards. The audit's other findings
-   (Famitsu and per-platform scores, original platform with length and difficulty, digest facts
-   and soundtracks) were declined by the owner on 2026-09-14. The next pieces, in the owner's
-   order, are planned in `~/.claude/plans/when-creating-plans-i-bright-possum.md`: the
-   query grammar on the Mechanics and Minigames tabs, related games on the game page, then the
-   two research directions below.
-2. **Backfill the reward tables** (Section F, done 2026-09-14). 45 minigame rows had no `rt`, all in the
-   Final Fantasy block (measured 2026-09-10). All 45 now carry `refs` and a digest, and all but three carry
-   tables: FF6's opera (g005), Rebirth's Fort Condor (g022) and FF9's post-credits blackjack (g036) pay no item
-   prize, which their digests record. The 45 were the oldest research, written before
-   the "name the actual items and thresholds" rule existed.
-3. **The GameFAQs rollout is finished**: waves 3–5 (9 games) landed on 2026-09-14, per
-   `~/.claude/plans/look-into-the-ps2-steady-cook.md`.
+The order the owner chose on 2026-09-07 is finished: the analysis layer (#27–#29, #33), the facets
+(#30–#32), the Final Fantasy reward tables (#49–#59) and the GameFAQs rollout. GitHub shows #29 CLOSED, not
+merged: its merge call returned 502 after moving `main`, so its content is squash `e5143de`.
+
+Next, in order:
+1. **Correct M175 and M209**, checked against their sources on 2026-12-24. M175's "eight skills" and
+   M209's gift "at 50" each rest on one source, and M209's 64 Discoveries is contradicted by the wiki's
+   66. Both digests record it under `## Unverified or contradicted`; the rows still say it.
+2. **The sources pass, batch 7** (the modern hits), then batch 8. The recipe, with the command that lists
+   what is owed, is "Sourcing an older row" in `docs/research/README.md`; the batch order is in
+   `docs/DECISIONS.md`. The scripts that rewrite a row and log it in `CHANGES` have been written twice
+   as scratch files and lost twice, so commit them under `scripts/` with tests before starting.
 
 Standing, not yet scheduled:
 - Refill the research queue — EMPTY since 2026-08-12. The Games tab now ranks 158
