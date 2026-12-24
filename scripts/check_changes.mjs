@@ -61,7 +61,7 @@ const OWNER_KEYS = new Set(["want", "rating"]);
 export function readVersion(html, which) {
   const src = extractData(extractScript(html));
   const data = new Function(
-    src + "; return {BASE_MECHS, MINIGAMES," +
+    src + "; return {BASE_MECHS, MINIGAMES, titles: new Set(BASE_GAMES.map(g => g.title))," +
     " CHANGES: typeof CHANGES === 'undefined' ? null : CHANGES," +
     " RETIRED: typeof RETIRED === 'undefined' ? null : RETIRED," +
     " expandIds: typeof expandIds === 'undefined' ? null : expandIds};"
@@ -90,7 +90,7 @@ export function readVersion(html, which) {
     throw new Error("the working copy has no CHANGES / expandIds — the changelog is gone");
   }
   const retired = data.RETIRED && typeof data.RETIRED === "object" ? data.RETIRED : {};
-  return { rows, updated, updatedByDate, retired, retiredByDate, namedByDate };
+  return { rows, updated, updatedByDate, retired, retiredByDate, namedByDate, titles: data.titles };
 }
 
 /**
@@ -129,10 +129,14 @@ export function diffChanges(baseHtml, headHtml) {
   }
 
   const newest = [...base.namedByDate.keys()].sort().at(-1) ?? "";
+  const headNewest = [...head.namedByDate.keys()].sort().at(-1);
   for (const [date, names] of head.namedByDate) {
     if (!(date < newest)) continue;
     const had = base.namedByDate.get(date) ?? new Set();
-    const late = [...names].filter(n => !had.has(n));
+    // A renamed game is spelled anew in every entry that lists it. That is no news under an old date when the
+    // newest entry names it as well.
+    const renamed = n => head.titles.has(n) && !base.titles.has(n) && head.namedByDate.get(headNewest).has(n);
+    const late = [...names].filter(n => !had.has(n) && !renamed(n));
     if (late.length) problems.push(`the ${date} entry newly names ${late.join(", ")}, but the newest entry already published is ${newest} — anyone who marked that seen would never be shown it; log it under today`);
   }
 

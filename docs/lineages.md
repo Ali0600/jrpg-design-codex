@@ -141,7 +141,7 @@ line per chain.
 - The place that becomes yours · loop · `exploration literally assembles a world that becomes yours`
 
 ### M168 — Invention (photograph -> Ideas -> build)
-- The world is the answer key · loop · `looking closely at the world is what unlocks the best gear`
+- The world is the answer key · loop · `looking closely at the world is what unlocks the best Ridepod parts`
 
 ### M173 — Quarries / Bounty Hunting (Hunter Rank)
 - Named monsters as landmarks · how · `Quarries are unique super-boss hunts`

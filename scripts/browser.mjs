@@ -95,8 +95,7 @@ export async function openBrowser({ chrome, root, html }) {
       if (method === "Runtime.exceptionThrown") errors.push(p.exceptionDetails.exception?.description ?? p.exceptionDetails.text);
       if (method === "Page.javascriptDialogOpening") {
         dialogs.push(p.message);
-        const a = answer(p);
-        send("Page.handleJavaScriptDialog", { accept: a !== false, promptText: typeof a === "string" ? a : undefined }, sessionId).catch(() => {});
+        Promise.resolve(answer(p)).then(a => send("Page.handleJavaScriptDialog", { accept: a !== false, promptText: typeof a === "string" ? a : undefined }, sessionId)).catch(() => {});
       }
     });
     const cmd = (method, params) => send(method, params, sessionId);
@@ -106,7 +105,7 @@ export async function openBrowser({ chrome, root, html }) {
 
     const page = {
       errors, dialogs,
-      /** How dialogs are answered: false dismisses, a string fills a prompt, anything else accepts. */
+      /** How dialogs are answered: false dismisses, a string fills a prompt, anything else accepts. A promise holds the dialog open. */
       onDialog(fn) { answer = fn; },
       async load(hash = "") {
         const done = new Promise(resolve => { loaded = resolve; });

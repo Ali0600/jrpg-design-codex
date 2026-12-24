@@ -63,6 +63,7 @@ export function writeUnchanged(path, before, next) {
 export const RETRY_DELAYS_MS = [2000, 4000, 8000];
 export const RETRY_AFTER_CAP_MS = 60000;
 export const TIMEOUT_MS = 30000;
+export const BODY_TIMEOUT_MS = 180000;
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /** `Retry-After` in milliseconds, capped; null when the header is absent or unreadable. */
@@ -74,18 +75,32 @@ export function retryAfterMs(value, cap = RETRY_AFTER_CAP_MS) {
   return Number.isFinite(at) ? Math.min(Math.max(at - Date.now(), 0), cap) : null;
 }
 
+/* What fetch throws for a dropped connection or a time limit. Anything else is a fault worth seeing as it is. */
+const isNetworkError = e => e instanceof TypeError || e?.name === "TimeoutError" || e?.name === "AbortError";
+
 /**
- * fetch with a time limit, retried on a 429, a 5xx, a dropped connection or a stall. Returns the last
- * response whatever its status, for the caller to judge; when no attempt got an answer at all, refuses.
+ * fetch, retried on a 429, a 5xx, a dropped connection or a stall. Resolves to {res, body}: the last response
+ * whatever its status, for the caller to judge, and for a good one what `read` made of it. The body is read
+ * in here, under a longer limit of its own, because a connection can also drop or stall halfway through it.
+ * When no attempt got an answer at all, refuses.
  */
-export async function patientFetch(url, { headers = {}, what = String(url), fetchImpl = fetch, sleepImpl = sleep, delays = RETRY_DELAYS_MS, timeoutMs = TIMEOUT_MS, onWait = () => {} } = {}) {
+export async function patientFetch(url, { read = r => r.text(), headers = {}, what = String(url), fetchImpl = fetch, sleepImpl = sleep, delays = RETRY_DELAYS_MS, timeoutMs = TIMEOUT_MS, bodyTimeoutMs = BODY_TIMEOUT_MS, onWait = () => {} } = {}) {
   for (let attempt = 0; ; attempt++) {
-    let res = null, error = null;
-    try { res = await fetchImpl(url, { headers, signal: AbortSignal.timeout(timeoutMs) }); } catch (e) { error = e; }
+    let res = null, error = null, body;
+    const stop = new AbortController(), late = () => stop.abort(new DOMException("the time limit passed", "TimeoutError"));
+    let timer = setTimeout(late, timeoutMs);
+    try {
+      res = await fetchImpl(url, { headers, signal: stop.signal });
+      clearTimeout(timer); timer = setTimeout(late, bodyTimeoutMs);
+      if (res.ok) body = await read(res);
+    } catch (e) {
+      if (!isNetworkError(e)) throw e;
+      error = e; res = null;
+    } finally { clearTimeout(timer); }
     const transient = error || res.status === 429 || res.status >= 500;
-    if (!transient) return res;
+    if (!transient) return { res, body };
     if (attempt >= delays.length) {
-      if (res) return res;
+      if (res) return { res, body };
       refuse(`fetch failed: ${error.cause?.message ?? error.message} — no answer for ${what} after ${attempt + 1} attempts`);
     }
     const after = res && res.headers && typeof res.headers.get === "function" ? retryAfterMs(res.headers.get("retry-after")) : null;

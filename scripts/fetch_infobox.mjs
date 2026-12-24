@@ -167,9 +167,9 @@ export function infoboxOf(rows, { lookup } = {}) {
 /** One MediaWiki API call's JSON. A 429 or a 5xx is retried with backoff; any other failure refuses. */
 async function apiJson(params, wp, { fetchImpl = fetch, delays = RETRY_DELAYS_MS, sleepImpl = sleep } = {}) {
   const url = API + "?" + new URLSearchParams(params);
-  const res = await patientFetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" }, what: JSON.stringify(wp), fetchImpl, sleepImpl, delays });
+  const { res, body } = await patientFetch(url, { read: r => r.json(), headers: { "User-Agent": USER_AGENT, Accept: "application/json" }, what: JSON.stringify(wp), fetchImpl, sleepImpl, delays });
   if (!res.ok) refuse(`Wikipedia API answered HTTP ${res.status} for ${JSON.stringify(wp)}`);
-  return res.json();
+  return body;
 }
 
 /** One article's rendered section 0. */

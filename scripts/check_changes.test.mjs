@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { diffChanges, readVersion } from "./check_changes.mjs";
 
 /**
@@ -241,8 +242,16 @@ test("an id filed under an entry older than the newest published one is refused,
   assert.deepEqual(diffChanges(base, today).problems, [], "the newest entry itself may still be widened");
 });
 
+test("a renamed game may be spelled anew in old entries, once the newest one names it", () => {
+  const log = (title, today) => [`{date:"2026-09-08", title:"t", added:[], updated:["M118"]${today ? `, games:["${title}"]` : ""}}`, `{date:"2026-09-06", title:"t", added:[], updated:[], games:["${title}"]}`, `{date:"2026-09-05", title:"t", added:["M117-M118","g001"], updated:[]}`];
+  const renamed = today => page({ changes: log("Lantern Vale (1999)", today) }).replace('BASE_GAMES = [{title:"Lantern Vale"', 'BASE_GAMES = [{title:"Lantern Vale (1999)"');
+  const base = page({ changes: log("Lantern Vale", false) });
+  assert.deepEqual(diffChanges(base, renamed(true)).problems, []);
+  assert.match(diffChanges(base, renamed(false)).problems.join(), /newly names Lantern Vale \(1999\)/);
+});
+
 test("a revision git cannot find fails the check instead of skipping it", () => {
-  const r = spawnSync(process.execPath, [new URL("./check_changes.mjs", import.meta.url).pathname, "--base", "origin/no-such-branch"], { encoding: "utf8" });
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL("./check_changes.mjs", import.meta.url)), "--base", "origin/no-such-branch"], { encoding: "utf8" });
   assert.equal(r.status, 2);
   assert.match(r.stderr, /no such revision "origin\/no-such-branch"/);
 });
@@ -250,4 +259,6 @@ test("a revision git cannot find fails the check instead of skipping it", () => 
 test("CI compares a push with what main was before it, not with its last commit", () => {
   const workflow = readFileSync(new URL("../.github/workflows/validate.yml", import.meta.url), "utf8");
   assert.match(workflow, /BASE_SHA: .*github\.event_name == 'push' && github\.event\.before/);
+  // Only a push may fall back: after a force push the old tip is gone, and refusing would block every deploy.
+  assert.match(workflow, /if \[ "\$EVENT" = push \] && ! git cat-file -e "\$BASE_SHA\^\{commit\}"/);
 });

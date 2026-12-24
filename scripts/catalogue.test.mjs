@@ -77,3 +77,18 @@ test("genre chips count labels on the chosen console, most common first then A�
   assert.deepEqual(catalogueGenres(m, "PlayStation 2"), [["role-playing video game", 1], ["tactical role-playing game", 1]]);
   assert.deepEqual(catalogueGenres([], "PSP"), []);
 });
+
+test("every catalogue game is found by its own title and by its studio, accents or not", () => {
+  const rows = catalogueMatch(CATALOGUE, []), misses = [];
+  const by = q => new Set(catalogueFilter(rows, { q, showAll: true }).map(r => r.wd));
+  const seen = new Map();
+  for (const r of rows) for (const q of [r.t, ...(r.dev ?? []).slice(0, 1)]) {
+    if (!/[a-z0-9]/i.test(q)) continue;
+    if (!/[^\x20-\x7e]/.test(q) && seen.size > 40) continue; // plain names only need a sample; accented ones are all checked
+    if (!seen.has(q)) seen.set(q, by(q));
+    if (!seen.get(q).has(r.wd)) misses.push(q);
+  }
+  assert.ok([...seen.keys()].some(q => /é/.test(q)));
+  assert.deepEqual(misses, []);
+  assert.equal(by("pokemon").size, by("Pokémon").size);
+});

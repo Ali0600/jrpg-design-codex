@@ -68,7 +68,14 @@ jobs:
         env:
           # A push can carry several commits, so it is compared with what main was before the push.
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && github.event.before || 'HEAD~1' }}
-        run: node scripts/check_changes.mjs --base "$BASE_SHA"
+          EVENT: ${{ github.event_name }}
+        run: |
+          # After a force push the old tip of main is not in the clone, and refusing would block every deploy.
+          if [ "$EVENT" = push ] && ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            echo "::warning::main's previous tip $BASE_SHA is gone; only the last commit is compared"
+            BASE_SHA=HEAD~1
+          fi
+          node scripts/check_changes.mjs --base "$BASE_SHA"
 
       # Offline: exercises the score range guards only, no network calls.
       - name: Score guards

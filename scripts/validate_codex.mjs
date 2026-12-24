@@ -1360,9 +1360,9 @@ const SABOTAGES = [
   { name: "changelog games[] naming a non-roster game", expect: /games\[\] names no roster game ".* \(not on the roster\)"/,
     apply: s => replaceFirst(s, /games:\["([^"]+)"/, 'games:["$1 (not on the roster)"', "changelog games[] naming a non-roster game") },
   { name: "changelog entry that names nothing", expect: /names no row and no game/,
-    // Drop a `retired` list too: an entry retiring a row names something, so the fixture must
-    // empty that as well rather than hope the first matching entry retires nothing.
-    apply: s => replaceFirst(s, /added:\[\], updated:\["[^\]]+\](, retired:\[[^\]]*\])?/, "added:[], updated:[]", "changelog entry that names nothing") },
+    // A new entry on top, naming nothing: emptying an existing one worked only while the first match
+    // happened to have no `games` or `retired` list left to name something.
+    apply: s => replaceFirst(s, /const CHANGES = \[\s*\{date:"(\d{4})/, (m, y) => m.replace("[", `[\n  {date:"${y}-12-31", title:"Empty", added:[], updated:[]},`), "changelog entry that names nothing") },
   { name: "broken javascript", expect: /does not parse/,
     apply: s => replaceFirst(s, "const CATS", "const = ;\nconst CATS", "broken javascript") },
 

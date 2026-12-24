@@ -111,9 +111,8 @@ export async function apiJson(params, what, { fetchImpl = fetch, sleepImpl = sle
   const url = WD_API + "?" + new URLSearchParams({ format: "json", ...params });
   const u = new URL(url);
   if (u.protocol !== "https:" || u.hostname !== "www.wikidata.org") refuse(`refusing to fetch ${what} from ${u.hostname}`);
-  const res = await patientFetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" }, what, fetchImpl, sleepImpl, delays, onWait });
+  const { res, body: text } = await patientFetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" }, what, fetchImpl, sleepImpl, delays, onWait });
   if (!res.ok) refuse(`Wikidata answered HTTP ${res.status} for ${what}`);
-  const text = await res.text();
   let body;
   try { body = JSON.parse(text); } catch { refuse(`Wikidata answered ${what} with something other than JSON: ${text.slice(0, 120).replace(/\s+/g, " ")}`); }
   if (body && body.error) refuse(`Wikidata refused ${what}: ${body.error.code} — ${body.error.info}`);
