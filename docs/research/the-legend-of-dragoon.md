@@ -21,6 +21,7 @@ Star Dust List for the collection, and EmPleh's equipment FAQ for what the Stard
 | 30399 | Ideal Equipment FAQ | EmPleh | 1.35 | 07/16/2005 | In-Depth Guides | 46 | https://gamefaqs.gamespot.com/ps/197765-the-legend-of-dragoon/faqs/30399 |
 | 6294 | FAQ | JTan | 2.0 | 01/05/2000 | Full Game Guides | 38 | https://gamefaqs.gamespot.com/ps/197765-the-legend-of-dragoon/faqs/6294 |
 | wiki | Stardust; Additions; Dragoon; Lohan; Phantom Ship | — | — | — | legendofdragoon.fandom.com | — | https://legendofdragoon.fandom.com/wiki/Stardust |
+| web | Minigames | RPGClassics shrine | — | — | shrines.rpgclassics.com | — | http://shrines.rpgclassics.com/psx/lod/minigames.shtml |
 
 Coverage 49555: single page, 355,516 chars, 5,980 lines, 134 sections. Read: II. TH' BASICS, BATTLE, the Ship Chest Opening
 Minigame block (lines 2448–2491) and Lohan's shop and ticket lists (4650–4681). Greps: Stardust (111 hits), ticket (7),
@@ -133,7 +134,7 @@ row: g055
 |---|---|---|
 | Tickets are bought with gold | 1 for 15G, 5 for 60G, 10 for 100G | [wiki:legendofdragoon.fandom.com/Lohan] [gf:49555 §05) Commercial Town of Lohan (SH05), Shotgunnova vMeru] |
 | Open after the story's Hero Competition | the arena's games, playable at most points afterwards | [wiki:legendofdragoon.fandom.com/Lohan] [gf:49555 §13) Commercial Town of Lohan (II) (WK13), Shotgunnova vMeru] |
-| A game costs a ticket and pays tickets back | the observation game pays 3 for a clean solve, a net 2 | [wiki:legendofdragoon.fandom.com/Lohan] |
+| A game costs a ticket and pays tickets back | the observation game pays 3 for a clean solve, a net 2 | [wiki:legendofdragoon.fandom.com/Lohan] [web:shrines.rpgclassics.com/psx/lod/minigames.shtml] |
 | 20 tickets | Spirit Potion (restores 100 SP) | [wiki:legendofdragoon.fandom.com/Lohan] [gf:49555 §05) Commercial Town of Lohan (SH05), Shotgunnova vMeru] |
 | 40 tickets | Total Vanishing | [wiki:legendofdragoon.fandom.com/Lohan] [gf:49555 §05) Commercial Town of Lohan (SH05), Shotgunnova vMeru] |
 | 60 tickets | Healing Rain | [wiki:legendofdragoon.fandom.com/Lohan] [gf:49555 §05) Commercial Town of Lohan (SH05), Shotgunnova vMeru] |
@@ -152,7 +153,7 @@ row: g056
 | 5th solve, 2 tries | Ultimate Wargod (auto-completes Additions at full power) | [wiki:legendofdragoon.fandom.com/Phantom Ship] [gf:49555 §25) Phantom Ship (WK25), Shotgunnova vMeru] |
 | 6th solve onward, 2 tries | 100G | [wiki:legendofdragoon.fandom.com/Phantom Ship] [gf:49555 §25) Phantom Ship (WK25), Shotgunnova vMeru] |
 | Running out of tries | a forced, inescapable fight with three Skeletons, and a new code | [wiki:legendofdragoon.fandom.com/Phantom Ship] [gf:49555 §25) Phantom Ship (WK25), Shotgunnova vMeru] |
-| After the ship's boss is beaten | the game is gone, so the Ultimate Wargod and Talisman must be won before then | [gf:49555 §25) Phantom Ship (WK25), Shotgunnova vMeru] |
+| After the ship's boss is beaten | the game is gone, so the Ultimate Wargod and Talisman must be won before then | [gf:49555 §25) Phantom Ship (WK25), Shotgunnova vMeru] [wiki:legendofdragoon.fandom.com/Phantom Ship] |
 
 ## Exploration & upgrade facts
 
@@ -185,3 +186,4 @@ row: g056
 ## Codex delta
 - 2026-09-18: M133–M135, g055 and g056, all five Legend of Dragoon rows, sourced from the Legend of Dragoon Wiki and four GameFAQs authors; M134 and g055 corrected.
 - 2026-09-21: the PS1 expansion pass reached no new source here. The one lead, the Lohan arena's four games, rests on the wiki alone (recorded above); the other guides in this digest were already checked for the arena in batch 3 without finding its games.
+- 2026-12-24: the one-source pass. RPGClassics lists the observation game's three tickets, and the wiki has the Phantom Ship sink soon after its boss, which backs g055 and g056.

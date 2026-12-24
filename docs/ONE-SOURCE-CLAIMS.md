@@ -1,23 +1,24 @@
 # Claims that rest on one recorded source
 
-A full audit on 2026-12-24 compared every row with its game's digest. These 66 statements in 26 games are in a live
-row while the digest records a single source for them. The rule is two (`docs/research/README.md`), so each one needs settling.
-None is known to be wrong. A second source may already say it without the digest having recorded that, so read it before cutting.
+A full audit on 2026-12-24 compared every row with its game's digest and listed 157 statements whose digest records a single
+source. These 58 statements in 25 games are what is left. The rule is two (`docs/research/README.md`), so each one needs settling.
+Each line ends with why it is still open. Most need a second GameFAQs guide, which could not be read that day.
+
+A second source contradicts four rows as they are worded: M149, M158, M266 and g057. They were already edited on 2026-12-24, and a
+row is edited once per changelog entry, so each line gives the correction to make from 2026-12-25.
 
 To settle one: find the claim in a second, independent source and add the pointer to the digest, or cut it from the row with
 `scripts/edit_rows.mjs` and record it under the digest's `## Unverified or contradicted`. Then delete its line here.
+
+Before counting a fan wiki as a second source, compare its wording with the first: several copy each other or Wikipedia.
 
 ## Alundra
 
 Digest: [`alundra`](research/alundra.md)
 
-- M151 · how · “Clearing the nightmare is the only way to lift the curse killing them” — only [wiki:alundra.fandom.com/Alundra]
-- M152 · how · “40 exist, taking Alundra from 10 HP to 50” — only [wiki:alundra.fandom.com/Life Vessel]
-- M152 · how · “many are permanently missable once you advance past theirs” — only [wiki:alundra.fandom.com/Gilded Falcon]
-- M152 · how · “with all 50 buying the Spirit Wand” — only [gf:38538 §The Village of Inoa, PhamtonPain v1.1] (not settled: check first)
-- M153 · how · “sand slows you, lava burns, and the upgrades you find are what get you past such obstacles” — only [wiki:alundra.fandom.com/Alundra]
-- M153 · how · “the game is equally known for puzzles that can no longer be reached once you have moved on, which makes some items unattainable” — only [wiki:alundra.fandom.com/Alundra]
-- g065 · p · “Smash the Slimes (30 gold, five timed rounds needing 22, 24, 26, 28 and 30 kills, no items and no dying), Target Practice (30 gold, five rounds with the Hunter bow, a moving rock and then chickens that cost you a point)” — only [gf:3691 §OOOOOOOOO OOOOOOOOO O O O O O OOOOOOOOO, HLaPierre v2]
+- M152 · how · “40 exist, taking Alundra from 10 HP to 50” — only [wiki:alundra.fandom.com/Life Vessel] — **open:** a web search showed one guide repeating the 40, and no page read gives the 50 HP. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M153 · how · “sand slows you, lava burns, and the upgrades you find are what get you past such obstacles” — only [wiki:alundra.fandom.com/Alundra] — **open:** the wiki's sentence is Wikipedia's, so the two count as one. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g065 · p · “Smash the Slimes (30 gold, five timed rounds needing 22, 24, 26, 28 and 30 kills, no items and no dying), Target Practice (30 gold, five rounds with the Hunter bow, a moving rock and then chickens that cost you a point)” — only [gf:3691 §OOOOOOOOO OOOOOOOOO O O O O O OOOOOOOOO, HLaPierre v2] — **open:** Gemelog confirms the three games and five wins in a row, not the stakes or targets. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
 ## Breath of Fire IV
 
@@ -25,17 +26,11 @@ Digest: [`breath-of-fire-iv`](research/breath-of-fire-iv.md)
 
 - M144 · how · “blue is learnable, red is not, black is already known” — only [gf:9833 §3. Basics, Billy_Lee v4.30] — **open:** the wiki's skill list does not mention the colours. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
-## Clair Obscur: Expedition 33
-
-Digest: [`clair-obscur-expedition-33`](research/clair-obscur-expedition-33.md)
-
-- M160 · how · “win FOUR different battles with it” — see line 53 of the digest
-
 ## Dragon Quest VII
 
 Digest: [`dragon-quest-vii`](research/dragon-quest-vii.md)
 
-- M124 · notes · “The shops of its final forms give it teeth” — see line 119 of the digest
+- M124 · notes · “The shops of its final forms give it teeth” — see line 119 of the digest — **open:** Evanidus says the final forms sell some of the best items; a second reading is not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
 ## Elden Ring
 
@@ -47,10 +42,10 @@ Digest: [`elden-ring`](research/elden-ring.md)
 
 Digest: [`final-fantasy-tactics`](research/final-fantasy-tactics.md)
 
-- M301 · how · “Each hidden item can be taken once, and” — only [wiki:finalfantasy.fandom.com/Treasure Hunter (Tactics)]
-- g067 · p · “Each floor hides its exit in one of five secret squares a unit must step on, and only then does clearing the enemies open the next floor.” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)]
-- g067 · rt · “Excalibur on the rare result, else a Phoenix Down” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)]
-- g067 · rt · “Save the Queen or the Blood Sword on the rare result, else a Phoenix Down” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)]
+- M301 · how · “Each hidden item can be taken once, and” — only [wiki:finalfantasy.fandom.com/Treasure Hunter (Tactics)] — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g067 · p · “Each floor hides its exit in one of five secret squares a unit must step on, and only then does clearing the enemies open the next floor.” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)] — **open:** the RPGClassics shrine says the exit moves and must be searched for, not that there are five squares. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g067 · rt · “Excalibur on the rare result, else a Phoenix Down” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)] — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g067 · rt · “Save the Queen or the Blood Sword on the rare result, else a Phoenix Down” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)] — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
 ## Final Fantasy VII Rebirth
 
@@ -62,23 +57,23 @@ Digest: [`final-fantasy-vii-rebirth`](research/final-fantasy-vii-rebirth.md)
 
 Digest: [`final-fantasy-viii`](research/final-fantasy-viii.md)
 
-- g024 · p · “playable against nearly every NPC alive” — see line 259 of the digest
+- g024 · p · “playable against nearly every NPC alive” — see line 259 of the digest — **open:** Jegged's Triple Triad page does not say who can be challenged. the row was already edited on 2026-12-24, so from 2026-12-25 it can be cut if no second source turns up.
 
 ## Golden Sun
 
 Digest: [`golden-sun`](research/golden-sun.md)
 
-- g093 · p · “one ticket scores the middle row only, four scores every row and both diagonals” — only [wiki:goldensun.fandom.com/Lucky Wheels]
-- g094 · rt · “Adept's Helm, Assassin Blade, Burning Axe, Cocktail Dress, Earth Shield, Spirit Armor” — only [wiki:goldensun.fandom.com/Lucky Medal Fountains]
+- g093 · p · “one ticket scores the middle row only, four scores every row and both diagonals” — only [wiki:goldensun.fandom.com/Lucky Wheels] — **open:** goldensunwiki.net is a copy of the Fandom page (72% of its wording), so it is no second source. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g094 · rt · “Adept's Helm, Assassin Blade, Burning Axe, Cocktail Dress, Earth Shield, Spirit Armor” — only [wiki:goldensun.fandom.com/Lucky Medal Fountains] — **open:** as above.
 
 ## Jade Cocoon
 
 Digest: [`jade-cocoon`](research/jade-cocoon.md)
 
-- M157 · how · “it gets easier as Levant's capture level rises — which it does by capturing successfully” — see line 107 of the digest
-- M157 · how · “refill the empties to a maximum of 12” — only [wiki:jadecocoon.fandom.com/Cocoon]
-- M158 · notes · “appearance is 50 slots, and each merge overwrites 25 of them” — only [gf:10553 §Appearance, Goryus v2.5] [gf:10553 §What is Merging?, Goryus v2.5]
-- M159 · how · “It houses 136 obtainable minions” — only [wiki:jadecocoon.fandom.com/Eternal Corridor]
+- M157 · how · “it gets easier as Levant's capture level rises — which it does by capturing successfully” — see line 107 of the digest — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M157 · how · “refill the empties to a maximum of 12” — only [wiki:jadecocoon.fandom.com/Cocoon] — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M158 · notes · “appearance is 50 slots, and each merge overwrites 25 of them” — only [gf:10553 §Appearance, Goryus v2.5] [gf:10553 §What is Merging?, Goryus v2.5] — **open:** the Jade Cocoon Wiki contradicts it: 48 slots, 16 of them replaced, which is the third the row's own text gives. the row was already edited on 2026-12-24, so from 2026-12-25 drop the two figures from the note.
+- M159 · how · “It houses 136 obtainable minions” — only [wiki:jadecocoon.fandom.com/Eternal Corridor] — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
 ## Legend of Legaia
 
@@ -95,7 +90,7 @@ Digest: [`legend-of-legaia`](research/legend-of-legaia.md)
 
 Digest: [`ni-no-kuni-wrath-of-the-white-witch`](research/ni-no-kuni-wrath-of-the-white-witch.md)
 
-- g098 · r · “A after the Manna event (the four Jumbo drops, 3,000 chips each)” — see line 189 of the digest
+- g098 · r · “A after the Manna event (the four Jumbo drops, 3,000 chips each)” — see line 189 of the digest — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
 ## Paper Mario: The Thousand-Year Door
 
@@ -133,20 +128,20 @@ Digest: [`persona-5-royal`](research/persona-5-royal.md)
 
 Digest: [`radiata-stories`](research/radiata-stories.md)
 
-- M183 · notes · “a Radiata recruit brings ONE skill, which can grow but is never joined by another, and can't be re-equipped” — only [wiki:radiata.fandom.com/Radiata Stories]
+- M183 · notes · “a Radiata recruit brings ONE skill, which can grow but is never joined by another, and can't be re-equipped” — only [wiki:radiata.fandom.com/Radiata Stories] — **open:** the wiki's sentence is Wikipedia's, so the two count as one. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
 ## SaGa Frontier
 
 Digest: [`saga-frontier`](research/saga-frontier.md)
 
-- M113 · how · “Main characters turn up in each other's scenarios, seen from different angles.” — only [wiki:saga.fandom.com/SaGa Frontier]
+- M113 · how · “Main characters turn up in each other's scenarios, seen from different angles.” — only [wiki:saga.fandom.com/SaGa Frontier] — **open:** the wiki's sentence is shared with sagawiki.org and Wikipedia's page, so they count as one. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
 ## Suikoden II
 
 Digest: [`suikoden-ii`](research/suikoden-ii.md)
 
-- M136 · how · “They split into combatants, who can take one of the six party slots and carry runes and armour, and non-combatants, some of whom act in the army battles” — only [wiki:suikoden.fandom.com/Suikoden II]
-- M137 · how · “and the growing castle opens sidequests and minigames too” — only [wiki:suikoden.fandom.com/Suikoden II]
+- M136 · how · “They split into combatants, who can take one of the six party slots and carry runes and armour, and non-combatants, some of whom act in the army battles” — only [wiki:suikoden.fandom.com/Suikoden II] — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M137 · how · “and the growing castle opens sidequests and minigames too” — only [wiki:suikoden.fandom.com/Suikoden II] — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 - g057 · p · “A speed bar runs alongside the cooking, filled by hammering the button. There is no rematch: a contest lost is that cook's recipe lost.” — only [gf:6289 §Challenger Descriptions, Godhand v3.1] [gf:6289 §IV.RULES, Godhand v3.1] — **open:** the row was already edited on 2026-12-24, so from 2026-12-25 say that hammering the button adds only a little to a bar that mostly fills itself (Godhand, Gensopedia). No second source for "no rematch".
 - g057 · p · “judged by four castle members drawn at random, each with a favourite kind of food; every dish scores 1 to 5 from each judge” — only [gf:6289 §IV.RULES, Godhand v3.1] [gf:6289 §VIII.JUDGES, Godhand v3.1] — **open:** the row was already edited on 2026-12-24, so from 2026-12-25 change "scores 1 to 5" to "scores up to 5": Gensopedia's scale starts at 0. The four random judges and their tastes are confirmed.
 - g058 · rt · “instant loss, pay 3x wager” — only [wiki:suikoden.fandom.com/Chinchirorin] — **open:** Gensopedia repeats the wiki's wording, so it is no second source. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
@@ -157,21 +152,19 @@ Digest: [`suikoden-ii`](research/suikoden-ii.md)
 
 Digest: [`terranigma`](research/terranigma.md)
 
-- M201 · notes · “the developers chose a creation theme specifically to make players imagine the consequences of their actions. That is your pillar stated as a thesis by a 1995 studio.” — see line 106 of the digest (not settled: check first)
+- M201 · notes · “the developers chose a creation theme specifically to make players imagine the consequences of their actions. That is your pillar stated as a thesis by a 1995 studio.” — see line 106 of the digest (not settled: check first) — **open:** Wikipedia says the theme was meant to make players imagine the effects of their actions, citing an interview; that is one source. A second is still needed.
 
 ## The Legend of Dragoon
 
 Digest: [`the-legend-of-dragoon`](research/the-legend-of-dragoon.md)
 
-- M133 · how · “each character's strongest final Addition unlocks only after every other one is mastered” — only [wiki:legendofdragoon.fandom.com/Additions]
-- g055 · p · “(the observation game returns three for the one it costs)” — only [wiki:legendofdragoon.fandom.com/Lohan]
-- g056 · p · “The chest is gone once the ship's boss falls.” — only [gf:49555 §25) Phantom Ship (WK25), Shotgunnova vMeru]
+- M133 · how · “each character's strongest final Addition unlocks only after every other one is mastered” — only [wiki:legendofdragoon.fandom.com/Additions] — **open:** the pages a web search found refused automated reading. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
 ## The Legend of Zelda: Tears of the Kingdom
 
 Digest: [`the-legend-of-zelda-tears-of-the-kingdom`](research/the-legend-of-zelda-tears-of-the-kingdom.md)
 
-- M068 · how · “with a paraglider fabric once he has every gem” — only [web:game8.co/games/Zelda-Tears-of-the-Kingdom/archives/411111]
+- M068 · how · “with a paraglider fabric once he has every gem” — only [web:game8.co/games/Zelda-Tears-of-the-Kingdom/archives/411111] — **open:** the pages a web search found that name the fabric refused automated reading, and Game Rant's text, as read, does not name it.
 
 ## The Witcher 3
 
@@ -198,7 +191,6 @@ Digest: [`wild-arms`](research/wild-arms.md)
 
 Digest: [`xenogears`](research/xenogears.md)
 
-- M276 · how · “Each character has exactly seven moves - four Triangle, two Square, one X” — only [gf:46377 §Basics, fidormula 3rd ed.]
-- M277 · how · “Booster spends 2% of maximum per round, and Charge buys it back with a turn while halving physical damage” — only [gf:58934 §Gear Commands, ForteGSOmega v0.8]
-- M278 · notes · “XX is worth six, TT one” — only [gf:58934 §Hyper Mode Mechanics, ForteGSOmega v0.8]
-- g096 · r · “A fixed purse per opponent rising from 300G to 2,500G, plus a separate bonus of 100-1,000G” — see line 222 of the digest
+- M276 · how · “Each character has exactly seven moves - four Triangle, two Square, one X” — only [gf:46377 §Basics, fidormula 3rd ed.] — **open:** the other pages found quoting it are a re-hosted guide, not opened, and this project's own pull request. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M278 · notes · “XX is worth six, TT one” — only [gf:58934 §Hyper Mode Mechanics, ForteGSOmega v0.8] — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g096 · r · “A fixed purse per opponent rising from 300G to 2,500G, plus a separate bonus of 100-1,000G” — see line 222 of the digest — **open:** not looked up outside GameFAQs yet. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.

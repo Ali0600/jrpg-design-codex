@@ -117,3 +117,4 @@ None. Clair Obscur has no minigame rows.
 
 ## Codex delta
 - 2026-09-21: M160–M162, all three Clair Obscur rows, sourced from the Clair Obscur Wiki, Game8, chris-williams's GameFAQs walkthrough and CNET. M161 lost the "expedition counter" (one source); M162 gained the fourth rock, Urrie, and the flight rock went unnamed (only the wiki names it).
+- 2026-12-24: the one-source pass. Both sources say four battles master a Picto and only the wiki says four different ones, so M160 now says four battles.
