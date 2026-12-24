@@ -1,6 +1,6 @@
 # Claims that rest on one recorded source
 
-A full audit on 2026-12-24 compared every row with its game's digest. These 137 statements in 30 games are in a live
+A full audit on 2026-12-24 compared every row with its game's digest. These 129 statements in 28 games are in a live
 row while the digest records a single source for them. The rule is two (`docs/research/README.md`), so each one needs settling.
 None is known to be wrong. A second source may already say it without the digest having recorded that, so read it before cutting.
 
@@ -41,13 +41,6 @@ Digest: [`dragon-quest-vii`](research/dragon-quest-vii.md)
 
 - M124 · notes · “The shops of its final forms give it teeth” — see line 119 of the digest
 
-## Dragon Quest XI
-
-Digest: [`dragon-quest-xi`](research/dragon-quest-xi.md)
-
-- M061 · how · “from pairs such as the Luminary and Serena to the Luminary with three allies” — only [wiki:dragonquest.fandom.com/Pep Power]
-- M063 · how · “but never added back” — only [wiki:dragonquest.fandom.com/Draconian Quest]
-
 ## Elden Ring
 
 Digest: [`elden-ring`](research/elden-ring.md)
@@ -72,13 +65,6 @@ Digest: [`final-fantasy-tactics`](research/final-fantasy-tactics.md)
 - g067 · p · “Each floor hides its exit in one of five secret squares a unit must step on, and only then does clearing the enemies open the next floor.” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)]
 - g067 · rt · “Excalibur on the rare result, else a Phoenix Down” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)]
 - g067 · rt · “Save the Queen or the Blood Sword on the rare result, else a Phoenix Down” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)]
-
-## Final Fantasy VII (1997)
-
-Digest: [`final-fantasy-vii-1997`](research/final-fantasy-vii-1997.md)
-
-- M297 · how · “none of them says whose it is” — only [wiki:finalfantasy.fandom.com/Limit (Final Fantasy VII)]
-- M298 · how · “every one of them but Aeris's has no materia growth at all” — only [wiki:finalfantasy.fandom.com/Final Fantasy VII weapons]
 
 ## Final Fantasy VII Rebirth
 
@@ -278,12 +264,8 @@ Digest: [`trails-in-the-sky`](research/trails-in-the-sky.md)
 
 Digest: [`wild-arms`](research/wild-arms.md)
 
-- M148 · how · “their own set of four field Tools — Rudy's Bombs, Radar, Skates and Power Glove; Jack's Hanpan, Lighter, Grappling Hook and Guitar; Cecilia's Tear Drop, Pocket Watch, Wand and Vase” — only [gf:21324 §The Final Confrontation, DavidK5 v9.0]
-- M149 · how · “each indexed on both axes by Geo, Fray, Wing and Muse” — only [gf:21324 §Trump Card, DavidK5 v9.0]
-- M149 · how · “the advanced half available only at the Isolated Guild” — only [wiki:wildarms.fandom.com/Crest Sorcery]
-- M150 · how · “a gust of wind on the Mountain Pass, watching boulders come down Mount Zenom, lighting two torches by a monument in the Sand River, passing a warrior statue's three-fight challenge at the Tripillar, trading with a swordsman in Adlehyde, setting off three machines in the Epitaph Sea” — only [gf:21324 §Mountain Pass, DavidK5 v9.0]
-- g064 · p · “claim that round's prizes — which do NOT carry over, so stopping early forfeits everything below” — only [gf:21324 §Spell name- Description MP cost, DavidK5 v9.0]
-- g064 · rt · “Duplicator, 3 Nectar, Full Libra” — only [wiki:wildarms.fandom.com/Ancient Arena]
+- M149 · how · “the advanced half available only at the Isolated Guild” — only [wiki:wildarms.fandom.com/Crest Sorcery] — **open:** wrong as worded, since advanced magic also reaches Adlehyde (RPGClassics walkthrough, part 3). The row was already edited on 2026-12-24, so from 2026-12-25 change it to "the advanced half first made at the Isolated Guild".
+- g064 · rt · “Duplicator, 3 Nectar, Full Libra” — only [wiki:wildarms.fandom.com/Ancient Arena] — **open:** DavidK5's guide confirms the Duplicator alone; the rest needs a second GameFAQs author, and GameFAQs showed a verification page on 2026-12-24.
 
 ## Xenogears
 

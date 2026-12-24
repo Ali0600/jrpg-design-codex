@@ -16,6 +16,7 @@ locations, the Crest Graph grids and the arena's prizes, so every row is the wik
 |---|---|---|---|---|---|---|---|
 | 21324 | Guide and Walkthrough | DavidK5 | 9.0 | 12/18/2011 | Full Game Guides | 276 | https://gamefaqs.gamespot.com/ps/199299-wild-arms/faqs/21324 |
 | wiki | Tools; Radar; Crest Sorcery; Fast Draw; Ancient Arena; List of ARMs (Wild Arms) | — | — | — | wildarms.fandom.com | — | https://wildarms.fandom.com/wiki/Tools |
+| web | Tools; Spells; Walkthrough part 3 | RPGClassics shrine | — | — | shrines.rpgclassics.com | — | http://shrines.rpgclassics.com/psx/wa/ |
 
 Coverage 21324: single page, 277,682 chars, 5,024 lines, 112 sections. Read: 5. TOOLS (lines 3848–3907), the head of
 8. FAST DRAW LIST (4053–4072), A. Crest Graph Charts (4166–4210), A. Battle Arena (4310–4349) and the Boomerang Flash boss
@@ -60,7 +61,7 @@ row: M148
 - Each character carries their own set of tools, found in dungeons or handed over at events, and automatically given to their owner [wiki:wildarms.fandom.com/Tools] [gf:21324 §The Final Confrontation, DavidK5 v9.0]
 - To use one you switch the party leader to the tool's owner and pick the tool [wiki:wildarms.fandom.com/Tools]
 - Some tools are required to proceed; others only open optional content [wiki:wildarms.fandom.com/Tools] [gf:21324 §The Final Confrontation, DavidK5 v9.0]
-- The twelve in this game, four each: Rudy's Bombs, Radar, Skates and Power Glove; Jack's Hanpan, Lighter, Grappling Hook and Guitar; Cecilia's Tear Drop, Pocket Watch, Wand and Vase [gf:21324 §The Final Confrontation, DavidK5 v9.0]
+- The twelve in this game, four each: Rudy's Bombs, Radar, Skates and Power Glove; Jack's Hanpan, Lighter, Grappling Hook and Guitar; Cecilia's Tear Drop, Pocket Watch, Wand and Vase [gf:21324 §The Final Confrontation, DavidK5 v9.0] [web:shrines.rpgclassics.com/psx/wa/tools.shtml]
 - The Radar detects items, Gella and locations on the world map [wiki:wildarms.fandom.com/Radar] [gf:21324 §The Final Confrontation, DavidK5 v9.0]
 - A tool is tied to its character and goes with them if they leave the party, which is why guests carry none [wiki:wildarms.fandom.com/Tools]
 - Worked examples: the Grappling Hook crosses pits in the Pleasing Garden, the Pocket Watch resets a room's puzzle at Curan Abbey [gf:21324 §Pleasing Garden, DavidK5 v9.0] [gf:21324 §A Girl in an Abbey, DavidK5 v9.0]
@@ -70,8 +71,10 @@ pointers: [wiki:wildarms.fandom.com/Crest Sorcery] [gf:21324 §Trump Card, David
 row: M149
 - Cecilia is a Crest Sorceress; her spells are inscribed onto empty Crest Graphs at magic guilds, split into Black attack and White support magic [wiki:wildarms.fandom.com/Crest Sorcery] [gf:21324 §Adlehyde, DavidK5 v9.0]
 - Crests cannot be bought, only found in dungeons, and they are rare [wiki:wildarms.fandom.com/Crest Sorcery] [gf:21324 §A Girl in an Abbey, DavidK5 v9.0]
-- In the original game there are 64 spells, half of them advanced and available only at the Isolated Guild, and the supply of Crests is limited, so Cecilia cannot learn them all [wiki:wildarms.fandom.com/Crest Sorcery]
-- The spells sit on four 4x4 charts — Basic White, Basic Black, Advanced White, Advanced Black — each indexed on both axes by Geo, Fray, Wing and Muse [gf:21324 §Trump Card, DavidK5 v9.0]
+- In the original game there are 64 spells, half of them advanced [wiki:wildarms.fandom.com/Crest Sorcery] [web:shrines.rpgclassics.com/psx/wa/spells.shtml]
+- The advanced ones are first made at the Isolated Guild [wiki:wildarms.fandom.com/Crest Sorcery] [web:shrines.rpgclassics.com/psx/wa/walk3.shtml]
+- The supply of Crests is limited, so Cecilia cannot learn them all [wiki:wildarms.fandom.com/Crest Sorcery]
+- The spells sit on four 4x4 charts — Basic White, Basic Black, Advanced White, Advanced Black — each indexed on both axes by Geo, Fray, Wing and Muse [gf:21324 §Trump Card, DavidK5 v9.0] [web:shrines.rpgclassics.com/psx/wa/spells.shtml]
 - Crest Graphs turn up in chests and behind puzzles: two at Adlehyde behind a password and a sealed door, a first one from a teacher at Curan Abbey [gf:21324 §Adlehyde, DavidK5 v9.0] [gf:21324 §A Girl in an Abbey, DavidK5 v9.0]
 
 ### M150 Fast Draw (Jack's Sword Techniques)
@@ -80,7 +83,8 @@ row: M150
 - Fast Draw is Jack's set of melee techniques; the wiki lists seventeen for this game [wiki:wildarms.fandom.com/Fast Draw]
 - Each one has a hint location rather than a level or a price; DavidK5 tables one for sixteen of them, the first being simply "Start" [gf:21324 §Arch Smash, DavidK5 v9.0]
 - Worked locations: a gust of wind on the Mountain Pass gives Sonic Buster; watching boulders fall on Mount Zenom gives Meteor Dive; lighting two torches by a monument in the Sand River gives Heal Blade [gf:21324 §Mountain Pass, DavidK5 v9.0] [gf:21324 §Mount Zenom, DavidK5 v9.0] [gf:21324 §Sand River, DavidK5 v9.0]
-- Accepting a warrior statue's challenge at the Tripillar and winning three fights gives Divide Shot; a swordsman in Adlehyde trades Soul Breaker; three machines exploding in the Epitaph Sea give Blast Charge [gf:21324 §Tripillar, DavidK5 v9.0] [gf:21324 §Exploring the Inner Sea, DavidK5 v9.0] [gf:21324 §Epitaph Sea, DavidK5 v9.0]
+- The places themselves have a second source: Sonic Buster on the Mountain Pass, Meteor Dive on Mount Zenom, Heal Blade in the Sand River, though there by jumping into the third river of sand [wiki:wildarms.fandom.com/List of Fast Draw Techniques (Wild Arms)]
+- Accepting a warrior statue's challenge at the Tripillar and winning three fights gives Divide Shot; a swordsman in Adlehyde trades Soul Breaker; three machines exploding in the Epitaph Sea give Blast Charge [gf:21324 §Tripillar, DavidK5 v9.0] [gf:21324 §Exploring the Inner Sea, DavidK5 v9.0] [gf:21324 §Epitaph Sea, DavidK5 v9.0] [wiki:wildarms.fandom.com/List of Fast Draw Techniques (Wild Arms)]
 
 ### ARMs: eight guns found in dungeons, each with its own upgrade ceiling
 cat: Progression & Upgrades
@@ -105,7 +109,7 @@ row: g064
 | at | get | src |
 |---|---|---|
 | The Ancient Arena, on the Isle of Combat, run by Duke Pegucci | up to four progressively harder fights for a 1,000 Gella entry fee, with no rest between them | [wiki:wildarms.fandom.com/Ancient Arena] [gf:21324 §Spell name- Description MP cost, DavidK5 v9.0] |
-| Quitting after any victory | that round's prizes only — they do not carry over from the rounds below | [gf:21324 §Spell name- Description MP cost, DavidK5 v9.0] |
+| Quitting after any victory | that round's prizes only — they do not carry over from the rounds below | [gf:21324 §Spell name- Description MP cost, DavidK5 v9.0] [wiki:wildarms.fandom.com/Ancient Arena] |
 | Round 1, Medea | 10 Heal Berries, Goat Doll, Lucky Card | [wiki:wildarms.fandom.com/Ancient Arena] [gf:21324 §Spell name- Description MP cost, DavidK5 v9.0] |
 | Round 2, Badnews | one of each Apple, 5 Potion Berries | [wiki:wildarms.fandom.com/Ancient Arena] [gf:21324 §Spell name- Description MP cost, DavidK5 v9.0] |
 | Round 3, Javawalk | 3 Secret Signs, 10 Magic Carrots, Ambrosia | [wiki:wildarms.fandom.com/Ancient Arena] [gf:21324 §Spell name- Description MP cost, DavidK5 v9.0] |
@@ -127,6 +131,8 @@ row: g064
 ## Unverified or contradicted
 
 - **Cecilia's "Rod".** M148 named her tools as a Rod and a Pocket Watch. Her four are the Tear Drop, Pocket Watch, Wand and Vase; there is no Rod in this game's list [gf:21324 §The Final Confrontation, DavidK5 v9.0]
+- **Where advanced magic is made.** The wiki says only at the Isolated Guild; the RPGClassics walkthrough adds that someone there leaves to open an advanced guild in Adlehyde. M149 still says only the Isolated Guild; it was already edited on 2026-12-24, so its correction waits for the next day's entry [wiki:wildarms.fandom.com/Crest Sorcery] [web:shrines.rpgclassics.com/psx/wa/walk3.shtml]
+- **How Heal Blade is learned.** DavidK5 lights two torches by a monument; the wiki jumps into the third river of sand. RPGClassics words its table as the wiki does, so the two count as one source. M150 names the place and not the act [gf:21324 §Sand River, DavidK5 v9.0] [wiki:wildarms.fandom.com/List of Fast Draw Techniques (Wild Arms)]
 - **Who the Divine Blade belongs to.** g064 gave it to Jack. DavidK5 calls it Rudy's best weapon; the wiki names the prize without an owner. The row now names the weapon and not its owner [gf:21324 §Boomerang Flash, DavidK5 v9.0] [wiki:wildarms.fandom.com/Ancient Arena]
 - **Seventeen Fast Draws.** The wiki lists seventeen techniques; DavidK5's list carries a hint location for sixteen. The row gives no count [wiki:wildarms.fandom.com/Fast Draw] [gf:21324 §Arch Smash, DavidK5 v9.0]
 - **Tools sending you back over old ground.** M148's note already flagged this as the game's weak spot. What both sources do support is narrower: the Radar detects items, Gella and locations on the world map, which is the retroactive part [wiki:wildarms.fandom.com/Radar] [gf:21324 §The Final Confrontation, DavidK5 v9.0]
@@ -150,3 +156,4 @@ The 2026-09-21 expansion pass adds one row:
 ## Codex delta
 - 2026-09-18: M148–M150 and g064, all four Wild ARMs rows, sourced from the Wild Arms Wiki and DavidK5's walkthrough; M148 and g064 corrected.
 - 2026-09-21: the expansion pass adds M300 (Rudy's eight ARMs and their per-gun upgrade ceilings), from the wiki's List of ARMs page and the walkthrough's own ARMs list. Wild ARMs goes from 3 mechanics / 1 minigame to 4 / 1.
+- 2026-12-24: the one-source pass. M148's twelve tools, M149's charts and g064's per-round prizes have second sources. M150 keeps the places and drops the acts one guide alone describes. The fourth round's full prize list still rests on the wiki.
