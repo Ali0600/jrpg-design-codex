@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JRPG Design Codex</title>
+<meta name="description" content="A searchable research database of what makes JRPG progression and exploration feel good: mechanics, minigames with their reward tables, and the games they come from.">
+<meta name="theme-color" content="#0c1120">
+<meta property="og:title" content="JRPG Design Codex">
+<meta property="og:description" content="What makes JRPG progression and exploration feel good, mechanic by mechanic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151d33'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%234ade80'/%3E%3Cpath d='M16 5l9 11h-18z' fill='%23a7f3c4'/%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#0c1120; --bg2:#0f1628;
@@ -460,8 +465,9 @@
   .shot-meta .sm-cap{font-size:12px; color:var(--ink-dim); line-height:1.45;
     display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
   .game-shots{display:flex; gap:6px; margin:8px 0 2px; flex-wrap:wrap;}
+  .shot-thumb{background:none; border:0; padding:0; cursor:zoom-in; display:block;}
   .game-shots img{
-    height:52px; border:1px solid var(--line); border-radius:5px; cursor:zoom-in; display:block;
+    height:52px; border:1px solid var(--line); border-radius:5px; display:block;
   }
   .game-shots img:hover{border-color:var(--steel);}
   .lightbox{
@@ -547,9 +553,9 @@
   <section class="view" id="view-mechanics">
     <div class="filters">
       <div class="frow">
-        <input type="search" id="q" placeholder="Search mechanics… or cat:traversal verb:guarded platform:SNES">
-        <select id="fGame"><option value="">All games</option></select>
-        <select id="fWant">
+        <input type="search" id="q" placeholder="Search mechanics… or cat:traversal verb:guarded platform:SNES" aria-label="Search mechanics">
+        <select id="fGame" aria-label="Show one game"><option value="">All games</option></select>
+        <select id="fWant" aria-label="Show one decision">
           <option value="">Any decision</option>
           <option>Yes</option><option>Maybe</option><option>No</option>
           <option value="__undecided">Undecided</option>
@@ -581,13 +587,13 @@
     <div class="form" id="addForm">
       <h3>Log a new mechanic</h3>
       <div class="grid">
-        <div><label>Game</label><input type="text" id="nGame" list="gameList"><datalist id="gameList"></datalist></div>
-        <div><label>Mechanic name</label><input type="text" id="nName"></div>
-        <div><label>Category</label><select id="nCat"></select></div>
-        <div><label>Decision</label><select id="nWant"><option value=""></option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
-        <div class="full"><label>How it works</label><textarea id="nHow" rows="3"></textarea></div>
-        <div class="full"><label>Reward loop — do X → get Y → feels good because Z</label><textarea id="nLoop" rows="2"></textarea></div>
-        <div class="full"><label>Adaptation notes (how it fits your game)</label><textarea id="nNotes" rows="2"></textarea></div>
+        <div><label for="nGame">Game</label><input type="text" id="nGame" list="gameList"><datalist id="gameList"></datalist></div>
+        <div><label for="nName">Mechanic name</label><input type="text" id="nName"></div>
+        <div><label for="nCat">Category</label><select id="nCat"></select></div>
+        <div><label for="nWant">Decision</label><select id="nWant"><option value=""></option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
+        <div class="full"><label for="nHow">How it works</label><textarea id="nHow" rows="3"></textarea></div>
+        <div class="full"><label for="nLoop">Reward loop — do X → get Y → feels good because Z</label><textarea id="nLoop" rows="2"></textarea></div>
+        <div class="full"><label for="nNotes">Adaptation notes (how it fits your game)</label><textarea id="nNotes" rows="2"></textarea></div>
       </div>
       <div class="actions">
         <button class="btn primary" id="btnSaveNew">Save mechanic</button>
@@ -603,8 +609,8 @@
   <section class="view" id="view-minigames">
     <div class="filters">
       <div class="frow">
-        <input type="search" id="mgq" placeholder="Search minigames… or table:no platform:PlayStation">
-        <select id="mgGame"><option value="">All games</option></select>
+        <input type="search" id="mgq" placeholder="Search minigames… or table:no platform:PlayStation" aria-label="Search minigames">
+        <select id="mgGame" aria-label="Show one game"><option value="">All games</option></select>
         <select id="mgSort" aria-label="Sort minigames">
           <option value="new" selected>Sort: newest changes first</option>
           <option value="default">Sort: research order</option>
@@ -648,11 +654,11 @@
     <div class="form" id="gameForm">
       <h3>Add a game</h3>
       <div class="grid">
-        <div><label>Title</label><input type="text" id="gTitle"></div>
-        <div><label>Year</label><input type="text" id="gYear"></div>
-        <div><label>Developer</label><input type="text" id="gDev"></div>
-        <div><label>Status</label><select id="gStatus"><option>To Research</option><option>Researching</option><option>Researched</option></select></div>
-        <div class="full"><label>Why research it</label><textarea id="gWhy" rows="2"></textarea></div>
+        <div><label for="gTitle">Title</label><input type="text" id="gTitle"></div>
+        <div><label for="gYear">Year</label><input type="text" id="gYear"></div>
+        <div><label for="gDev">Developer</label><input type="text" id="gDev"></div>
+        <div><label for="gStatus">Status</label><select id="gStatus"><option>To Research</option><option>Researching</option><option>Researched</option></select></div>
+        <div class="full"><label for="gWhy">Why research it</label><textarea id="gWhy" rows="2"></textarea></div>
       </div>
       <div class="actions">
         <button class="btn primary" id="btnSaveGame">Save game</button>
@@ -679,7 +685,7 @@
   <section class="view" id="view-mygame">
     <div class="filters">
       <div class="frow">
-        <input type="search" id="myq" placeholder="Search your shortlist…">
+        <input type="search" id="myq" placeholder="Search your shortlist…" aria-label="Search your shortlist">
         <label class="chip" style="cursor:pointer"><input type="checkbox" id="myMaybe" style="accent-color:#f2cb4e"> Include Maybe</label>
       </div>
       <div class="frow" id="myChips"></div>
@@ -719,7 +725,7 @@
 
     <h2>The research pipeline</h2>
     <p>The <b>Games</b> tab opens first. The <b>What's new</b> strip at its top lists the latest research, and the games below it sort by their last update, newest first: the newest changelog entry that names the game or one of its mechanics or minigames, a date each card shows. Each card also shows how many mechanics and minigames the game has contributed so far, so coverage gaps are visible at a glance. The tab is a research queue as well as a list: <i>Sort: research pipeline</i> puts <i>Researching</i> first, then <i>To Research</i>, then the finished shelf.</p>
-    <p><b>Every game has a page.</b> Click a game's name anywhere — its card, a mechanic, a minigame — to open it: the cover, what its GameFAQs page says (platform, genre, developer, publisher, release, franchise, and how GameFAQs readers rate it, its difficulty and its length), every mechanic and minigame it contributed, its screenshots, its sources, the lineages it sits in, the codex games most related to it (a shared series, studio, director, composer or other credit, each shown as a link), and the games GameFAQs readers pair it with — those already in the codex link across, the rest can be queued for research with one click. The address carries the page (<code>#game=…</code>), so the browser's Back button returns to the list and a link can be shared. The list itself can be searched by title, developer, genre, franchise or platform, and sorted by the GameFAQs rating beside the Metacritic sorts.</p>
+    <p><b>Every game has a page.</b> Click a game's name anywhere — its card, a mechanic, a minigame — to open it: the cover, what its GameFAQs page says (platform, genre, developer, publisher, release, franchise, and how GameFAQs readers rate it, its difficulty and its length), every mechanic and minigame it contributed, its screenshots, its sources, the lineages it sits in, the codex games most related to it (a shared series, studio, director, composer or other credit, each shown as a link), and the games GameFAQs readers pair it with — those already in the codex link across, the rest can be queued for research with one click. The address carries the page (<code>#game=…</code>), so the browser's Back button returns to the list and a link can be shared. The list itself can be searched by title, developer, genre, franchise or platform (every word has to match, in any order, and quotes keep a phrase together; the other searches work the same way), and sorted by the GameFAQs rating beside the Metacritic sorts.</p>
     <p><b>Everything on a game is a filter.</b> Click a platform, a genre, a developer, a publisher, a series, a theme, a feature, an award, a year or a name in its credits on a game's page to list every game that shares it (the platforms, credits, themes and awards come from the game's Wikipedia article as well as its GameFAQs page); click one on a card in the list to narrow the list you already have. The search box takes the same filters as words — <code>platform:PC genre:"Action RPG"</code>, alongside ordinary text — and shows each one as a chip you can remove. <b>Browse</b>, under the search box, lists every value with the number of games carrying it: the ten most common of each kind at a glance, and the rest behind a <i>more</i> chip. Sources spell one thing several ways, so each value is shown in one spelling: GameFAQs' <i>Role-Playing</i> is <b>RPG</b>, and SquareSoft, Squaresoft and Square are all <b>Square</b>. The address carries the filters, so Back returns to the page you came from and a filtered list can be shared. The <b>Mechanics</b> and <b>Minigames</b> searches take the same words, answered through each row's game (<code>platform:SNES</code> on Mechanics lists every mechanic from a SNES game), plus words about the row itself: <code>cat:</code>, <code>verb:</code>, <code>want:</code> (yes, maybe, no or undecided), <code>game:</code> and <code>id:</code> for mechanics, and <code>table:yes</code> or <code>table:no</code> (whether a minigame has a reward table), <code>game:</code> and <code>id:</code> for minigames. Those two searches are not kept in the address.</p>
     <ol>
       <li><b>Queue it.</b> Add the game with status <i>To Research</i>, and write the "why" as a <b>research brief</b>: the specific question this game should answer (the queued cards marked BRIEF show the shape).</li>
@@ -5479,6 +5485,27 @@ const FACET_KEYS = {platform:"platform", plat:"platform", genre:"genre", dev:"de
 
 function facetNorm(s){ return String(s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
 
+/* The free words of every search box. Each word has to be there, in any order, and "two words" in
+   quotes stay together. Accents and curly quotes fold away, because a phone types ’ where the rows
+   have ' and nobody types the é in Pokémon. */
+function foldText(s){
+  return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').toLowerCase();
+}
+function searchTerms(text){
+  return [...foldText(text).matchAll(/"([^"]+)"|[^\s"]+/g)].map(m=> (m[1] ?? m[0]).trim()).filter(Boolean);
+}
+function textMatches(hay, terms){
+  if(!terms.length) return true;
+  const h = foldText(hay);
+  return terms.every(t=> h.includes(t));
+}
+/** Newest first. A year nobody knows ("—", or words typed by hand) sorts last: compared as a number it
+    is NaN, which leaves the games on either side of it in whatever order they came. */
+function byYearNewest(a, b){
+  const y = g=> /^\d{4}$/.test(String(g.year ?? "").trim()) ? Number(g.year) : -Infinity;
+  return y(a) === y(b) ? 0 : y(b) - y(a);
+}
+
 /* One raw string -> {canon, via}: `via` is the vocabulary spelling that matched (null when
    nothing did). A trailing parenthetical is a release qualifier ("Chunsoft (SFC)") and is
    dropped before the lookup. Never throws: an imported backup renders whatever it carries. */
@@ -5565,7 +5592,7 @@ function facetsOf(g, keep){
    colon), and so does an unknown key. Repeated facets collapse to one. */
 function parseQuery(q, keys){
   const table = keys || FACET_KEYS, facets = [];
-  const text = String(q ?? "").replace(/(^|\s)([A-Za-z]+):(?:"([^"]+)"|([^\s"]+))(?=\s|$)/g,
+  const text = String(q ?? "").replace(/[\u201c\u201d]/g, '"').replace(/(^|\s)([A-Za-z]+):(?:"([^"]+)"|([^\s"]+))(?=\s|$)/g,
     (m, pre, key, quoted, bare)=>{
       const k = Object.prototype.hasOwnProperty.call(table, key.toLowerCase()) ? table[key.toLowerCase()] : undefined;
       const v = String(quoted ?? bare).trim();
@@ -5751,12 +5778,12 @@ function catalogueCounts(rows, platforms){
     already in the codex (a queued game stays visible, marked). Earliest year first, unknown
     years last, then title. */
 function catalogueFilter(rows, state){
-  const s = state || {}, q = facetNorm(s.q);
+  const s = state || {}, words = searchTerms(s.q).map(facetNorm).filter(Boolean);
   return (Array.isArray(rows) ? rows : []).filter(r=>
       (!s.plat || (r.plat || []).includes(s.plat)) &&
       (!s.genre || (r.genre || []).includes(s.genre)) &&
       (s.showAll || r.queued || !r.in) &&
-      (!q || [r.t, ...(r.dev || []), ...(r.pub || [])].some(x=> facetNorm(x).includes(q))))
+      words.every(w=> [r.t, ...(r.dev || []), ...(r.pub || [])].some(x=> facetNorm(x).includes(w))))
     .sort((a, b)=> (a.y ?? 1e4) - (b.y ?? 1e4) || a.t.localeCompare(b.t));
 }
 /** The genre labels on a console's rows (every console when `plat` is empty) with their counts,
@@ -6073,11 +6100,23 @@ document.addEventListener("click", e=>{
 /* ============================= TABS ============================= */
 document.querySelectorAll(".tab").forEach(t=>{
   t.addEventListener("click", ()=>{
-    document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected","false"));
+    document.querySelectorAll(".tab").forEach(x=>{ x.setAttribute("aria-selected","false"); x.tabIndex = -1; });
     document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
-    t.setAttribute("aria-selected","true");
+    t.setAttribute("aria-selected","true"); t.tabIndex = 0;
     document.getElementById("view-"+t.dataset.view).classList.add("active");
   });
+  const view = document.getElementById("view-"+t.dataset.view);
+  t.id = "tab-"+t.dataset.view; t.setAttribute("aria-controls", view.id);
+  view.setAttribute("role","tabpanel"); view.setAttribute("aria-labelledby", t.id);
+  t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1;
+});
+// One Tab stop for the row of tabs; the arrows, Home and End move along it.
+document.querySelector(".tabs").addEventListener("keydown", e=>{
+  const all = [...document.querySelectorAll(".tab")], at = all.indexOf(document.activeElement);
+  const to = {ArrowRight:(at + 1) % all.length, ArrowLeft:(at - 1 + all.length) % all.length, Home:0, End:all.length - 1}[e.key];
+  if(at < 0 || to === undefined || e.metaKey || e.ctrlKey || e.altKey) return;
+  e.preventDefault();
+  all[to].click(); all[to].focus();
 });
 
 /* ============================= FILTERS ============================= */
@@ -6152,6 +6191,8 @@ function gameGroupEl(group, open, opened, noun, extra){
 
 /* ============================= MECHANIC CARDS ============================= */
 const openSet = new Set(), openGames = new Set();
+/** Everything a mechanic's card says, for a search: the Mechanics tab and My Game read the same text. */
+function mechText(m){ return [m.id, m.name, m.game, m.cat, m.how, m.loop, m.notes, ...(m.verbs || [])].filter(Boolean).join(" "); }
 /* Notes being typed and not yet saved, by mechanic id: a re-render rebuilds every card, and the box comes
    back open with the draft in it. In memory only. */
 const noteDrafts = new Map();
@@ -6167,7 +6208,7 @@ function keepFocus(render){
   if(el) el.focus({preventScroll:true});
 }
 function renderCards(){
-  const rawQ = $("#q").value.trim(), pq = parseQuery(rawQ, MECH_QUERY_KEYS), q = pq.text.toLowerCase();
+  const rawQ = $("#q").value.trim(), pq = parseQuery(rawQ, MECH_QUERY_KEYS), terms = searchTerms(pq.text);
   const g = $("#fGame").value, w = $("#fWant").value;
   const gameMemo = new Map(), gameOf = t => { if(!gameMemo.has(t)) gameMemo.set(t, gameByTitle(t)); return gameMemo.get(t); };
   const exactTitles = exactTitlesOf(allGames());
@@ -6181,11 +6222,7 @@ function renderCards(){
     if(w==="__undecided"){ if(m.want) return false; }
     else if(w && m.want!==w) return false;
     if(pq.facets.length && !matchesRowQuery(m, m.game, gameOf(m.game), pq.facets, exactTitles)) return false;
-    if(q){
-      const hay = (m.name+" "+m.game+" "+m.cat+" "+m.how+" "+m.loop+" "+(m.notes||"")).toLowerCase();
-      if(!hay.includes(q)) return false;
-    }
-    return true;
+    return textMatches(mechText(m), terms);
   });
   sortRows(list, sortBy, m=>m.name);
   const groups = groupRows(list, m=>m.game, sortBy, rowDate);
@@ -6226,8 +6263,8 @@ function renderCards(){
         ${(m.verbs||[]).length?`<div class="field"><div class="flabel">Discovery verb</div><div class="verb-tags">${m.verbs.map(v=>`<span class="verb-tag" title="${esc(VERBS[v]||"")}">${esc(v)}</span>`).join("")}</div></div>`:""}
         ${refsHTML(m.refs)}
         <div class="controls">
-          <span><span class="ctl-label">Rating</span><span class="stars">${[1,2,3,4,5].map(i=>`<button class="star ${m.rating>=i?"lit":""}" data-r="${i}" aria-label="Rate ${i} of 5">★</button>`).join("")}</span></span>
-          <span><span class="ctl-label">In my game?</span><span class="want-group">${["Yes","Maybe","No"].map(v=>`<button class="wbtn ${m.want===v?"on-"+v:""}" data-w="${v}">${v}</button>`).join("")}</span></span>
+          <span><span class="ctl-label">Rating</span><span class="stars">${[1,2,3,4,5].map(i=>`<button class="star ${m.rating>=i?"lit":""}" data-r="${i}" aria-label="Rate ${i} of 5" aria-pressed="${m.rating===i}">★</button>`).join("")}</span></span>
+          <span><span class="ctl-label">In my game?</span><span class="want-group">${["Yes","Maybe","No"].map(v=>`<button class="wbtn ${m.want===v?"on-"+v:""}" data-w="${v}" aria-pressed="${m.want===v}">${v}</button>`).join("")}</span></span>
           <button class="btn" data-editnote>${draft === undefined ? "Edit notes" : "Save notes"}</button>
           ${added.has(m.id) ? `<button class="btn" data-remove>Remove</button>` : ""}
         </div>
@@ -6404,7 +6441,7 @@ function sortGames(games, mode, dates){
   if(mode==="us")  return games.sort(byScore(g=>g.us));
   if(mode==="gf")  return games.sort(byScore(g=> g.gf && g.gf.rating && g.gf.rating.v != null ? g.gf.rating.v : null));
   if(mode==="updated") return sortByLastChange(games, dates || gameChangeDates(CHANGES, allMechs(), MINIGAMES));
-  if(mode==="year")return games.sort((a,b)=>(b.year||0)-(a.year||0));
+  if(mode==="year")return games.sort(byYearNewest);
   if(mode==="gap") return games.sort((a,b)=>{
     const ag=userGap(a), bg=userGap(b);
     if(ag==null && bg==null) return a.title.localeCompare(b.title);
@@ -6463,7 +6500,7 @@ function gfRatingChip(g){
   if(!r || r.v == null) return "";
   return ` · <span class="g-gf" title="GameFAQs user rating${r.n?` from ${r.n.toLocaleString()} users`:""}">GameFAQs ★ ${esc(r.v)}/5</span>`;
 }
-// Facets AND together; whatever is left of the query is a substring search, which also sees the
+// Facets AND together; whatever is left of the query is a search for its words, which also sees the
 // folded spellings, so typing "rpg" finds what a "Role-Playing" label means.
 function gameMatches(g, q){
   if(!q) return true;
@@ -6472,8 +6509,8 @@ function gameMatches(g, q){
   if(!text) return true;
   const gf = g.gf || {}, f = facetsOf(g);
   const hay = [g.title, g.dev, g.status, gf.plat, ...(gf.genre||[]), ...(gf.fr||[]), ...(gf.aka||[]), g.wp,
-    ...FACET_KINDS.flatMap(k=> [...f[k]])].filter(Boolean).join(" ").toLowerCase();
-  return hay.includes(text.toLowerCase());
+    ...FACET_KINDS.flatMap(k=> [...f[k]])].filter(Boolean).join(" ");
+  return textMatches(hay, searchTerms(text));
 }
 function renderGames(){
   const box = $("#gameCards"); box.innerHTML = "";
@@ -6933,13 +6970,13 @@ function gameShotsHTML(title){
   const list = shotsFor(title);
   if(!list.length) return "";
   return `<div class="game-shots">${list.map(s=>
-    `<img src="${esc(s.src)}" alt="${esc(s.cap)}" title="${esc(s.cap)}" loading="lazy"
-          data-shot="${esc(s.src)}" onerror="this.remove()">`).join("")}</div>`;
+    `<button type="button" class="shot-thumb" data-shot="${esc(s.src)}" title="${esc(s.cap)}" aria-label="Enlarge: ${esc(s.cap)}"><img src="${esc(s.src)}" alt="" loading="lazy"
+          onerror="this.parentElement.remove()"></button>`).join("")}</div>`;
 }
 function wireShotThumbs(rootEl){
-  rootEl.querySelectorAll("[data-shot]").forEach(img=>{
-    img.addEventListener("click", ()=>{
-      const shot = SHOTS.find(s=>s.src===img.dataset.shot);
+  rootEl.querySelectorAll("[data-shot]").forEach(thumb=>{
+    thumb.addEventListener("click", ()=>{
+      const shot = SHOTS.find(s=>s.src===thumb.dataset.shot);
       if(!shot) return;
       const list = shotsFor(shot.game);
       openLightbox(list, Math.max(0, list.indexOf(shot)));
@@ -6997,10 +7034,13 @@ function shotCellError(img){
   }
 }
 
+let lbFrom = null; // what opened the viewer, so closing it puts the keyboard back there
 function openLightbox(list, at){
   lbList = list; lbAt = at;
   lbShow();
+  lbFrom = document.activeElement;
   $("#lightbox").classList.add("open");
+  $("#lbClose").focus();
 }
 function lbShow(){
   const s = lbList[lbAt];
@@ -7009,7 +7049,11 @@ function lbShow(){
   $("#lbCap").textContent = s.cap;
   $("#lbSub").textContent = `${s.game} · ${s.type} · source: ${s.from} (see shots/SOURCES.md)`;
 }
-function lbClose(){ $("#lightbox").classList.remove("open"); }
+function lbClose(){
+  $("#lightbox").classList.remove("open");
+  if(lbFrom && lbFrom.isConnected) lbFrom.focus({preventScroll:true});
+  lbFrom = null;
+}
 $("#lbClose").addEventListener("click", lbClose);
 $("#lbPrev").addEventListener("click", ()=>{ lbAt = (lbAt-1+lbList.length)%lbList.length; lbShow(); });
 $("#lbNext").addEventListener("click", ()=>{ lbAt = (lbAt+1)%lbList.length; lbShow(); });
@@ -7017,6 +7061,11 @@ $("#lightbox").addEventListener("click", e=>{ if(e.target===e.currentTarget) lbC
 document.addEventListener("keydown", e=>{
   if(!$("#lightbox").classList.contains("open")) return;
   if(e.key==="Escape") lbClose();
+  else if(e.key==="Tab"){ // it says it is modal, so Tab stays among its own buttons
+    const btns = [...$("#lightbox").querySelectorAll("button")], at = btns.indexOf(document.activeElement);
+    e.preventDefault();
+    btns[(at + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+  }
   else if(e.key==="ArrowLeft") { lbAt = (lbAt-1+lbList.length)%lbList.length; lbShow(); }
   else if(e.key==="ArrowRight"){ lbAt = (lbAt+1)%lbList.length; lbShow(); }
 });
@@ -7124,7 +7173,7 @@ function ytLink(m){
 const openMgGames = new Set();
 let mgExpanded = false;
 function renderMinigames(){
-  const rawQ = $("#mgq").value.trim(), pq = parseQuery(rawQ, MG_QUERY_KEYS), q = pq.text.toLowerCase();
+  const rawQ = $("#mgq").value.trim(), pq = parseQuery(rawQ, MG_QUERY_KEYS), terms = searchTerms(pq.text);
   const g = $("#mgGame").value, favOnly = $("#mgFav").checked;
   const gameMemo = new Map(), gameOf = t => { if(!gameMemo.has(t)) gameMemo.set(t, gameByTitle(t)); return gameMemo.get(t); };
   const exactTitles = exactTitlesOf(allGames());
@@ -7135,11 +7184,7 @@ function renderMinigames(){
     if(favOnly && !store.minigameFavs[m.id]) return false;
     if(newOnly && !isFresh(m.id)) return false;
     if(pq.facets.length && !matchesRowQuery(m, m.g, gameOf(m.g), pq.facets, exactTitles)) return false;
-    if(q){
-      const hay = (m.n+" "+m.g+" "+m.p+" "+m.r+" "+m.l+" "+(m.rt||[]).map(r=>r.at+" "+r.get).join(" ")).toLowerCase();
-      if(!hay.includes(q)) return false;
-    }
-    return true;
+    return textMatches([m.id, m.n, m.g, m.p, m.r, m.l, ...(m.rt||[]).flatMap(r=> [r.at, r.get])].join(" "), terms);
   });
   sortRows(list, sortBy, m=>m.n);
   const groups = groupRows(list, m=>m.g, sortBy, rowDate);
@@ -7271,9 +7316,9 @@ function saveBoardNote(ta){
 function renderMyGame(){
   // The redraw below replaces a box still being typed in, so its text is saved before the store is read.
   if(document.activeElement && document.activeElement.matches("#myBoard .bucket-note")) saveBoardNote(document.activeElement);
-  const q = $("#myq").value.trim().toLowerCase();
+  const terms = searchTerms($("#myq").value);
   const pool = myPool();
-  const match = m => !q || (m.name+" "+m.game+" "+m.cat+" "+m.how+" "+m.loop+" "+(m.notes||"")).toLowerCase().includes(q);
+  const match = m => textMatches(mechText(m), terms);
 
   // Tallies count the whole pool; the list below is what the filters let through.
   // A placement in a system the board no longer has counts as unsorted, or the row would be nowhere.
@@ -7343,7 +7388,7 @@ function renderMyGame(){
           </select>
         </div>`;
       }).join("") || `<div class="mine-row" style="color:var(--ink-faint); font-size:13px">Nothing here yet.</div>`}
-      ${g.unsorted ? "" : `<textarea class="bucket-note" data-note="${g.k}" placeholder="How this system works in your game — the rules these mechanics have to serve…">${esc(store.myGame.notes[g.k]||"")}</textarea>`}
+      ${g.unsorted ? "" : `<textarea class="bucket-note" data-note="${g.k}" aria-label="Notes on ${esc(g.n)}" placeholder="How this system works in your game — the rules these mechanics have to serve…">${esc(store.myGame.notes[g.k]||"")}</textarea>`}
     </section>`).join("");
 
   board.querySelectorAll("[data-assign]").forEach(sel=>{
