@@ -1,6 +1,6 @@
 # Claims that rest on one recorded source
 
-A full audit on 2026-12-24 compared every row with its game's digest. These 145 statements in 33 games are in a live
+A full audit on 2026-12-24 compared every row with its game's digest. These 137 statements in 30 games are in a live
 row while the digest records a single source for them. The rule is two (`docs/research/README.md`), so each one needs settling.
 None is known to be wrong. A second source may already say it without the digest having recorded that, so read it before cutting.
 
@@ -34,12 +34,6 @@ Digest: [`breath-of-fire-iv`](research/breath-of-fire-iv.md)
 Digest: [`clair-obscur-expedition-33`](research/clair-obscur-expedition-33.md)
 
 - M160 · how · “win FOUR different battles with it” — see line 53 of the digest
-
-## CrossCode
-
-Digest: [`crosscode`](research/crosscode.md)
-
-- M292 · how · “Rookie Harbor's Chef Sandwich, for one, takes two Veggie Sets, two Fruit Sets and 950 credits” — only [gf:79506 §Trader Book, SpriteRain v35]
 
 ## Dragon Quest VII
 
@@ -230,14 +224,6 @@ Digest: [`suikoden-ii`](research/suikoden-ii.md)
 - g058 · rt · “instant loss, pay the full wager” — only [wiki:suikoden.fandom.com/Chinchirorin]
 - g058 · rt · “instant win, 3x wager” — only [wiki:suikoden.fandom.com/Chinchirorin]
 
-## Suikoden V
-
-Digest: [`suikoden-v`](research/suikoden-v.md)
-
-- M187 · how · “a strong special usable once per battle” — only [gf:60774 §Tactics, 29_Rooks]
-- M281 · how · “Soybeans open miso and soy sauce, wheat opens beer, fruit opens wine, rice opens sake, gold opens gold craftworks.” — only [gf:42465 §Build Up Your Achievements, popemobile v0.98]
-- M281 · loop · “the same route now pays several times more” — only [gf:42465 §Build Up Your Achievements, popemobile v0.98]
-
 ## Terranigma
 
 Digest: [`terranigma`](research/terranigma.md)
@@ -298,15 +284,6 @@ Digest: [`wild-arms`](research/wild-arms.md)
 - M150 · how · “a gust of wind on the Mountain Pass, watching boulders come down Mount Zenom, lighting two torches by a monument in the Sand River, passing a warrior statue's three-fight challenge at the Tripillar, trading with a swordsman in Adlehyde, setting off three machines in the Epitaph Sea” — only [gf:21324 §Mountain Pass, DavidK5 v9.0]
 - g064 · p · “claim that round's prizes — which do NOT carry over, so stopping early forfeits everything below” — only [gf:21324 §Spell name- Description MP cost, DavidK5 v9.0]
 - g064 · rt · “Duplicator, 3 Nectar, Full Libra” — only [wiki:wildarms.fandom.com/Ancient Arena]
-
-## Xenoblade Chronicles
-
-Digest: [`xenoblade-chronicles`](research/xenoblade-chronicles.md)
-
-- M286 · how · “from rank II gems in the first colony to rank V on the last island” — only [gf:62859 §Collectopaedia, Split_Infinity]
-- M287 · how · “A quality pushed past 200% gives a gem one grade higher, and past 300% (Mega Heat) gives two.” — only [wiki:xenoblade.fandom.com/Gem Crafting]
-- M287 · how · “combining two to eight ether crystals or cylinders” — only [gf:65405 §Combining Items, zerokid v1.33]
-- M288 · how · “one of five sectors rated out of five stars” — only [gf:64875 §Basics, zerokid v1.12]
 
 ## Xenogears
 

@@ -49,7 +49,7 @@ notes: The trade economy turns scenery into currency. Botanics sit in every area
 pointers: [gf:79506 §Trader Book, SpriteRain v35] [gf:79506 §Trophies, SpriteRain v35] [wiki:crosscode.fandom.com/Traders] [wiki:crosscode.fandom.com/Botanics]
 row: M292
 - A trade requires particular items in addition to credits [wiki:crosscode.fandom.com/Traders] [gf:79506 §Trader Book, SpriteRain v35]
-- Rookie Harbor's trades include a Chef Sandwich for 2 Veggie Sets, 2 Fruit Sets and 950 credits, and a Cross Sandwich for 7 Veggie Sets, 7 Fruit Sets, 3 Spice Sets and 5,000 credits [gf:79506 §Trader Book, SpriteRain v35]
+- Rookie Harbor's trades include a Chef Sandwich for 2 Veggie Sets, 2 Fruit Sets and 950 credits, and a Cross Sandwich for 7 Veggie Sets, 7 Fruit Sets, 3 Spice Sets and 5,000 credits [gf:79506 §Trader Book, SpriteRain v35] [wiki:crosscode.fandom.com/Chef Sandwich]
 - Botanics are destructible objects that can drop items often used in trade [wiki:crosscode.fandom.com/Botanics]; the walkthrough lists each area's botanics with their drops [gf:79506 §Chapter 12: Questing, SpriteRain v35]
 - Some traders and trades open only after story points or quests, and a trader counts as found only once its menu has been opened, again after new trades appear [wiki:crosscode.fandom.com/Traders]; the walkthrough advises checking every trader after every quest for the trophies [gf:79506 §Trader Book, SpriteRain v35]
 - Trophies come at 25, 50, 75 and 100 percent of traders found and of environmental objects analysed [gf:79506 §Trophies, SpriteRain v35] [wiki:crosscode.fandom.com/Traders]
@@ -113,3 +113,4 @@ row: g100
 ## Codex delta
 - (ids after the splice)
 - 2026-09-15: no plain-text Full Game Guide exists to read under the owner's rule (the only one is HTML), so nothing changed beyond the Triage flags.
+- 2026-12-24: the one-source pass. The CrossCode Wiki gives the same Chef Sandwich trade, 950 credits included, which backs M292.

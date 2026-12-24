@@ -98,7 +98,7 @@ verbs: Shop stock, Traded
 pointers: [gf:42465 §Build Up Your Achievements, popemobile v0.98] [gf:60774 §Money Making and Trade, 29_Rooks]
 row: M281
 - Trading a lot of the basic items unlocks new tradable items which offer by far the largest profits, so the cheap goods should not be neglected [gf:42465 §Build Up Your Achievements, popemobile v0.98]
-- The unlock chain pairs each staple with its refined form: soybeans to miso and soy sauce, wheat to beer, fruit to wine, rice to sake, and gold to gold craftworks [gf:42465 §Build Up Your Achievements, popemobile v0.98]
+- The unlock chain pairs each staple with its refined form: soybeans to miso and soy sauce, wheat to beer, fruit to wine, rice to sake, and gold and silver to gold craftworks [gf:42465 §Build Up Your Achievements, popemobile v0.98] [wiki:suikoden.fandom.com/Soybeans] [wiki:suikoden.fandom.com/Wheat] [wiki:suikoden.fandom.com/Fruit] [wiki:suikoden.fandom.com/Rice] [wiki:suikoden.fandom.com/Gold Craftworks]
 - A second author states the same rule independently: more trade items become available if you buy and sell many of the lower-level items [gf:60774 §Money Making and Trade, 29_Rooks]
 - The exact quantity needed is not known to the guide's author, though selling a large number at once appears to help — recorded as the guide's own uncertainty [gf:42465 §Build Up Your Achievements, popemobile v0.98]
 - Prices differ from town to town, and the walkthrough's tables show it: sugar is 100 in Sol-Falena against 55 in Raftfleet, soybeans 440 against 300 [gf:60774 §Money Making and Trade, 29_Rooks]
@@ -137,7 +137,8 @@ casino, arena or fishing game appears anywhere in the 35-guide list. Recorded, n
 
 ### Upgrades
 - A formation is chosen under Formation, then Rearrange, and grants a party-wide status bonus — Double Arm gives +2 Physical Defence and +2 Magical Defence [gf:60774 §Tactics, 29_Rooks]
-- Every formation also carries a special skill usable once per battle at the cost of a turn; the Standard formation's heals a small amount of HP [gf:60774 §Tactics, 29_Rooks]
+- Every formation also carries a special skill usable once per battle [gf:60774 §Tactics, 29_Rooks] [wiki:suikoden.fandom.com/Suikoden V: Battle Formations]
+- Using it costs a turn, and the Standard formation's heals a small amount of HP [gf:60774 §Tactics, 29_Rooks]
 - Which formation is worth using depends on who is in the party, and because many parties have required members, the guide's author switches formation frequently to suit the roster he is given [gf:60774 §Tactics, 29_Rooks]
 - Weapons come in three ranges, and the grid on the Rearrange window decides whether they connect: short-range weapons attacking from the back row will rarely land at all [gf:60774 §Tactics, 29_Rooks]
 - The headquarters physically grows with the story — after the coronation it expands a level downward, opening a floor below the one the party had been using [gf:42169 §Quick FAQ, yangxu]
@@ -176,3 +177,4 @@ casino, arena or fishing game appears anywhere in the 35-guide list. Recorded, n
 - (ids after the splice)
 - 2026-09-15: the Most Recommended walkthrough, 42244, read under the owner's rule; GameFAQs flags a second one, 60774, which stays grep only. It gives formations found in chests and attack ranges a second author, and adds what war battles cost, the endings' Star counts and two partial answers to the castle-facility question. No row was edited.
 - 2026-09-21: the sources pass. M186 sourced from the Suikoden Wiki, Captain_K's Army Battles Guide (now read) and Cyril's walkthrough. It now names two Victory+ prizes, and loses its definition of a Victory+ and its two series firsts, which rested on one source each.
+- 2026-12-24: the one-source pass. The Suikoden Wiki backs M187's once-per-battle skill and every unlock M281 names; no second source measures how much more a refined good pays, so the loop no longer says several times.
