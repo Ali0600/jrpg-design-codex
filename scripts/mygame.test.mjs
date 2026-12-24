@@ -276,3 +276,195 @@ test("added games and mechanics merge entry by entry", () => {
   const twins = [{ title: "A", why: "1" }, { title: "A", why: "2" }];
   assert.deepEqual(mergeSaved({ g: twins }, { g: twins }, { g: [...twins, { title: "B" }] }).g.length, 3, "two entries sharing a title stay two");
 });
+
+// ---------------------------------------------------------------- Export design brief
+
+const { designBrief } = new Function(extractData(extractScript(HTML)) + "; return {designBrief: typeof designBrief === 'undefined' ? undefined : designBrief};")();
+
+const mech = (id, over) => ({ id, game: "Game " + id, name: "Name " + id, cat: "Party & Buildcraft", how: `How ${id}.`, loop: `Loop ${id}.`, notes: `Notes ${id}.`, want: "Yes", ...over });
+const game = (id, over) => ({ id, g: "Game " + id, n: "Name " + id, p: `Play ${id}.`, r: `Pays ${id}.`, l: `Lesson ${id}.`, ...over });
+const brief = ({ mechs = [], minigames = [], assign = {}, notes = {}, pillars = {} } = {}) =>
+  designBrief({ mechs, minigames, myGame: { assign, notes, pillars }, date: "2026-12-24" });
+const headings = md => md.split("\n").filter(l => /^## /.test(l));
+/** One section's text, by its title, without the rule that closes it. */
+const part = (md, title) => md.split(/\n\n---\n\n/).find(s => new RegExp(`^## \\d+\\. ${title}\n`).test(s + "\n"));
+
+test("a small board exports as this exact brief", () => {
+  const md = brief({
+    mechs: [mech("M001"), mech("M002", { want: "Maybe" }), mech("M003")],
+    minigames: [game("g001", { rt: [{ at: "First place", get: "Gold Card" }] })],
+    assign: { M001: "combat", M002: "combat" }, notes: { combat: "Defence is the skill." }, pillars: { M001: [3, 1], M002: [] },
+  });
+  assert.equal(md, `# My game: design brief
+
+> Exported from the JRPG Design Codex on 2026-12-24. Codex IDs (\`M001\`, \`g001\`) are cited throughout.
+>
+> 3 mechanics (2 Yes, 1 Maybe): 2 placed in a system, 1 unsorted. 1 saved minigame idea.
+
+---
+
+## 1. Discovery & Traversal
+
+*How the world hides things, and how you reach them.*
+
+Nothing placed here yet.
+
+---
+
+## 2. Combat (Timing)
+
+*The fight itself — defence as the skill expression.*
+
+> Defence is the skill.
+
+### Name M001
+
+\`M001\` · Game M001 · Party & Buildcraft
+
+**How it works.** How M001.
+
+**Reward loop.** Loop M001.
+
+**Adaptation.** Notes M001.
+
+**Pillars.** I. The world rewards exploration · III. Discovery breeds discovery
+
+### Name M002
+
+\`M002\` · Game M002 · Party & Buildcraft · Maybe
+
+**How it works.** How M002.
+
+**Reward loop.** Loop M002.
+
+**Adaptation.** Notes M002.
+
+**Pillars.** None of the five.
+
+---
+
+## 3. Progression & Upgrades
+
+*Everything that grows: party, gear, tools, shops.*
+
+Nothing placed here yet.
+
+---
+
+## 4. Minigames & Venues
+
+*Side activities that pay back into the main game.*
+
+Nothing placed here yet.
+
+---
+
+## 5. World & Base-building
+
+*The place that becomes yours.*
+
+Nothing placed here yet.
+
+---
+
+## 6. Parked
+
+*Worth loving, not worth building here.*
+
+Nothing placed here yet.
+
+---
+
+## 7. Unsorted
+
+*Not yet placed in a system.*
+
+### Name M003
+
+\`M003\` · Game M003 · Party & Buildcraft
+
+**How it works.** How M003.
+
+**Reward loop.** Loop M003.
+
+**Adaptation.** Notes M003.
+
+**Pillars.** Not yet judged.
+
+---
+
+## 8. Minigame ideas
+
+### Name g001
+
+\`g001\` · Game g001
+
+**How it plays.** Play g001.
+
+**Rewards.** Pays g001.
+
+| Condition | Reward |
+|---|---|
+| First place | Gold Card |
+
+**Design lesson.** Lesson g001.
+
+---
+
+## 9. Pillar coverage
+
+| Pillar | Test question | Mechanics |
+|---|---|---|
+| I. The world rewards exploration | If a player wanders off the path here, do they get something? (item, lore, upgrade, secret, or more game) | 1 |
+| II. Everything has upgrades | Does this system have its own progress bar? Can the player make it better over time? | 0 |
+| III. Discovery breeds discovery | Does this reward chain into another reward? | 1 |
+| IV. Rewards are layered | How many progress systems does completing this touch? Aim for two or more. | 0 |
+| V. Knowledge is a reward | Can a player be rewarded here just for paying attention? | 0 |
+
+Judged against the pillars so far: 2 of 3.
+`);
+});
+
+test("a board with nothing on it exports nothing, and any one kind of work is enough to export", () => {
+  assert.equal(brief(), "");
+  assert.equal(brief({ assign: { M001: "combat" }, pillars: { M001: [1] }, notes: { combat: "  " } }), "", "leftovers of a mechanic no longer shortlisted, and a blank note");
+  assert.match(brief({ mechs: [mech("M001")] }), /### Name M001/);
+  assert.match(brief({ minigames: [game("g001")] }), /### Name g001/);
+  assert.match(brief({ notes: { world: "A town that grows." } }), /> A town that grows\./);
+});
+
+test("the unsorted and minigame sections appear only when they hold something", () => {
+  const systems = ["## 1. Discovery & Traversal", "## 2. Combat (Timing)", "## 3. Progression & Upgrades", "## 4. Minigames & Venues", "## 5. World & Base-building", "## 6. Parked"];
+  assert.deepEqual(headings(brief({ mechs: [mech("M001")], assign: { M001: "parked" } })), [...systems, "## 7. Pillar coverage"]);
+  assert.deepEqual(headings(brief({ minigames: [game("g001")] })), [...systems, "## 7. Minigame ideas", "## 8. Pillar coverage"]);
+});
+
+test("a mechanic filed under a system the board no longer has is exported as unsorted", () => {
+  for (const gone of ["gone", "constructor"]) {
+    const md = brief({ mechs: [mech("M001")], assign: { M001: gone } });
+    assert.match(part(md, "Unsorted") ?? "", /### Name M001/, gone);
+    assert.match(md, /0 placed in a system, 1 unsorted/, gone);
+  }
+});
+
+test("the brief ignores a pillar number that is not a pillar, as the strip does", () => {
+  const md = brief({ mechs: [mech("M001"), mech("M002")], pillars: { M001: [9, 2, 2], M002: "1" } });
+  assert.match(md, /\*\*Pillars\.\*\* II\. Everything has upgrades\n/);
+  assert.match(md, /\*\*Pillars\.\*\* Not yet judged\.\n/);
+  assert.match(part(md, "Pillar coverage"), /\| II\. .* \| 1 \|\n/);
+});
+
+test("what the owner typed cannot break the brief's structure", () => {
+  const md = brief({
+    mechs: [mech("M001", { name: "Two\nlines", how: "<!-- hidden", notes: "# Not a heading\n\n- a point" }), mech("C1", { game: "", cat: "", how: "", loop: " ", notes: "" })],
+    minigames: [game("g001", { rt: [{ at: "1st | 2nd\nplace", get: "A" }] })],
+    notes: { combat: "First rule.\n## 9. Not a section\n---" },
+  });
+  assert.equal(headings(md).length, 9);
+  assert.match(part(md, "Combat \\(Timing\\)"), /\n> First rule\.\n> ## 9\. Not a section\n> ---\n/);
+  assert.match(md, /\n### Two lines\n/);
+  assert.match(md, /\*\*How it works\.\*\* \\<!-- hidden\n/);
+  assert.match(md, /\*\*Adaptation\.\*\*\n\n> # Not a heading\n>\n> - a point\n/);
+  assert.match(md, /\n\| 1st \\\| 2nd place \| A \|\n/);
+  assert.match(md, /### Name C1\n\n`C1`\n\n\*\*Pillars\.\*\*/, "a field left empty leaves no label behind");
+});

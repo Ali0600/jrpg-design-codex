@@ -334,6 +334,40 @@ describe("the codex in Chrome", { skip, concurrency: 4 }, () => {
     assert.match(await page.eval(`document.querySelector("#myCount").textContent`), /^1 of 3 /);
   });
 
+  test("Export design brief downloads the whole board as Markdown", async t => {
+    const { page, session } = await open(t, { saved: { overrides: { M001: { want: "Yes", notes: "My own words." }, M002: { want: "Maybe" }, M003: { want: "Yes" } },
+      minigameFavs: { g027: true }, myGame: { assign: { M001: "combat" }, notes: { combat: "Defence first." }, pillars: { M001: [2] } } } });
+    await tab(page, "mygame");
+    // A search and a chosen system narrow what is on screen, never what is exported.
+    await page.eval(`(()=>{ const i=document.querySelector("#myq"); i.value="zzzz"; i.dispatchEvent(new Event("input")); [...document.querySelectorAll("#myChips .chip")].find(c=>/^World/.test(c.textContent)).click(); })()`);
+    await page.click(`#myBoard [data-note="world"]`); await page.type("Typed just now.");
+    await page.click("#btnBrief");
+    const [file, ...more] = await session.downloads();
+    assert.deepEqual(more, []);
+    const names = await page.eval(`["M001","M002","M003"].map(id=> BASE_MECHS.find(m=>m.id===id).name).concat(MINIGAMES.find(m=>m.id==="g027").n)`);
+    const day = await page.eval(`(()=>{ const d=new Date(); return [d.getFullYear(), d.getMonth()+1, d.getDate()].map(n=>String(n).padStart(2,"0")).join("-"); })()`);
+    assert.equal(file.name, `jrpg-design-brief-${day}.md`);
+    assert.deepEqual(file.text.match(/^### .*$/gm), [names[0], names[2], names[3]].map(n => "### " + n));
+    for (const line of ["> Defence first.", "> Typed just now.", "**Adaptation.** My own words.", "**Pillars.** II. Everything has upgrades"]) assert.ok(file.text.split("\n").includes(line), line);
+    assert.match(await page.eval(`document.querySelector("#briefNote").textContent`), /2 mechanics.*1 minigame idea/);
+  });
+
+  test("an empty board says what to do instead of downloading an empty brief", async t => {
+    const { page, session } = await open(t, { saved: { overrides: { M002: { want: "Maybe" } } } });
+    await tab(page, "mygame");
+    await page.click("#btnBrief");
+    const said = await page.eval(`document.querySelector("#briefNote").textContent`);
+    assert.match(said, /Nothing to export yet/); assert.match(said, /Mechanics tab/); assert.match(said, /Include Maybe/);
+    assert.equal(await visible(page, "#briefNote"), true);
+    await page.click("#myMaybe");
+    assert.equal(await page.eval(`document.querySelector("#briefNote").textContent`), "", "the message goes once the board changes");
+    await page.click("#btnBrief");
+    // Downloads arrive in order, so an empty file from the first click would be here beside this one.
+    const files = await session.downloads();
+    assert.equal(files.length, 1);
+    assert.match(files[0].text, /1 mechanic \(0 Yes, 1 Maybe\)/);
+  });
+
   test("a filter link opens the Games tab every time, not only the first", async t => {
     const { page } = await open(t, { saved: { overrides: { M001: { want: "Yes" } } } });
     for (const time of ["first", "second"]) {

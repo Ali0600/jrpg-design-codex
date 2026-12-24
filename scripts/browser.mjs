@@ -11,7 +11,7 @@
  */
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, normalize, sep } from "node:path";
 
@@ -145,7 +145,22 @@ export async function openBrowser({ chrome, root, html }) {
   return {
     async session() {
       const { browserContextId } = await send("Target.createBrowserContext");
-      return { page: () => newPage(browserContextId), close: () => send("Target.disposeBrowserContext", { browserContextId }) };
+      const downloadPath = mkdtempSync(join(profile, "downloads-"));
+      await send("Browser.setDownloadBehavior", { behavior: "allow", browserContextId, downloadPath });
+      return {
+        page: () => newPage(browserContextId),
+        /** Waits until the pages have downloaded `n` files, then gives every one as {name, text}. */
+        async downloads(n = 1) {
+          const end = Date.now() + 5000;
+          for (;;) {
+            const names = readdirSync(downloadPath).sort(), done = names.filter(f => !/\.crdownload$|^\./.test(f));
+            if (done.length >= n && done.length === names.length) return done.map(name => ({ name, text: readFileSync(join(downloadPath, name), "utf8") }));
+            if (Date.now() > end) throw new Error(`${done.length} of ${n} downloads finished; the folder holds: ${names.join(", ") || "nothing"}`);
+            await new Promise(r => setTimeout(r, 25));
+          }
+        },
+        close: () => send("Target.disposeBrowserContext", { browserContextId }),
+      };
     },
     async close() {
       // Chrome drops the socket instead of answering this one, so the exit is what gets waited for.
