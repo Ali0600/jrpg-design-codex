@@ -17,6 +17,7 @@ Codex: `Xenoblade Chronicles` (2010, Wii) · GameFAQs: `/wii/960564-xenoblade-ch
 | 62860 | Map/Unique Monster Data | Split_Infinity | — | 10/27/2011 | In-Depth Guides | 66 | https://gamefaqs.gamespot.com/wii/960564-xenoblade-chronicles/faqs/62860 |
 | 62870 | Colony 6 Immigrant Guide | yavian2001 | — | 08/26/2011 | In-Depth Guides | 6 | https://gamefaqs.gamespot.com/wii/960564-xenoblade-chronicles/faqs/62870 |
 | 66310 | Skill Guide | zerokid | 1.01 | 06/08/2013 | In-Depth Guides | 68 | https://gamefaqs.gamespot.com/wii/960564-xenoblade-chronicles/faqs/66310 |
+| web | Xenoblade Chronicles beginner's guide, page 8 | GamesRadar | — | — | www.gamesradar.com | — | https://www.gamesradar.com/xenoblade-chronicles-beginners-guide/8/ |
 
 Coverage 62859: single page, 24,467 chars, 495 lines, 10 sections — the Collectopaedia section read
 in full (8,406 chars, every area page with its row and page rewards); one grep (reward and complete,
@@ -107,12 +108,13 @@ loop: gather crystals from deposits and monsters → refine the quality you want
 notes: Two ideas for the owner's pillar. The refinement is an upgrade track inside the crafting system itself: a player who learns to stop at 99% makes better gems than one who crafts greedily, which is knowledge as a reward. And party relationships feed a non-combat system, since the turns come from the pair's affinity and the support from everyone else's, so time spent bonding characters pays off at the furnace. Copy the rule that a near miss is kept rather than wasted; drop the save-and-reset habit the guide recommends by making the top end less random.
 pointers: [gf:65405 §The Creation Process, zerokid v1.33] [gf:65405 §Crafting Mega Heat Gems, zerokid v1.33] [wiki:xenoblade.fandom.com/Gem Crafting]
 row: M287
-- A gem takes two to eight crafting items; shared qualities add together, and once any quality passes 100% no more items can be added [gf:65405 §Combining Items, zerokid v1.33]
+- A gem takes two to eight crafting items; shared qualities add together, and once any quality passes 100% no more items can be added [gf:65405 §Combining Items, zerokid v1.33] [web:www.gamesradar.com/xenoblade-chronicles-beginners-guide/8/]
 - Crystals carry up to four qualities and cylinders one, each quality at most 99% [gf:65405 §Combining Items, zerokid v1.33]
 - The engineer decides the flames: a strong flame raises one quality 3–10%, a medium flame every quality 1–5%, a gentle flame the cylinder gauge 30–70%, and each filled gauge is one more cylinder to keep [gf:65405 §The Creation Process, zerokid v1.33]
 - A Fever multiplies a turn's gains 3 to 10 times, and support from the rest of the party, based on their affinity, is often what makes the strongest gems [gf:65405 §The Creation Process, zerokid v1.33]
 - The wiki's turn formula, between (affinity + 250) / 750 + 3 and affinity / 500 + 5 for a pair's affinity of 0 to 5,000, gives the guide's 3–5 turns at the lowest stage and 10–15 at the highest [wiki:xenoblade.fandom.com/Gem Crafting] [gf:65405 §The Creation Process, zerokid v1.33]
-- Past 200% a gem comes out a grade higher and past 300% two full-strength gems come out; the wiki notes that falling just short at 99% is what makes those easier [wiki:xenoblade.fandom.com/Gem Crafting]
+- At 200% a gem comes out a grade higher and at 300% two gems come out [wiki:xenoblade.fandom.com/Gem Crafting] [web:www.gamesradar.com/xenoblade-chronicles-beginners-guide/8/]
+- The wiki notes that falling just short at 99% is what makes those easier [wiki:xenoblade.fandom.com/Gem Crafting]
 - The guide's Mega Heat method: refine the quality into cylinders with a gentle-flame pair (Sharla shooting, Riki engineering) to just above 80%, then combine two with a strong-flame, high-affinity pair such as Shulk and Reyn, since two 99% cylinders are the best possible start at 198% [gf:65405 §Crafting Mega Heat Gems, zerokid v1.33]
 - Crafting becomes portable through a quest: the Gem Man in Colony 9 builds a Mobile Furnace once the party brings an Ultra Small Reactor, earned by raising every one of Colony 6's development tracks to its first level [wiki:xenoblade.fandom.com/Gem Crafting]
 
@@ -124,7 +126,8 @@ notes: The owner's "shops have upgrades too" pillar applied to people instead of
 verbs: Traded
 pointers: [gf:64875 §Basics, zerokid v1.12] [wiki:xenoblade.fandom.com/Trading]
 row: M288
-- The world has five affinity sectors with their own colours: Colony 9; Colony 6 with Bionis' Leg; Central Bionis (Satorl Marsh, Makna Forest, Frontier Village); Upper Bionis (Eryth Sea, Alcamoth, Valak Mountain); and the Hidden Village sector (Fallen Arm, Mechonis Field) [gf:64875 §Basics, zerokid v1.12]
+- The world has five affinity sectors with their own colours: Colony 9; Colony 6 with Bionis' Leg; Central Bionis (Satorl Marsh, Makna Forest, Frontier Village); Upper Bionis (Eryth Sea, Alcamoth, Valak Mountain); and the Hidden Village sector (Fallen Arm, Mechonis Field) [gf:64875 §Basics, zerokid v1.12] [wiki:xenoblade.fandom.com/Affinity (XC1)]
+- Each sector's affinity is shown in stars, up to five [wiki:xenoblade.fandom.com/Affinity (XC1)] [gf:62859 §Collectopaedia, Split_Infinity]
 - A townsperson counts toward the sector where they were first met, unless invited to Colony 6, which moves them into its sector [gf:64875 §Basics, zerokid v1.12]
 - Two skills raise what the party's items are worth in a trade, Shulk's Hero's Privilege by 20% and Riki's Friends Now! by 5%, 25% together [gf:64875 §Basics, zerokid v1.12] [wiki:xenoblade.fandom.com/Trading]
 - The guide's overtrade example: for an item worth 4,000 G and a bonus worth 8,000 G the offer must be worth at least 12,000 G, and anything from 4,000 to 11,999 G gets only the item [gf:64875 §Basics, zerokid v1.12]
@@ -156,7 +159,7 @@ defined payouts turned up in them; the triage list has no minigame guide.
 - Each area's Collectopaedia page has a row per collectable type (vegetables, fruit, flowers, animals, bugs, nature, parts, strange), and every completed row pays a reward, as does the finished page [gf:62859 §Collectopaedia, Split_Infinity] [wiki:xenoblade.fandom.com/Collectopaedia (XC1)]
 - The wiki counts 21 collections in the original game, each listing three to six of the eight collectable types, and names the rewards as weapons, armour or gems [wiki:xenoblade.fandom.com/Collectopaedia (XC1)]
 - Colony 9's page: 4 vegetables pay Quick Step III, 2 fruit Agility Up II, 3 flowers Poison Defence III, 4 bugs Regnas Gauntlets, 2 parts Ether Up II, 2 strange items Strength Up II, and the full page a Carbon Driver; the guide and the wiki agree row for row [gf:62859 §Collectopaedia, Split_Infinity] [wiki:xenoblade.fandom.com/Colony 9 Collection]
-- Rewards climb with the region: early pages pay rank II and III gems, while Prison Island's rows pay rank V (Break V, Good Footing V, Agility Up V, Strength Up V, Ether Up V) and its page the Ledios Plate [gf:62859 §Collectopaedia, Split_Infinity]
+- Rewards climb with the region: early pages pay rank II and III gems, while Prison Island's rows pay rank V (Break V, Good Footing V, Agility Up V, Strength Up V, Ether Up V) and its page the Ledios Plate [gf:62859 §Collectopaedia, Split_Infinity] [wiki:xenoblade.fandom.com/Colony 9 Collection] [wiki:xenoblade.fandom.com/Prison Island Collection]
 - Page rewards are named gear, among them the Warrior Cuisses for Tephra Cave, the Rayon Pike for the Ether Mine, the Z Speed Goggles for Bionis' Interior, the Heavy Armor for the Eryth Sea and the Machina Driver III for the Central Factory [gf:62859 §Collectopaedia, Split_Infinity]
 - The last page, Other, can only be filled by trading with seven named characters; its rows pay AP Up V, EXP Up V and Critical Up V, and the page Aggro Down V [gf:62859 §Collectopaedia, Split_Infinity] [wiki:xenoblade.fandom.com/Other Collection]
 - The wiki's trade table prices those seven items from 16,200 G to 56,250 G, the Love Source from Jer'ell in Colony 6 the dearest [wiki:xenoblade.fandom.com/Other Collection]
@@ -196,3 +199,4 @@ defined payouts turned up in them; the triage list has no minigame guide.
 - No minigame recorded.
 - 2026-09-15: the Most Recommended walkthrough, 66050, read under the owner's rule; its Coverage line says what was read. Its facts are above, and no row was edited.
 - 2026-09-28: the sources pass. M221–M222 sourced from the Xenoblade Wiki and four GameFAQs guides. M221 lost the quest-log note; M222 lost the 157 and "far above the area", and coins come from levelling too.
+- 2026-12-24: the one-source pass. The Xenoblade Wiki's collection pages back M286's ranks and its area affinity page M288's five places and five stars; GamesRadar's beginner's guide backs M287's eight items and its 200% and 300% results.
