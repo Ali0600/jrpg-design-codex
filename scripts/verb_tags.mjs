@@ -21,11 +21,11 @@
  * silent data loss.
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractScript, extractData, readLedger } from "./validate_codex.mjs";
-import { Refusal, refuse } from "./game_rows.mjs";
+import { Refusal, refuse, isMain, checkOptions, writeUnchanged } from "./shared.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CODEX = join(ROOT, "JRPG_Design_Codex.html");
@@ -117,6 +117,7 @@ export function syncVerbs(html, ledgerMd) {
 // ---------------------------------------------------------------------- main
 
 function main(argv) {
+  checkOptions(argv, { switches: ["--write"], valued: ["--codex", "--ledger"] });
   const write = argv.includes("--write");
   const arg = (flag, dflt) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : dflt);
   const codexPath = resolve(ROOT, arg("--codex", CODEX));
@@ -127,10 +128,10 @@ function main(argv) {
   if (!changed.length) { console.log("every row already matches docs/verbs.md"); return; }
   console.log(`${changed.length} row${changed.length === 1 ? "" : "s"} ${write ? "rewritten" : "would change"}: ${changed.join(", ")}`);
   if (!write) { console.log("dry run. Re-run with --write to apply."); return; }
-  writeFileSync(codexPath, next);
+  writeUnchanged(codexPath, html, next);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isMain(import.meta.url)) {
   try {
     main(process.argv.slice(2));
   } catch (e) {

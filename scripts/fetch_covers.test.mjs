@@ -65,6 +65,8 @@ test("pickThumb refuses the four bad shapes and accepts a real page", () => {
   assert.equal(pickThumb({ title: "Grandia" }).why, "no page image");
   assert.equal(pickThumb({ title: "X", thumbnail: { source: "https://example.com/x.jpg" } }).why, "bad image host");
   assert.equal(pickThumb({ title: "X", thumbnail: { source: "http://upload.wikimedia.org/x.jpg" } }).why, "bad image host");
+  assert.equal(pickThumb({ title: "X", thumbnail: { source: "https://thumb.wikimedia.org/x.jpg" } }).ok, true, "where Wikipedia's API has pointed since late 2026");
+  for (const host of ["evil-thumb.wikimedia.org", "thumb.wikimedia.org.evil.example", "commons.wikimedia.org"]) assert.equal(pickThumb({ title: "X", thumbnail: { source: `https://${host}/x.jpg` } }).why, "bad image host", host);
   const ok = pickThumb({ title: "Xenogears", pageimage: "Xenogears_box.jpg", thumbnail: { source: "https://upload.wikimedia.org/a/b.jpg", width: 240, height: 225 } });
   assert.deepEqual(ok, { ok: true, source: "https://upload.wikimedia.org/a/b.jpg", file: "Xenogears_box.jpg", pageTitle: "Xenogears", width: 240, height: 225 });
 });

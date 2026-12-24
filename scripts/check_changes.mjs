@@ -18,6 +18,10 @@
  * every single splice. Parsing makes that artifact disappear instead of teaching everyone
  * to ignore the gate.
  *
+ * Whatever is newly named must also sit in an entry no older than the base's newest one. "Mark all as
+ * seen" stores the newest date, so an id filed under an earlier entry is behind the owner's marker on
+ * arrival: logged, and still never shown.
+ *
  * `ANALYSIS_KEYS` below carves out the same trap from the other side: a key that is
  * analysis OF a row rather than content of it is not a rewrite, because demanding a log
  * entry for a whole tagging pass would wreck the very ordering the log exists to produce.
@@ -29,9 +33,10 @@
 
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractScript, extractData } from "./validate_codex.mjs";
+import { Refusal, refuse, isMain, checkOptions } from "./shared.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CODEX = "JRPG_Design_Codex.html";
@@ -69,6 +74,7 @@ export function readVersion(html, which) {
   // Each entry's `updated` ids, keyed by its date: the validator holds dates unique and
   // strictly decreasing, so the date names the entry.
   const updated = new Set(), updatedByDate = new Map(), retiredByDate = new Map();
+  const namedByDate = new Map(); // everything an entry names, of any kind
   if (data.CHANGES && data.expandIds) {
     for (const c of data.CHANGES) {
       const ids = updatedByDate.get(c.date) ?? new Set();
@@ -76,12 +82,15 @@ export function readVersion(html, which) {
       // A malformed range is the validator's error to report, not this one's.
       try { data.expandIds(c.updated).forEach(id => { updated.add(id); ids.add(id); }); } catch { /* ignore */ }
       if (Array.isArray(c.retired)) retiredByDate.set(c.date, new Set(c.retired.map(String)));
+      const named = new Set([...ids, ...(c.retired ?? []), ...(c.games ?? [])].map(String));
+      try { data.expandIds(c.added).forEach(id => named.add(id)); } catch { /* ignore */ }
+      namedByDate.set(c.date, named);
     }
   } else if (which === "head") {
     throw new Error("the working copy has no CHANGES / expandIds — the changelog is gone");
   }
   const retired = data.RETIRED && typeof data.RETIRED === "object" ? data.RETIRED : {};
-  return { rows, updated, updatedByDate, retired, retiredByDate };
+  return { rows, updated, updatedByDate, retired, retiredByDate, namedByDate };
 }
 
 /**
@@ -119,6 +128,14 @@ export function diffChanges(baseHtml, headHtml) {
     if (!head.rows.has(id)) problems.push(`CHANGES logs ${id} as updated, but no such row exists`);
   }
 
+  const newest = [...base.namedByDate.keys()].sort().at(-1) ?? "";
+  for (const [date, names] of head.namedByDate) {
+    if (!(date < newest)) continue;
+    const had = base.namedByDate.get(date) ?? new Set();
+    const late = [...names].filter(n => !had.has(n));
+    if (late.length) problems.push(`the ${date} entry newly names ${late.join(", ")}, but the newest entry already published is ${newest} — anyone who marked that seen would never be shown it; log it under today`);
+  }
+
   // A row leaves the file only through RETIRED, logged in a NEW entry's `retired` list: the
   // owner's favourites and notes are keyed on the id, and a silent deletion orphans them.
   const newlyRetired = new Set();
@@ -140,17 +157,24 @@ export function diffChanges(baseHtml, headHtml) {
 // ---------------------------------------------------------------------- main
 
 function main(argv) {
+  checkOptions(argv, { valued: ["--base"] });
   const i = argv.indexOf("--base");
   const rev = i >= 0 ? argv[i + 1] : "";
   if (!rev) {
     console.error("usage: node scripts/check_changes.mjs --base <rev>");
     process.exit(2);
   }
+  // A revision git cannot find is a broken check, never a pass: only a commit without the page is skipped.
+  try {
+    execFileSync("git", ["rev-parse", "--verify", "--quiet", "--end-of-options", `${rev}^{commit}`], { cwd: ROOT, stdio: "ignore" });
+  } catch {
+    refuse(`no such revision ${JSON.stringify(rev)} — nothing was compared`);
+  }
   let baseHtml;
   try {
-    baseHtml = execFileSync("git", ["show", `${rev}:${CODEX}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 << 20 });
+    baseHtml = execFileSync("git", ["show", `${rev}:${CODEX}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] });
   } catch {
-    // The genuine first-commit case. Loud, so a broken base ref cannot masquerade as a pass.
+    // The genuine first-commit case.
     console.log(`SKIPPED: could not read ${CODEX} at ${JSON.stringify(rev)} — no base to compare against.`);
     return;
   }
@@ -170,4 +194,12 @@ function main(argv) {
   console.log("every rewritten row is logged");
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main(process.argv.slice(2));
+if (isMain(import.meta.url)) {
+  try {
+    main(process.argv.slice(2));
+  } catch (e) {
+    if (!(e instanceof Refusal)) throw e;
+    console.error(`refused: ${e.message}`);
+    process.exit(2);
+  }
+}

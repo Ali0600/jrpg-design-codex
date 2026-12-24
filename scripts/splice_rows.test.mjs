@@ -259,3 +259,16 @@ function evalChanges(html) {
       out.push(s); }); return out; }
     return {CHANGES, expandIds};`)();
 }
+
+test("a field the splicer would drop is refused by name, inside a table and a source too", () => {
+  const row = 'id:"M+1",game:"Lantern Vale",name:"n",cat:"Combat",how:"h",loop:"l"';
+  const why = extra => planSplice(codexHtml(), digestMd(`{${row},${extra}}`)).problems.join("\n");
+  assert.match(why('note:"typed one letter short"'), /unknown field "note" — it would be lost/);
+  assert.match(why(`refs:[{u:"${GF}",t:"x",note:"y"}]`), /refs\[0\] has an unknown field "note"/);
+  assert.equal(why('notes:"kept"'), "");
+});
+
+test("an id retired from the top of the list is never handed out again", () => {
+  const retired = codexHtml().replace("const PILLARS", 'const RETIRED = {g002:"g001", M007:"M001"};\nconst PILLARS');
+  assert.deepEqual([parseCodex(retired).nextM, parseCodex(retired).nextG], [8, 3]);
+});

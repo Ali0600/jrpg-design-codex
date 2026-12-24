@@ -23,7 +23,7 @@
  * the RESOLVED article title back into `wp`, so the next run is deterministic and the
  * page can link the article.
  *
- * Bytes are checked, not trusted: only upload.wikimedia.org may serve them, at most
+ * Bytes are checked, not trusted: only Wikimedia's two image hosts may serve them, at most
  * MAX_BYTES, and the extension comes from the magic bytes (Fandom once served WebP under
  * a .png name). And an image is a CLAIM about its content until someone has looked at it:
  * `--write` builds a contact sheet, and the rule is to view every cover before shipping —
@@ -34,7 +34,8 @@ import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Refusal, refuse, evalCodex, setOwnedFields } from "./game_rows.mjs";
+import { evalCodex, setOwnedFields } from "./game_rows.mjs";
+import { Refusal, refuse, isMain, checkOptions, patientFetch, updateFile, sleep, RETRY_DELAYS_MS } from "./shared.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CODEX = join(ROOT, "JRPG_Design_Codex.html");
@@ -42,14 +43,14 @@ const LEDGER = join(ROOT, "covers", "SOURCES.md");
 
 export const API = "https://en.wikipedia.org/w/api.php";
 export const WIKI = "https://en.wikipedia.org/wiki/";
-export const IMG_HOST = /^upload\.wikimedia\.org$/;
+// Wikipedia moved its thumbnails from upload. to thumb. some time before 2026-12-24.
+export const IMG_HOST = /^(?:upload|thumb)\.wikimedia\.org$/;
 export const USER_AGENT = "jrpg-design-codex/1.0 (https://github.com/Ali0600/jrpg-design-codex; personal game-design research)";
 export const MAX_BYTES = 2 * 1024 * 1024;
 export const WIDTH = 240;
 export const BATCH = 50;
 const PAUSE_MS = 1000;
-/** Backoff for a 429 or a 5xx on the image host: transient on a route that just worked. */
-export const RETRY_DELAYS_MS = [2000, 4000, 8000];
+export { RETRY_DELAYS_MS };
 
 export const LEDGER_HEADER = `# Cover image sources
 
@@ -147,11 +148,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 // ---------------------------------------------------------------- network
 
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-
 async function apiGet(params, fetchImpl) {
   const url = API + "?" + new URLSearchParams(params).toString();
-  const res = await fetchImpl(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+  const res = await patientFetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" }, what: "the Wikipedia API", fetchImpl });
   if (!res.ok) refuse(`Wikipedia API answered ${res.status} for ${url.slice(0, 120)}…`);
   const body = await res.json();
   if (!body || !body.query) refuse(`Wikipedia API answered without a query object: ${JSON.stringify(body).slice(0, 200)}`);
@@ -166,13 +165,7 @@ async function apiGet(params, fetchImpl) {
 export async function download(source, fetchImpl = fetch, { delays = RETRY_DELAYS_MS, sleepImpl = sleep } = {}) {
   const u = new URL(source);
   if (u.protocol !== "https:" || !IMG_HOST.test(u.hostname)) refuse(`refusing to download from ${u.hostname}`);
-  let res;
-  for (let attempt = 0; ; attempt++) {
-    res = await fetchImpl(source, { headers: { "User-Agent": USER_AGENT } });
-    const transient = res.status === 429 || res.status >= 500;
-    if (!transient || attempt >= delays.length) break;
-    await sleepImpl(delays[attempt]);
-  }
+  const res = await patientFetch(source, { headers: { "User-Agent": USER_AGENT }, fetchImpl, sleepImpl, delays });
   if (!res.ok) refuse(`${source}: HTTP ${res.status}${res.status === 429 || res.status >= 500 ? ` after ${delays.length + 1} attempts` : ""}`);
   const len = Number(res.headers && res.headers.get && res.headers.get("content-length"));
   if (Number.isFinite(len) && len > MAX_BYTES) refuse(`${source}: ${len} bytes is over the ${MAX_BYTES}-byte cap`);
@@ -195,6 +188,7 @@ async function fileThumb(file, fetchImpl) {
 // ------------------------------------------------------------------- main
 
 async function main(argv) {
+  checkOptions(argv, { switches: ["--write", "--force"], valued: ["--only", "--file", "--codex", "--sheet"] });
   const write = argv.includes("--write"), force = argv.includes("--force");
   const only = argv.flatMap((a, i) => (a === "--only" ? [argv[i + 1]] : []));
   const arg = (flag, dflt) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : dflt);
@@ -203,7 +197,7 @@ async function main(argv) {
   const sheetPath = resolve(arg("--sheet", join(tmpdir(), "covers-sheet.html")));
   if (fileOverride && only.length !== 1) refuse("--file needs exactly one --only <title>");
 
-  let html = readFileSync(codexPath, "utf8");
+  const html = readFileSync(codexPath, "utf8");
   const { BASE_GAMES } = evalCodex(html);
   const rows = BASE_GAMES.filter(g => (only.length ? only.includes(g.title) : true) && (force || g.cover == null));
   for (const t of only) if (!BASE_GAMES.some(g => g.title === t)) refuse(`no BASE_GAMES row titled ${JSON.stringify(t)}`);
@@ -246,8 +240,7 @@ async function main(argv) {
       if (old !== ext && existsSync(stale)) unlinkSync(stale);
     }
     writeFileSync(join(ROOT, rel), buf);
-    html = setOwnedFields(html, p.row.title, { cover: rel, wp: p.pick.pageTitle });
-    writeFileSync(codexPath, html);
+    updateFile(codexPath, now => setOwnedFields(now, p.row.title, { cover: rel, wp: p.pick.pageTitle }));
     const ledger = readFileSync(LEDGER, "utf8");
     const line = provenanceLine(rel, p.pick.pageTitle, p.pick.file);
     writeFileSync(LEDGER, ledgerWithout(ledger, slug) + line + "\n");
@@ -296,7 +289,7 @@ export function selftest() {
   return ok ? 0 : 1;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isMain(import.meta.url)) {
   const argv = process.argv.slice(2);
   if (argv.includes("--selftest")) process.exit(selftest());
   main(argv).catch(e => {

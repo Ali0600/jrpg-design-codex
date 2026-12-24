@@ -166,9 +166,9 @@ cross-references between the arrays, score ranges, reward-table completeness, an
 source-link hosts. It also checks that the counts quoted in this README and in CLAUDE.md
 still match the data.
 
-`--selftest` then injects 118 sabotages into the data in memory — a duplicated ID, an
+`--selftest` then injects 129 sabotages into the data in memory — a duplicated ID, an
 out-of-range score, a broken reference — and requires every one to fire. CI also runs a
-244-case offline suite. A validator that has only
+263-case offline suite. A validator that has only
 ever passed cannot tell you the data is sound. It can only tell you it ran.
 
 Research a game through the MediaWiki API. Fandom answers bots with a 403 over HTML, but

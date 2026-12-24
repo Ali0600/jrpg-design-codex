@@ -17,10 +17,11 @@
  * over MAX_TEXT chars is a refusal, and the related-game blurbs never arrive at all.
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Refusal, refuse, evalCodex, setOwnedFields, canonGf, lit } from "./game_rows.mjs";
+import { evalCodex, setOwnedFields, canonGf, lit } from "./game_rows.mjs";
+import { Refusal, refuse, isMain, checkOptions, writeUnchanged } from "./shared.mjs";
 import { localToday } from "./dates.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -159,6 +160,7 @@ export function normalizeGame(probe, row, { today, allowYearMismatch = "", allow
 const VALUED = new Set(["--game", "--allow-year-mismatch", "--today", "--codex", "--note"]);
 
 function main(argv) {
+  checkOptions(argv, { switches: ["--write", "--allow-title-mismatch"], valued: [...VALUED], positionals: 1 });
   const write = argv.includes("--write");
   const arg = (flag, dflt) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : dflt);
   const title = arg("--game");
@@ -189,11 +191,11 @@ function main(argv) {
   const next = setOwnedFields(html, title, { gf });
   console.log(`${title}\n  gf:${lit(gf)}`);
   if (!write) { console.log(`\ndry run: ${next.length - html.length} chars would change. Re-run with --write to apply.`); return; }
-  writeFileSync(codexPath, next);
+  writeUnchanged(codexPath, html, next);
   console.log(`\nwrote gf for ${JSON.stringify(title)}: ${(gf.like || []).length} related games, harvested ${gf.at}.`);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isMain(import.meta.url)) {
   try {
     main(process.argv.slice(2));
   } catch (e) {

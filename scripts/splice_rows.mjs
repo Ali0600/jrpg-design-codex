@@ -18,11 +18,12 @@
  * the game's page can link the digest and the validator's two-way digest check holds.)
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractScript, extractData, readRefHosts } from "./validate_codex.mjs";
-import { Refusal, refuse, setOwnedFields } from "./game_rows.mjs";
+import { setOwnedFields } from "./game_rows.mjs";
+import { Refusal, refuse, isMain, checkOptions, writeUnchanged } from "./shared.mjs";
 import { localToday } from "./dates.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -30,6 +31,10 @@ const CODEX = join(ROOT, "JRPG_Design_Codex.html");
 
 const MECH_FIELDS = ["game", "name", "cat", "how", "loop"];
 const MINI_FIELDS = ["g", "n", "p", "r", "l"];
+/* Everything serializeRow() writes. A key outside these lists would be dropped from the page and then lost
+   from the digest too, whose block the splice replaces with a map. */
+const ROW_KEYS = { M: ["id", "verbs", ...MECH_FIELDS, "rating", "want", "notes", "refs"], g: ["id", ...MINI_FIELDS, "rt", "refs"] };
+const strays = (o, known) => Object.keys(o && typeof o === "object" ? o : {}).filter(k => !known.includes(k));
 
 const isText = v => typeof v === "string" && v.trim() !== "";
 const pad = n => String(n).padStart(3, "0");
@@ -41,7 +46,7 @@ export function parseCodex(html) {
   const script = extractScript(html);
   let data;
   try {
-    data = new Function(extractData(script) + "; return {CATS, BASE_MECHS, BASE_GAMES, MINIGAMES};")();
+    data = new Function(extractData(script) + "; return {CATS, BASE_MECHS, BASE_GAMES, MINIGAMES, RETIRED: typeof RETIRED === 'undefined' ? {} : RETIRED};")();
   } catch (e) {
     refuse(`the codex data region does not evaluate: ${e.message}`);
   }
@@ -50,8 +55,9 @@ export function parseCodex(html) {
 
   const nextId = (rows, prefix) => {
     let max = 0;
-    for (const r of rows) {
-      const m = String(r && r.id).match(new RegExp("^" + prefix + "(\\d+)$"));
+    // A retired id is spent too: when it was the highest one, the rows alone would offer it again.
+    for (const id of [...rows.map(r => r && r.id), ...Object.keys(data.RETIRED)]) {
+      const m = String(id).match(new RegExp("^" + prefix + "(\\d+)$"));
       if (m) max = Math.max(max, Number(m[1]));
     }
     if (!max) refuse(`no ${prefix}NNN ids found — refusing to start a sequence at 1`);
@@ -164,6 +170,9 @@ export function planSplice(html, md) {
     row.id = id;
     const label = `${id} (${ph} "${cand.name}")`;
 
+    for (const k of strays(raw, ROW_KEYS[kind])) problems.push(`${label}: unknown field ${JSON.stringify(k)} — it would be lost, not written (known: ${ROW_KEYS[kind].join(", ")})`);
+    if (Array.isArray(raw.rt)) raw.rt.forEach((t, j) => strays(t, ["at", "get"]).forEach(k => problems.push(`${label}: rt[${j}] has an unknown field ${JSON.stringify(k)}`)));
+    if (Array.isArray(raw.refs)) raw.refs.forEach((r, j) => strays(r, ["u", "t"]).forEach(k => problems.push(`${label}: refs[${j}] has an unknown field ${JSON.stringify(k)}`)));
     const need = kind === "M" ? MECH_FIELDS : MINI_FIELDS;
     for (const f of need) if (!isText(row[f])) problems.push(`${label}: field \`${f}\` is missing or empty`);
 
@@ -295,7 +304,7 @@ export function ranges(ids) {
     : `${r.p}${String(r.a).padStart(r.w, "0")}-${r.p}${String(r.b).padStart(r.w, "0")}`);
 }
 
-function mergeIds(existing, ids) {
+export function mergeIds(existing, ids) {
   const have = (existing.match(/"([^"]+)"/g) || []).map(s => s.slice(1, -1));
   const flat = [];
   for (const e of have) {
@@ -347,6 +356,7 @@ export function updateDigest(md, assignments, digest, date = localToday()) {
 // ---------------------------------------------------------------------- main
 
 function main(argv) {
+  checkOptions(argv, { switches: ["--write"], valued: ["--today"], positionals: 1 });
   const write = argv.includes("--write");
   const arg = (flag, dflt) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : dflt);
   const today = arg("--today", localToday());
@@ -399,8 +409,10 @@ function main(argv) {
     return;
   }
 
-  writeFileSync(CODEX, next);
-  writeFileSync(digestPath, updateDigest(md, assignments, digest, today));
+  // Built before either file is written, so a digest that cannot be updated never leaves spliced rows behind.
+  const nextMd = updateDigest(md, assignments, digest, today);
+  writeUnchanged(CODEX, html, next);
+  writeUnchanged(digestPath, md, nextMd);
   console.log(`\nwrote ${assignments.length} rows into JRPG_Design_Codex.html and updated ${path}.`);
   console.log(`Logged in CHANGES under ${logged} as ${ranges(assignments.map(a => a.id)).join(", ")}; stamped digest:${JSON.stringify(slug)} on the game row(s).`);
   console.log("If you also SHARPENED an existing row, add its id to that entry's `updated` list —");
@@ -409,7 +421,7 @@ function main(argv) {
   console.log("then run: node scripts/validate_codex.mjs --selftest");
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isMain(import.meta.url)) {
   try {
     main(process.argv.slice(2));
   } catch (e) {

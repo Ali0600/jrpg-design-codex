@@ -5,6 +5,8 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { diffChanges, readVersion } from "./check_changes.mjs";
 
 /**
@@ -225,4 +227,27 @@ test("a row added to an entry the base already had counts as newly logged", () =
   assert.deepEqual(changed, ["M118"]);
   assert.deepEqual([...newlyLogged], ["M118"]);
   assert.deepEqual(problems, []);
+});
+
+test("an id filed under an entry older than the newest published one is refused, whatever kind it is", () => {
+  const entry = (date, fields) => `{date:"${date}", title:"t", ${fields}}`;
+  const first = entry("2026-09-05", 'added:["M117-M118","g001"], updated:[]');
+  const base = page({ changes: [entry("2026-09-08", 'added:[], updated:["M118"]'), entry("2026-09-06", "added:[], updated:[]"), first] });
+  const late = fields => page({ m117: "sharper", changes: [entry("2026-09-08", 'added:[], updated:["M118"]'), entry("2026-09-06", fields), first] });
+  assert.match(diffChanges(base, late('added:[], updated:["M117"]')).problems.join(), /the 2026-09-06 entry newly names M117, but the newest entry already published is 2026-09-08/);
+  assert.match(diffChanges(base, late('added:[], updated:[], games:["Lantern Vale"]')).problems.join(), /newly names Lantern Vale/);
+  assert.match(diffChanges(base, late('added:["M119"], updated:[]')).problems.join(), /newly names M119/);
+  const today = page({ m117: "sharper", changes: [entry("2026-09-08", 'added:[], updated:["M117","M118"]'), entry("2026-09-06", "added:[], updated:[]"), first] });
+  assert.deepEqual(diffChanges(base, today).problems, [], "the newest entry itself may still be widened");
+});
+
+test("a revision git cannot find fails the check instead of skipping it", () => {
+  const r = spawnSync(process.execPath, [new URL("./check_changes.mjs", import.meta.url).pathname, "--base", "origin/no-such-branch"], { encoding: "utf8" });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /no such revision "origin\/no-such-branch"/);
+});
+
+test("CI compares a push with what main was before it, not with its last commit", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/validate.yml", import.meta.url), "utf8");
+  assert.match(workflow, /BASE_SHA: .*github\.event_name == 'push' && github\.event\.before/);
 });

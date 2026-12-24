@@ -33,8 +33,9 @@
  */
 
 import { readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isMain } from "./shared.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const KEY = "__gf_src";
@@ -63,7 +64,7 @@ export function pasteText(src) {
     + `eval(localStorage.getItem(${JSON.stringify(KEY)}))`;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isMain(import.meta.url)) {
   const argv = process.argv.slice(2);
   const ref = argv.includes("--ref") ? argv[argv.indexOf("--ref") + 1] : "main";
   if (argv.includes("--paste")) {

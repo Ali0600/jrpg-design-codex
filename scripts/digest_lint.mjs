@@ -16,6 +16,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isMain } from "./shared.mjs";
 
 // The walkthrough a pass must read is decided by the probe's own pick(), so the page and this
 // check can never disagree about the rule.
@@ -196,7 +197,7 @@ export function lintDir(dir) {
   return { files: digests, problems };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (isMain(import.meta.url)) {
   const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "docs", "research");
   const { files, problems } = lintDir(dir);
   console.log(`digest lint: ${files.length} digest${files.length === 1 ? "" : "s"}`);

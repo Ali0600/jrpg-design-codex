@@ -1,0 +1,6 @@
+# The scripts match lines exactly, so a Windows checkout must not turn their endings into CRLF.
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.xlsx binary
