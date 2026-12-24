@@ -14,6 +14,8 @@ confirmed 2026-09-14 (the row's harvested `gf.u`: the 2011 PSP release, the firs
 | 70899 | Quartz/Arts Guide (grep only) | KholdStareMud | 1.0 | 12/22/2014 | In-Depth Guides | 35 | https://gamefaqs.gamespot.com/psp/933329-the-legend-of-heroes-trails-in-the-sky/faqs/70899 |
 | wiki | Orbment · Bracer Guild · List of quests (Sky FC) | — | — | — | kiseki.fandom.com | — | https://kiseki.fandom.com/wiki/Orbment |
 | 62082 | Guide and Walkthrough (grep only) | yangxu | 1.37 | 06/08/2011 | Full Game Guides | 319 | https://gamefaqs.gamespot.com/psp/933329-the-legend-of-heroes-trails-in-the-sky/faqs/62082 |
+| web | Trails in the Sky - Guide With No Unnecessary Descriptions | Steam Community guides | — | — | steamcommunity.com | — | https://steamcommunity.com/sharedfiles/filedetails/?id=712454203 |
+| web | FC Walkthrough | trails-game.com | — | — | trails-game.com | — | https://trails-game.com/en/walkthrough/fc-walkthrough/ |
 
 Coverage 62079: a formatted guide over 4 pages (51,726, 52,748, 52,929 and 31,498 chars), no whole
 section read. Page 1: greps for hidden quests, recipes, fishing, BP and the collectible books, and
@@ -77,6 +79,9 @@ row: M285
 - The wiki's chapter lists count the hidden jobs: none in the Prologue, two in Chapter 1, four in Chapter 2, five in Chapter 3 and none in the Final Chapter [wiki:kiseki.fandom.com/List of quests (Sky FC)/Prologue] [wiki:kiseki.fandom.com/List of quests (Sky FC)/Chapter 1] [wiki:kiseki.fandom.com/List of quests (Sky FC)/Chapter 2] [wiki:kiseki.fandom.com/List of quests (Sky FC)/Chapter 3] [wiki:kiseki.fandom.com/List of quests (Sky FC)/Final Chapter]
 - A second walkthrough gives hidden quests their own section, numbered in the same order as the wiki: Amberl Tower Mystery, Black Notebook, Lighthouse Monsters, Decorate the Campus, Research Materials Hunt [gf:62082 §Hidden Quests, yangxu v1.37]
 - New sidequests usually appear just before a main job is reported, and every entry in the walkthrough carries a timeframe and the story step it expires after [gf:62079 §Sidequests, Berserker_Blade v1.10]
+- Jobs close at a story step: the Steam guide warns that many expire on entering the inn at Elmo Village, and a third walkthrough gives each job a deadline [web:steamcommunity.com/sharedfiles/filedetails/?id=712454203] [web:trails-game.com/en/walkthrough/fc-walkthrough/]
+- The Steam guide marks the same eleven hidden jobs as the wiki [web:steamcommunity.com/sharedfiles/filedetails/?id=712454203] [wiki:kiseki.fandom.com/List of quests (Sky FC)/Chapter 1] [wiki:kiseki.fandom.com/List of quests (Sky FC)/Chapter 2] [wiki:kiseki.fandom.com/List of quests (Sky FC)/Chapter 3]
+- It scores how a job is done as well: a point for the right choice, two for sneaking up behind a monster, and points lost for being seen [web:steamcommunity.com/sharedfiles/filedetails/?id=712454203] [gf:62079 §Sidequests, Berserker_Blade v1.10] [gf:62079 §Perzel Farm, Berserker_Blade v1.10]
 - Two prologue jobs show the pay: Find the Shiny Rock pays 30 mira, 2 BP and 5 Drill Meatballs, whose recipe comes with them, and Orbment Replacement pays 600 mira and 3 BP, plus a bonus point and an Impede 2 quartz for sending Joshua and entering the lamp's code correctly [gf:62079 §Sidequests, Berserker_Blade v1.10] [gf:62079 §Recipes, Berserker_Blade v1.10]
 
 On 2026-09-28 the sources pass (plan section R, batch 6) sourced the two older mechanics rows, M219–M220, each edited in place.
@@ -105,8 +110,8 @@ location in a job and as a place to taste two dishes. Recorded, not padded.
 
 ### Hidden
 - The wiki sorts every chapter's jobs into Required, Optional and Hidden: the Prologue has no hidden job, while Chapter 1 has two, Amberl Tower Mystery and Black Notebook [wiki:kiseki.fandom.com/List of quests (Sky FC)/Chapter 1] [wiki:kiseki.fandom.com/List of quests (Sky FC)/Prologue]
-- Hidden jobs hang on noticing things: the Black Notebook one needs sits in a chest under a vacuum cleaner in the Sky Bandit hideout, and a Jeweled Ring in the same hideout belongs to the Stolen Ring job [gf:62079 §Sky Bandit's hideout, Berserker_Blade v1.10]
-- A faint blue trail on the road outside Ruan gives away a hidden cliffside path; the barrel at its end holds a Torn Map and Daggers that a boy at the chapel trades for Skull Daggers, and saving that boy early in Chapter 2 is worth two extra BP [gf:62079 §Secret of the Old Map, Berserker_Blade v1.10]
+- Hidden jobs hang on noticing things: the Black Notebook one needs sits in a chest under a vacuum cleaner in the Sky Bandit hideout, and a Jeweled Ring in the same hideout belongs to the Stolen Ring job [gf:62079 §Sky Bandit's hideout, Berserker_Blade v1.10] [web:steamcommunity.com/sharedfiles/filedetails/?id=712454203]
+- A faint blue trail on the road outside Ruan gives away a hidden cliffside path; the barrel at its end holds a Torn Map and Daggers that a boy at the chapel trades for Skull Daggers, and saving that boy early in Chapter 2 is worth two extra BP [gf:62079 §Secret of the Old Map, Berserker_Blade v1.10] [web:steamcommunity.com/sharedfiles/filedetails/?id=712454203]
 - One job opens a hidden chain: returning a librarian's books in Zeiss starts a hunt for the rest of them across the region, and reading one, Tomorrow's Cooking, teaches Bouillabaisse Plus [gf:62079 §Temp Librarian, Berserker_Blade v1.10]
 - The walkthrough marks hidden jobs with an exclamation mark in its sidequest list, and one of them is a monster job at the Varene lighthouse near Manoria [gf:62079 §Sidequests, Berserker_Blade v1.10] [gf:62079 §Manoria Byroad, Berserker_Blade v1.10]
 - Apart from the first two volumes of the Carnelia novel, every collectible book volume can be missed [gf:62079 §General Question, Berserker_Blade v1.10]
@@ -121,7 +126,7 @@ location in a job and as a place to taste two dishes. Recorded, not padded.
 - Stronger arts cost more quartz: the guide argues a top-tier fire art is not worth the two extra quartz it needs, because a cheaper one's damage catches up at high ATS [gf:70899 §Attack Arts, KholdStareMud v1.0]
 - The recipe table lists 58 dishes, each with its effect, its ingredients, where it is first tasted, and whether it is To-Go or Sit-In [gf:62079 §Recipes, Berserker_Blade v1.10]
 - Most dishes are first tasted where they are served, at bars, inns, cafés, crepe and ice-cream stands, an academy cafeteria and a fort's mess hall; others come from dungeon chests (Esmeldas, Amberl and Carnelia Towers), job rewards, or a cookbook read in a Zeiss lab [gf:62079 §Recipes, Berserker_Blade v1.10]
-- The biggest heals are found furthest afield: Pot O' Meat, first eaten in the Sanktheim Gate mess hall, restores 5,000 HP and revives the whole party, and takes three each of beast, fish and fowl monster meat, three Marbled Steak, a Vintage Wine and Aged Miso [gf:62079 §Recipes, Berserker_Blade v1.10]
+- The biggest heals are found furthest afield: Pot O' Meat, first eaten in the Sanktheim Gate mess hall, restores 5,000 HP and revives the whole party, and takes three each of beast, fish and fowl monster meat, three Marbled Steak, a Vintage Wine and Aged Miso [gf:62079 §Recipes, Berserker_Blade v1.10] [wiki:kiseki.fandom.com/List of recipes (Sky FC)]
 - Some dishes carry battle stats: French Fries give MOV +1, Holey Popcorn MOV +2, Fruity Milk SPD +30%, Chomping Spare Ribs STR and DEF +15%; one is a trap, Abaddon Potluck, which drops a random ally to 1 HP [gf:62079 §Recipes, Berserker_Blade v1.10]
 - The fish from the single fishing spot feed the Kingfisher Inn's dishes, from Deep-Fried Smelt at 200 HP to Salmon Meuniere at 600 HP [gf:62079 §Recipes, Berserker_Blade v1.10]
 - The bracer's promotion comes from Recommendations: the fifth, from the capital's branch after the final boss, completes the set and earns it [gf:62079 §City of Grancel: Queen's Birthday, Berserker_Blade v1.10]
@@ -137,6 +142,8 @@ location in a job and as a place to taste two dishes. Recorded, not padded.
 - Town shops sell the basic ingredients: 4 mira for Milled Flour, Maple Sugar or Kibbled Salt, 10 for Fresh Eggs, 100 for Marbled Steak, 300 for Vintage Wine or Aged Miso in Bose [wiki:kiseki.fandom.com/List of shops (Sky FC)/Bose]
 
 ## Unverified or contradicted
+- **How the notebook and the map are hidden.** One walkthrough puts the Black Notebook in a chest under a vacuum cleaner and marks the cliff path with a faint blue trail; the Steam guide has the same two finds in the same places and mentions neither [gf:62079 §Sky Bandit's hideout, Berserker_Blade v1.10] [gf:62079 §Secret of the Old Map, Berserker_Blade v1.10] [web:steamcommunity.com/sharedfiles/filedetails/?id=712454203]
+- **Jobs appearing just before the main job is reported.** Only one walkthrough states it as a rule, so M285 no longer does [gf:62079 §Sidequests, Berserker_Blade v1.10]
 - **Six slots and no duplicates.** M219 gave the Sky FC orbment six slots and barred two copies of one quartz; only the wiki says either. Cut from the row [wiki:kiseki.fandom.com/Orbment]
 - **Transfers.** M220 said a bracer can transfer between branches and countries; only the wiki says so. Cut [wiki:kiseki.fandom.com/Bracer Guild]
 - **Chapter audits.** M220 said the rank held at each chapter's audit pays reward packages; the sources say each class reached pays a reward, without an audit. The row says each class [wiki:kiseki.fandom.com/Bracer Guild]
@@ -160,3 +167,4 @@ location in a job and as a place to taste two dishes. Recorded, not padded.
 - M219 (orbments) and M220 (the Bracer rank) were not edited: the arts guide touches M219's slots, and M220's reward-package claim is recorded under Unverified.
 - No minigame: fishing and the casino came back thin.
 - 2026-09-28: the sources pass. M219–M220 sourced from the Kiseki Wiki and the Berserker_Blade and KholdStareMud guides. M219 lost the six slots and the duplicate rule; M220 lost the chapter audits and the transfers.
+- 2026-12-24: the one-source pass. A Steam guide and the wiki's recipe list back M284 and most of M285, which loses the vacuum cleaner, the blue trail and the rule about when jobs appear.

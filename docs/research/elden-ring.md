@@ -14,6 +14,8 @@ edited in place. The game's own Fandom wiki and Game8 carried every row, and no 
 |---|---|---|---|---|---|---|---|
 | wiki | Paintings; Golden Seed; Sacred Tear; Flask of Crimson Tears; Messages; Landmarks; Catacombs; Road's End Catacombs; Subterranean Shunning-Grounds | — | — | — | eldenring.fandom.com | — | https://eldenring.fandom.com/wiki/Paintings |
 | web | Paintings, Flask Guide, Illusory Walls, All Dungeon Locations, Caelid Catacombs | Game8 | — | — | game8.co | — | https://game8.co/games/Elden-Ring/archives/369333 |
+| web | Caelid Catacombs; Flask of Crimson Tears; Golden Seed; Sacred Tear; Illusory Walls; Messages | Fextralife | — | — | eldenring.wiki.fextralife.com | — | https://eldenring.wiki.fextralife.com/Flask+of+Crimson+Tears |
+| web | Hidden Wall That Only Opens After Hitting It 50 Times | Game Rant | — | — | gamerant.com | — | https://gamerant.com/elden-ring-volcano-manor-hidden-wall-50-hits/ |
 
 ## Triage
 
@@ -49,23 +51,24 @@ row: M029
 - A named landmark appears on the map only once the location has been discovered [wiki:eldenring.fandom.com/Landmarks]
 - Catacombs are maze-like underground dungeons with traps, puzzles and at least one boss, entered by a door in the overworld and a descending lift [wiki:eldenring.fandom.com/Catacombs]
 - Game8's dungeon list gives each dungeon its bosses, caves and gaols among them as well as catacombs [web:game8.co/games/Elden-Ring/archives/459776]
-- Caelid Catacombs, one such minor dungeon, ends at the Cemetery Shade, which pays the Kindred of Rot Ashes [web:game8.co/games/Elden-Ring/archives/370639]
+- Caelid Catacombs, one such minor dungeon, ends at the Cemetery Shade, which pays the Kindred of Rot Ashes [web:game8.co/games/Elden-Ring/archives/370639] [web:eldenring.wiki.fextralife.com/Caelid+Catacombs]
 
 ### M030 Golden Seeds & Sacred Tears
 pointers: [wiki:eldenring.fandom.com/Golden Seed] [wiki:eldenring.fandom.com/Sacred Tear] [wiki:eldenring.fandom.com/Flask of Crimson Tears] [web:game8.co/games/Elden-Ring/archives/367585]
 row: M030
-- A Golden Seed, found at the base of an illusory tree, increases a sacred flask's number of uses; a Sacred Tear, a blessing worshipped in the churches, increases its potency. Both are used after resting at a site of grace [wiki:eldenring.fandom.com/Golden Seed] [wiki:eldenring.fandom.com/Sacred Tear]
+- A Golden Seed, found at the base of an illusory tree, increases a sacred flask's number of uses; a Sacred Tear, a blessing worshipped in the churches, increases its potency. Both are used after resting at a site of grace [wiki:eldenring.fandom.com/Golden Seed] [wiki:eldenring.fandom.com/Sacred Tear] [web:eldenring.wiki.fextralife.com/Golden+Seed] [web:eldenring.wiki.fextralife.com/Sacred+Tear]
 - Seeds raise the flasks' total charges, which are then split between the crimson and cerulean flasks at any site of grace; a Golden Seed can also be chosen as a starting keepsake [web:game8.co/games/Elden-Ring/archives/367585]
-- The Flask of Crimson Tears restores 250 HP at +0 and 810 at +12 [wiki:eldenring.fandom.com/Flask of Crimson Tears]
-- Sacred Tears are kept in churches such as the Third Church of Marika and Callu Baptismal Church [wiki:eldenring.fandom.com/Sacred Tear]
+- The Flask of Crimson Tears restores 250 HP at +0 and 810 at +12 [wiki:eldenring.fandom.com/Flask of Crimson Tears] [web:eldenring.wiki.fextralife.com/Flask+of+Crimson+Tears]
+- Sacred Tears are kept in churches such as the Third Church of Marika and Callu Baptismal Church [wiki:eldenring.fandom.com/Sacred Tear] [web:eldenring.wiki.fextralife.com/Sacred+Tear]
 
 ### M031 Illusory walls & secret-behind-secret
 pointers: [web:game8.co/games/Elden-Ring/archives/369065] [wiki:eldenring.fandom.com/Road's End Catacombs] [wiki:eldenring.fandom.com/Messages]
 row: M031
 - Illusory walls are fake walls hiding other rooms or paths, and the secret areas can hold valuable items or weapons; a hit with a weapon or a roll through one dispels it [web:game8.co/games/Elden-Ring/archives/369065]
-- Some need many hits: the first multi-hit wall the community found took about 50, and it sits in the hallway behind another illusory wall [web:game8.co/games/Elden-Ring/archives/369065]
+- A single hit opens an ordinary one, and some stand one behind another [web:gamerant.com/elden-ring-volcano-manor-hidden-wall-50-hits/] [web:eldenring.wiki.fextralife.com/Illusory+Walls]
+- Some need many hits: the first multi-hit wall the community found took about 50, and it sits in the hallway behind another illusory wall [web:game8.co/games/Elden-Ring/archives/369065] [web:gamerant.com/elden-ring-volcano-manor-hidden-wall-50-hits/]
 - Illusory walls obscure the route through Road's End Catacombs, and appear in the Subterranean Shunning-Grounds too [wiki:eldenring.fandom.com/Road's End Catacombs] [wiki:eldenring.fandom.com/Subterranean Shunning-Grounds]
-- Messages let a player leave cryptic hints, helpful or deceptive, at a spot for players in other worlds; a rated message restores some of its writer's HP [wiki:eldenring.fandom.com/Messages]
+- Messages let a player leave cryptic hints, helpful or deceptive, at a spot for players in other worlds; a rated message restores some of its writer's HP [wiki:eldenring.fandom.com/Messages] [web:eldenring.wiki.fextralife.com/Messages]
 
 ## Minigame candidates
 
@@ -97,3 +100,4 @@ None found in this pass.
 
 ## Codex delta
 - 2026-09-16: M028–M031, all four Elden Ring rows, sourced from the Elden Ring Fandom wiki and Game8.
+- 2026-12-24: the one-source pass. Fextralife and Game Rant back six of the seven claims in M029–M031. That a landmark shows on the map only once discovered still rests on the Elden Ring Wiki.
