@@ -41,6 +41,12 @@ jobs:
       - name: Probe tests + splicer tests + row-writer tests + cover-fetch tests + verb-ledger tests
         run: node --test scripts/gf_probe.test.mjs scripts/splice_rows.test.mjs scripts/check_changes.test.mjs scripts/game_rows.test.mjs scripts/splice_game.test.mjs scripts/fetch_covers.test.mjs scripts/verb_tags.test.mjs scripts/facets.test.mjs scripts/fetch_infobox.test.mjs scripts/mygame.test.mjs scripts/digest_lint.test.mjs scripts/dates.test.mjs scripts/fetch_catalogue.test.mjs scripts/catalogue.test.mjs
 
+      # The page itself, in the runner's own Chrome: saving, importing, two tabs, the board. No install
+      # step and no network; the suite fails rather than skips if CI ever has no Chrome.
+      - name: Browser tests
+        timeout-minutes: 5
+        run: node --test scripts/app.test.mjs
+
       # The committed research digests: every fact carries a pointer, every cited guide is in
       # Sources, and each digest records which guides it read (docs/research/README.md).
       - name: Research digest lint

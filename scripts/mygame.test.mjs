@@ -15,6 +15,8 @@ import { extractScript, extractData } from "./validate_codex.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const HTML = readFileSync(join(ROOT, "JRPG_Design_Codex.html"), "utf8");
+const { cleanOverrides, cleanCustomMechs, cleanCustomGames, cleanBag, cleanYt, savedSummary, restoreDecisions } =
+  new Function(extractData(extractScript(HTML)) + "; return {cleanOverrides, cleanCustomMechs, cleanCustomGames, cleanBag, cleanYt, savedSummary, restoreDecisions};")();
 const { PILLARS, pillarCoverage, BOARD_CREDITS, FACET_KINDS, creditTally, migrateRetired, resetDecisions } =
   new Function(extractData(extractScript(HTML)) + "; return {PILLARS, pillarCoverage, BOARD_CREDITS, FACET_KINDS, creditTally, migrateRetired, resetDecisions: typeof resetDecisions === 'undefined' ? undefined : resetDecisions};")();
 
@@ -195,4 +197,63 @@ test("a second reset clears nothing, and a blank store is fine", () => {
   assert.deepEqual(s, once);
   assert.deepEqual(resetDecisions(blank()), { decisions: 0, ratings: 0 });
   assert.deepEqual(resetDecisions({}), { decisions: 0, ratings: 0 });
+});
+
+// ---------------------------------------------------------------- what comes back from storage or a backup
+
+const junk = [null, undefined, 4, "x", true, [], [1], () => 1];
+
+test("a slot of the wrong type cleans to an empty one, and never throws", () => {
+  for (const j of junk) {
+    assert.deepEqual(cleanOverrides(j), {}, String(j));
+    assert.deepEqual(cleanBag(j, v => v), {}, String(j));
+    assert.deepEqual(cleanCustomMechs(j), [], String(j));
+    assert.deepEqual(cleanCustomGames(j), [], String(j));
+  }
+});
+
+test("a saved override keeps the four keys the app writes, and only values it could have written", () => {
+  const yt = "https://www.youtube.com/watch?v=abc";
+  assert.deepEqual(cleanOverrides({
+    M001: { want: "Yes", rating: 5, notes: "", yt }, M002: { want: "", rating: 0 }, M003: { want: "yes", rating: 6, how: "x" },
+    M004: { rating: 2.5, notes: 3 }, M005: null, M006: { yt: "javascript:alert(1)" },
+  }), { M001: { want: "Yes", rating: 5, notes: "", yt }, M002: { want: "", rating: 0 } });
+});
+
+test("an added mechanic keeps its id; a bad or repeated id is replaced without taking another row's", () => {
+  const row = { game: "G", name: "N" };
+  const ids = cleanCustomMechs([{ ...row, id: "C1" }, { ...row, id: "C1" }, { ...row, id: "M001" }, { ...row }, { ...row, id: "C2" }, { id: "C9", name: "no game" }]).map(m => m.id);
+  assert.deepEqual(ids, ["C1", "C3", "C4", "C5", "C2"]);
+});
+
+test("an added entry comes back with every field the app writes, in a type the page can print", () => {
+  assert.deepEqual(cleanCustomMechs([{ id: "C5", game: "G", name: 7, how: { a: 1 }, want: "No", rating: 3, verbs: "x" }]),
+    [{ id: "C5", game: "G", name: "7", cat: "", how: "", loop: "", notes: "", want: "No", rating: 3 }]);
+  assert.deepEqual(cleanCustomGames([{ title: "T", year: 1999, status: "Done", mc: "<b>" }, { title: " " }, { year: 1 }]),
+    [{ title: "T", year: 1999, dev: "—", status: "To Research", why: "" }]);
+});
+
+test("a pinned video is an https YouTube link to an actual video", () => {
+  assert.equal(cleanYt(" https://youtu.be/abc "), "https://youtu.be/abc");
+  assert.equal(cleanYt(""), "");
+  for (const bad of ["javascript:alert(1)", "http://youtu.be/abc", "https://youtu.be/", "https://youtube.com/watch", "https://evil.com/watch?v=a", "https://youtube.com.evil.com/watch?v=a", "x"]) assert.equal(cleanYt(bad), null, bad);
+});
+
+const holding = over => ({ overrides: {}, customMechs: [], customGames: [], gameStatus: {}, minigameFavs: {}, myGame: { assign: {}, notes: {}, pillars: {} }, ...over });
+
+test("the import question names everything the store holds, and an untouched store asks nothing", () => {
+  assert.equal(savedSummary(holding({ overrides: { M001: { want: "", rating: 0 } } })), "");
+  assert.equal(savedSummary(holding({
+    overrides: { M001: { want: "Yes", rating: 3 }, M002: { want: "No", notes: "n" }, g001: { yt: "u" } }, customMechs: [{ want: "Yes" }], customGames: [{}, {}],
+    gameStatus: { A: "x", B: "y" }, minigameFavs: { g1: true }, myGame: { assign: { M001: "combat" }, notes: { combat: "x" }, pillars: { M001: [] } },
+  })), "3 decisions, 1 star rating, 2 notes, 1 pinned video, 1 saved minigame idea, 1 board placement, 1 pillar judgement, 1 added mechanic, 2 added games, 2 changed game statuses");
+});
+
+test("undoing a reset puts back decisions and ratings and leaves everything else as it is now", () => {
+  const before = holding({ overrides: { M001: { want: "Yes", rating: 4, notes: "old" }, M002: { notes: "kept" } }, customMechs: [{ id: "C1", want: "No", rating: 1 }, { id: "C2", want: "Yes" }] });
+  const now = holding({ overrides: { M001: { notes: "new" } }, customMechs: [{ id: "C1", want: "", rating: 0, notes: "x" }], minigameFavs: { g001: true } });
+  restoreDecisions(now, before);
+  assert.deepEqual(now.overrides, { M001: { notes: "new", want: "Yes", rating: 4 } });
+  assert.deepEqual(now.customMechs, [{ id: "C1", want: "No", rating: 1, notes: "x" }]);
+  assert.deepEqual(now.minigameFavs, { g001: true });
 });

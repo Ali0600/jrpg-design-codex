@@ -509,7 +509,15 @@
     border-top:1px solid var(--line-soft); padding:20px 0 40px;
     color:var(--ink-faint); font-size:12.5px;
   }
-  .savenote{color:var(--ink-faint); font-size:12px; margin-left:auto; align-self:center;}
+  .savenote{
+    position:fixed; right:18px; bottom:18px; z-index:40; max-width:min(420px, calc(100vw - 36px)); pointer-events:none;
+    background:var(--panel2); border:1px solid var(--line); border-radius:7px; padding:7px 13px;
+    color:var(--ink); font-size:13px; box-shadow:var(--shadow);
+  }
+  .savenote:empty{display:none;}
+  .save-banner{background:#2b1d0c; border-top:1px solid #6b5a1e; color:var(--ink); font-size:13.5px; padding:9px 0;}
+  .save-banner .wrap + .wrap{margin-top:8px;}
+  .save-banner .wbtn{margin:2px 0 2px 8px;}
 </style>
 </head>
 <body>
@@ -529,7 +537,9 @@
   <button class="tab" role="tab" aria-selected="false" data-view="gallery">UI Gallery</button>
   <button class="tab" role="tab" aria-selected="false" data-view="pillars">Design Pillars</button>
   <button class="tab" role="tab" aria-selected="false" data-view="guide">How to Use</button>
-</div></div></nav>
+</div></div>
+<div class="save-banner" id="saveBanner" role="alert" hidden></div>
+</nav>
 
 <main class="wrap">
 
@@ -566,7 +576,6 @@
       <button class="btn" id="btnImport">Import backup</button>
       <button class="btn" id="btnResetDecisions" title="Mark every mechanic undecided and clear its star rating, in this browser">Reset decisions</button>
       <input type="file" id="importFile" accept=".json" hidden>
-      <span class="savenote" id="saveNote"></span>
     </div>
 
     <div class="form" id="addForm">
@@ -732,7 +741,7 @@
     <p>The images live in the <b>shots/</b> folder beside this file (sources in <code>shots/SOURCES.md</code>). If you open the bare HTML without that folder, the gallery simply explains itself — nothing else breaks.</p>
 
     <h2>Your edits are saved</h2>
-    <p>The codex ships with nothing decided or rated, so every Yes, Maybe, No and star is yours. Ratings, decisions, notes, and new entries save automatically in this browser (when opened as a local file). <b>Reset decisions</b> on the Mechanics tab clears every decision and star rating in this browser, after asking, and <b>Undo reset</b> puts them back until you change a decision. They live in this browser only — use <b>Export backup</b> now and then to download a JSON snapshot, and <b>Import backup</b> to restore it or move to another computer. If your browser blocks local storage, the page still works for reading and filtering; just export before closing to keep changes. When two cards turn out to describe the same thing, one is retired into the other, and anything you saved on the retired card, a favourite or a pinned video, moves with it.</p>
+    <p>The codex ships with nothing decided or rated, so every Yes, Maybe, No and star is yours. Ratings, decisions, notes, and new entries save automatically in this browser, and two tabs open on the codex keep each other up to date. A mechanic or a game you added yourself has a <b>Remove</b> button. <b>Reset decisions</b> on the Mechanics tab clears every decision and star rating in this browser, after asking, and <b>Undo reset</b> puts them back until you change a decision. They live in this browser only — use <b>Export backup</b> now and then to download a JSON snapshot, and <b>Import backup</b> to restore it or move to another computer. Importing replaces what is saved here, so it says what that is and asks first. If a change cannot be saved, a bar under the tabs says so and stays until saving works again; export a backup before you close the page. When two cards turn out to describe the same thing, one is retired into the other, and anything you saved on the retired card, a favourite or a pinned video, moves with it.</p>
     <p><b>Storage is per address.</b> Opening the file from your disk and opening the hosted copy at <a href="https://ali0600.github.io/jrpg-design-codex/" style="color:var(--green)">ali0600.github.io/jrpg-design-codex</a> are two separate stores — work done in one will not appear in the other. Export from the one you've been using and import into the other to bring your decisions across.</p>
   </section>
 
@@ -749,6 +758,8 @@
     <button class="btn" id="lbNext">Next →</button>
   </div>
 </div>
+
+<div class="savenote" id="saveNote" role="status"></div>
 
 <footer><div class="wrap">JRPG Design Codex · fully offline · your data stays on your machine</div></footer>
 
@@ -4055,6 +4066,95 @@ function migrateRetired(saved, retired){
    none (the validator holds a base row's want at "" and its rating at 0), so dropping the saved values
    is enough, and an override left with no keys goes too. Notes, pinned videos, the board, pillar ticks
    and favourites are the owner's other work and stay. Returns how many of each it cleared. */
+/* What comes back from storage or a backup file is cleaned here, slot by slot, before the page uses it:
+   a backup can be old, cut short, edited by hand or somebody else's. A bad entry is dropped or put right
+   on its own, so it never costs the rest and never reaches a template. The keys kept are the ones the
+   app writes; a new key on a custom entry has to be added here too, or it is lost on the next load. */
+const SAVED_WANTS = ["Yes", "Maybe", "No"], SAVED_STATUSES = ["To Research", "Researching", "Researched"];
+function isPlainObject(v){ return !!v && typeof v === "object" && !Array.isArray(v); }
+function cleanBag(bag, fix){
+  const out = {};
+  Object.entries(isPlainObject(bag) ? bag : {}).forEach(([k, v])=>{
+    const kept = fix(v);
+    if(kept !== undefined && k !== "__proto__") out[k] = kept;
+  });
+  return out;
+}
+function cleanText(v){ return typeof v === "string" ? v : typeof v === "number" ? String(v) : ""; }
+function cleanDecision(o){
+  const out = {};
+  if(SAVED_WANTS.includes(o.want)) out.want = o.want; else if(o.want === "") out.want = "";
+  if(Number.isInteger(o.rating) && o.rating >= 0 && o.rating <= 5) out.rating = o.rating;
+  return out;
+}
+function cleanOverrides(bag){
+  return cleanBag(bag, o=>{
+    if(!isPlainObject(o)) return undefined;
+    const out = cleanDecision(o);
+    if(typeof o.notes === "string") out.notes = o.notes;
+    if(cleanYt(o.yt)) out.yt = cleanYt(o.yt);
+    return Object.keys(out).length ? out : undefined;
+  });
+}
+function cleanCustomMechs(list){
+  const rows = (Array.isArray(list) ? list : []).filter(m=> isPlainObject(m) && cleanText(m.name).trim() && cleanText(m.game).trim());
+  const taken = new Set(rows.map(m=> m.id)), used = new Set();
+  let next = 1;
+  return rows.map(m=>{
+    // The id joins a row to its place on the board, so a good one is kept and only a bad or repeated one replaced.
+    let id = m.id;
+    if(!/^C\d+$/.test(id) || used.has(id)){ while(taken.has("C" + next)) next++; id = "C" + next; taken.add(id); }
+    used.add(id);
+    return {id, game:cleanText(m.game), name:cleanText(m.name), cat:cleanText(m.cat), how:cleanText(m.how), loop:cleanText(m.loop),
+      notes:cleanText(m.notes), want:"", rating:0, ...cleanDecision(m)};
+  });
+}
+function cleanCustomGames(list){
+  return (Array.isArray(list) ? list : []).filter(g=> isPlainObject(g) && cleanText(g.title).trim()).map(g=> ({
+    title:cleanText(g.title), year: typeof g.year === "number" ? g.year : cleanText(g.year) || "—", dev:cleanText(g.dev) || "—",
+    status: SAVED_STATUSES.includes(g.status) ? g.status : "To Research", why:cleanText(g.why)}));
+}
+/** A saved video link: https, a real YouTube host and an actual video, or null; "" for none. A stray paste
+    or an edited backup can then never put a javascript: or data: URL behind a link the owner will click. */
+function cleanYt(url){
+  const s = String(url||"").trim();
+  if(!s) return "";
+  let u;
+  try{ u = new URL(s); }catch(e){ return null; }
+  if(u.protocol !== "https:") return null;
+  const host = u.hostname.replace(/^www\./, "");
+  if(!["youtube.com","m.youtube.com","youtu.be"].includes(host)) return null;
+  if(host === "youtu.be" ? !u.pathname.slice(1) : !u.searchParams.get("v")) return null;
+  return u.href;
+}
+/** What a store holds of the owner's own work, in words: what an import is about to replace, and with what. */
+function savedSummary(s){
+  const rows = [...Object.values(s.overrides), ...s.customMechs], n = {};
+  const add = (word, k)=>{ if(k) n[word] = k; };
+  add("decision", rows.filter(o=> o.want).length);
+  add("star rating", rows.filter(o=> o.rating).length);
+  add("note", Object.values(s.overrides).filter(o=> typeof o.notes === "string").length + Object.keys(s.myGame.notes).length);
+  add("pinned video", rows.filter(o=> o.yt).length);
+  add("saved minigame idea", Object.keys(s.minigameFavs).length);
+  add("board placement", Object.keys(s.myGame.assign).length);
+  add("pillar judgement", Object.keys(s.myGame.pillars).length);
+  add("added mechanic", s.customMechs.length);
+  add("added game", s.customGames.length);
+  add("changed game status", Object.keys(s.gameStatus).length);
+  return Object.entries(n).map(([word, k])=> `${k} ${word}${k === 1 ? "" : word.endsWith("status") ? "es" : "s"}`).join(", ");
+}
+/** Puts back the decisions and ratings `before` held, and only those: anything else saved since stays. */
+function restoreDecisions(saved, before){
+  Object.entries(before.overrides).forEach(([id, o])=>{
+    const was = cleanDecision(o);
+    if(Object.keys(was).length) saved.overrides[id] = Object.assign(saved.overrides[id] || {}, was);
+  });
+  before.customMechs.forEach(o=>{
+    const row = saved.customMechs.find(m=> m.id === o.id);
+    if(row) Object.assign(row, cleanDecision(o));
+  });
+  return saved;
+}
 function resetDecisions(saved){
   const out = {decisions:0, ratings:0};
   if(!saved || typeof saved !== "object") return out;
@@ -5674,43 +5774,88 @@ function catalogueGenres(rows, plat){
 const LS_KEY = "jrpg_codex_v1";
 let store = {overrides:{}, customMechs:[], customGames:[], gameStatus:{}, minigameFavs:{}, myGame:{assign:{}, notes:{}, pillars:{}}, seen:""};
 let canSave = true;
+let storeLocked = false; // unreadable work could not be copied aside, so nothing may be saved over it
+const PARK_KEY = LS_KEY + "_unreadable";
 
 /* Backups predate later fields, so fill every slot rather than trusting the shape.
    A restored v1 backup must never leave store.myGame.assign undefined. */
 function normalizeStore(s){
-  s = s || {};
-  s.overrides    = s.overrides    || {};
-  s.customMechs  = Array.isArray(s.customMechs) ? s.customMechs : [];
-  s.customGames  = Array.isArray(s.customGames) ? s.customGames : [];
-  s.gameStatus   = s.gameStatus   || {};
-  s.minigameFavs = s.minigameFavs || {};
-  s.myGame       = s.myGame       || {};
-  s.myGame.assign = s.myGame.assign || {};
-  s.myGame.notes  = s.myGame.notes  || {};
-  s.myGame.pillars = s.myGame.pillars || {};
-  s.seen         = typeof s.seen === "string" ? s.seen : "";
+  s = isPlainObject(s) ? s : {};
+  s.overrides    = cleanOverrides(s.overrides);
+  s.customMechs  = cleanCustomMechs(s.customMechs);
+  s.customGames  = cleanCustomGames(s.customGames);
+  s.gameStatus   = cleanBag(s.gameStatus, v=> SAVED_STATUSES.includes(v) ? v : undefined);
+  s.minigameFavs = cleanBag(s.minigameFavs, v=> v ? true : undefined);
+  s.myGame       = isPlainObject(s.myGame) ? s.myGame : {};
+  s.myGame.assign = cleanBag(s.myGame.assign, v=> typeof v === "string" && v ? v : undefined);
+  s.myGame.notes  = cleanBag(s.myGame.notes, v=> typeof v === "string" && v ? v : undefined);
+  s.myGame.pillars = cleanBag(s.myGame.pillars, v=> Array.isArray(v) ? v.filter(Number.isInteger) : undefined);
+  s.seen         = /^\d{4}-\d{2}-\d{2}$/.test(s.seen) ? s.seen : "";
   migrateRetired(s, RETIRED);
   return s;
 }
 
-try{
-  const raw = localStorage.getItem(LS_KEY);
-  if(raw) store = Object.assign(store, JSON.parse(raw));
-  localStorage.setItem("__t","1"); localStorage.removeItem("__t");
-}catch(e){ canSave = false; }
-store = normalizeStore(store);
+/* Work this browser holds but the page cannot read is copied to PARK_KEY before anything can be saved
+   over it, and the banner offers it back until the owner downloads or discards it. */
+function parkedCopies(){
+  try{ const l = JSON.parse(localStorage.getItem(PARK_KEY)); return Array.isArray(l) ? l : []; }catch(e){ return []; }
+}
+let lastRaw = null; // the bytes this tab last read or wrote, so another tab's save is noticed
+function readSaved(){
+  try{
+    lastRaw = localStorage.getItem(LS_KEY);
+    localStorage.setItem("__t","1"); localStorage.removeItem("__t");
+  }catch(e){ canSave = false; }
+  if(!lastRaw) return {};
+  try{ const saved = JSON.parse(lastRaw); if(isPlainObject(saved)) return saved; }catch(e){}
+  try{
+    localStorage.setItem(PARK_KEY, JSON.stringify([...parkedCopies(), {at:new Date().toISOString(), raw:lastRaw}]));
+    localStorage.removeItem(LS_KEY);
+  }catch(e){ canSave = false; storeLocked = true; }
+  return {};
+}
+store = normalizeStore(readSaved());
 
+/* Every failed save is retried by the next one, and the banner stays up on every tab until one succeeds. */
 function persist(){
-  if(!canSave) return;
-  try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); flashSave("Saved"); }
-  catch(e){ canSave=false; flashSave("Couldn't save — use Export backup"); }
+  if(!storeLocked){
+    const raw = JSON.stringify(store);
+    try{ localStorage.setItem(LS_KEY, raw); lastRaw = raw; canSave = true; flashSave("Saved"); }
+    catch(e){ canSave = false; }
+  }
+  renderSaveBanner();
 }
 let saveT;
 function flashSave(msg){
   const el = document.getElementById("saveNote");
   el.textContent = msg; clearTimeout(saveT);
-  saveT = setTimeout(()=> el.textContent = "", 1800);
+  saveT = setTimeout(()=> el.textContent = "", 2600);
 }
+function renderSaveBanner(){
+  const box = document.getElementById("saveBanner"), parked = parkedCopies();
+  const parts = [];
+  if(!canSave) parts.push(`<b>Your changes are not being saved in this browser.</b> Export a backup before you close this page. <button type="button" class="wbtn" data-bn="export">Export backup</button>`);
+  if(parked.length || storeLocked) parts.push(`<b>Some saved work could not be read,</b> so the page started without it. ${parked.length ? "The unreadable copy is kept in this browser. " : ""}If you have a backup, import it. ` +
+    `<button type="button" class="wbtn" data-bn="import">Import backup</button><button type="button" class="wbtn" data-bn="parked">Download the unreadable copy</button>${parked.length ? `<button type="button" class="wbtn" data-bn="discard">Discard it</button>` : ""}`);
+  box.innerHTML = parts.map(p=> `<div class="wrap">${p}</div>`).join("");
+  box.hidden = !parts.length;
+}
+/* Another tab of this browser saved: take its version, or this tab's next save would undo it. Checked again
+   when the tab comes back into view, because a frozen tab can miss the event. */
+function syncFromStorage(){
+  let raw = null;
+  try{ raw = localStorage.getItem(LS_KEY); }catch(e){ return; }
+  if(!raw || raw === lastRaw || storeLocked) return;
+  let saved = null;
+  try{ saved = JSON.parse(raw); }catch(e){}
+  if(!isPlainObject(saved)) return;
+  lastRaw = raw;
+  store = normalizeStore(saved);
+  clearResetUndo();
+  renderAll();
+}
+window.addEventListener("storage", e=>{ if(e.key === LS_KEY) syncFromStorage(); });
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) syncFromStorage(); });
 
 function allMechs(){
   return BASE_MECHS.map(m=>{
@@ -5720,8 +5865,13 @@ function allMechs(){
 }
 function allGames(){
   return BASE_GAMES.map(g=>Object.assign({}, g, store.gameStatus[g.title] ? {status:store.gameStatus[g.title]} : {}))
-         .concat(store.customGames);
+         .concat(store.customGames.filter(g=> !BASE_TITLES.has(titleKey(g.title))));
 }
+/* A game the owner queued and that has since been researched is on the roster under its own row, so the
+   queued copy steps aside. A title with no Latin letters folds to nothing and is compared as written. */
+function titleKey(t){ return normTitle(t) || gameTitleKey(t); }
+const BASE_TITLES = new Set(BASE_GAMES.map(g=> titleKey(g.title)));
+function onRoster(title){ return allGames().some(g=> titleKey(g.title) === titleKey(title)); }
 
 /* ============================= HELPERS ============================= */
 const $ = s => document.querySelector(s);
@@ -5846,7 +5996,7 @@ function renderWhatsNew(){
       ${(c.games||[]).length?`<div class="wn-ids" style="margin-top:6px"><span class="wn-date">Games</span>${c.games.slice(0,24).map(t=>`<button class="idchip game upd" data-goto-game="${esc(t)}" title="Open the game's page">${esc(t)}</button>`).join("")}${c.games.length>24?`<span class="wn-more">+${c.games.length-24} more</span>`:""}</div>`:""}
     </div>`).join("") + `
     <div class="wn-foot">
-      <button class="btn" id="btnSeen"${fresh.length?"":" disabled"}>Mark all as seen</button>
+      <button class="btn" id="btnSeen"${fresh.length || nGames ? "" : " disabled"}>Mark all as seen</button>
       <span class="wn-more">${store.seen ? "Last marked seen: " + esc(store.seen) : "Nothing marked seen yet — showing the latest update"}</span>
     </div>`;
 
@@ -6002,6 +6152,20 @@ function gameGroupEl(group, open, opened, noun, extra){
 
 /* ============================= MECHANIC CARDS ============================= */
 const openSet = new Set(), openGames = new Set();
+/* Notes being typed and not yet saved, by mechanic id: a re-render rebuilds every card, and the box comes
+   back open with the draft in it. In memory only. */
+const noteDrafts = new Map();
+let clearingCards = false; // removing a focused box fires its `change`, which here is a redraw, not a decision to save
+/* A re-render replaces the button just pressed; this puts the keyboard back on its successor. */
+function keepFocus(render){
+  const was = document.activeElement, card = was && was.closest(".card[data-id]"), box = card && card.closest("#cards, #mgCards");
+  const at = box ? [...card.querySelectorAll("button, textarea")].indexOf(was) : -1;
+  render();
+  if(at < 0) return;
+  const again = box.querySelector(`.card[data-id="${CSS.escape(card.dataset.id)}"]`);
+  const el = again && again.querySelectorAll("button, textarea")[at];
+  if(el) el.focus({preventScroll:true});
+}
 function renderCards(){
   const rawQ = $("#q").value.trim(), pq = parseQuery(rawQ, MECH_QUERY_KEYS), q = pq.text.toLowerCase();
   const g = $("#fGame").value, w = $("#fWant").value;
@@ -6027,7 +6191,8 @@ function renderCards(){
   const groups = groupRows(list, m=>m.game, sortBy, rowDate);
   $("#countNote").textContent = list.length + " mechanic" + (list.length===1?"":"s") + " in " + groups.length + " game" + (groups.length===1?"":"s") + " shown" +
     (newOnly ? " · new or updated since " + (seenDate() || "the start") : "");
-  const box = $("#cards"); box.innerHTML = "";
+  const box = $("#cards");
+  clearingCards = true; box.innerHTML = ""; clearingCards = false;
   if(!list.length){ box.innerHTML = '<div class="empty">Nothing matches these filters. Clear them, or log a new mechanic.</div>'; return; }
   // Any filter or search opens every game that still matches; otherwise only the ones opened by hand.
   const filtering = !!(rawQ || g || w || newOnly || fCat || fVerb), bodyOf = new Map();
@@ -6037,8 +6202,9 @@ function renderCards(){
     bodyOf.set(gr.title, el.querySelector(".gg-body"));
     box.appendChild(el);
   });
+  const added = new Set(store.customMechs.map(m=> m.id));
   list.forEach(m=>{
-    const color = CATS[m.cat] || "#9aa8c8";
+    const color = CATS[m.cat] || "#9aa8c8", draft = noteDrafts.get(m.id);
     const card = document.createElement("article");
     card.className = "card" + (openSet.has(m.id) ? " open" : "");
     card.dataset.id = m.id;
@@ -6062,9 +6228,10 @@ function renderCards(){
         <div class="controls">
           <span><span class="ctl-label">Rating</span><span class="stars">${[1,2,3,4,5].map(i=>`<button class="star ${m.rating>=i?"lit":""}" data-r="${i}" aria-label="Rate ${i} of 5">★</button>`).join("")}</span></span>
           <span><span class="ctl-label">In my game?</span><span class="want-group">${["Yes","Maybe","No"].map(v=>`<button class="wbtn ${m.want===v?"on-"+v:""}" data-w="${v}">${v}</button>`).join("")}</span></span>
-          <button class="btn" data-editnote>Edit notes</button>
+          <button class="btn" data-editnote>${draft === undefined ? "Edit notes" : "Save notes"}</button>
+          ${added.has(m.id) ? `<button class="btn" data-remove>Remove</button>` : ""}
         </div>
-        <textarea class="edit-note" hidden placeholder="Your adaptation notes…">${esc(m.notes||"")}</textarea>
+        <textarea class="edit-note"${draft === undefined ? " hidden" : ""} placeholder="Your adaptation notes…" aria-label="Your adaptation notes">${esc(draft ?? m.notes ?? "")}</textarea>
       </div>`;
     const head = card.querySelector(".card-head");
     const toggle = ()=>{ card.classList.toggle("open"); const on = card.classList.contains("open"); head.setAttribute("aria-expanded", on); on?openSet.add(m.id):openSet.delete(m.id); };
@@ -6077,8 +6244,13 @@ function renderCards(){
     const ta = card.querySelector(".edit-note");
     card.querySelector("[data-editnote]").addEventListener("click", e=>{
       if(ta.hidden){ ta.hidden=false; ta.focus(); e.target.textContent="Save notes"; }
-      else{ updateMech(m.id, {notes: ta.value}); }
+      else{ saveNote(m.id, ta.value); keepFocus(renderDecisions); }
     });
+    // Leaving the box saves, like the notes on My Game, so a click on Yes cannot throw the text away.
+    ta.addEventListener("input", ()=> noteDrafts.set(m.id, ta.value));
+    ta.addEventListener("change", ()=>{ if(!clearingCards) saveNote(m.id, ta.value); });
+    const rm = card.querySelector("[data-remove]");
+    if(rm) rm.addEventListener("click", ()=> removeMech(m.id));
     bodyOf.get(m.game).appendChild(card);
   });
   renderStats();
@@ -6088,9 +6260,34 @@ function updateMech(id, patch){
   const custom = store.customMechs.find(m=>m.id===id);
   if(custom) Object.assign(custom, patch);
   else store.overrides[id] = Object.assign(store.overrides[id]||{}, patch);
-  persist(); renderCards();
-  // A want/notes change moves a mechanic in or out of the shortlist.
-  renderMyGame();
+  persist();
+  // A decision also shows in the counts, on My Game and on the game's own page.
+  keepFocus(renderDecisions);
+}
+/* Saves without a re-render: it runs as the box loses focus to whatever was just clicked. Text equal to
+   the shipped note is not stored, or the row's next correction would never show here. */
+function saveNote(id, text){
+  noteDrafts.delete(id);
+  const row = allMechs().find(m=> m.id === id);
+  if(!row || text === (row.notes || "")) return;
+  const custom = store.customMechs.find(m=> m.id === id), base = BASE_MECHS.find(m=> m.id === id);
+  if(custom) custom.notes = text;
+  else if(base && text === (base.notes || "")){
+    delete store.overrides[id].notes;
+    if(!Object.keys(store.overrides[id]).length) delete store.overrides[id];
+  }
+  else store.overrides[id] = Object.assign(store.overrides[id] || {}, {notes: text});
+  persist();
+}
+/* Only what the owner added can be removed: a researched row is part of the codex. */
+function removeMech(id){
+  const row = store.customMechs.find(m=> m.id === id);
+  if(!row || !confirm(`Remove “${row.name}”, the mechanic you added to ${row.game}? This cannot be undone.`)) return;
+  store.customMechs = store.customMechs.filter(m=> m !== row);
+  delete store.myGame.assign[id]; delete store.myGame.pillars[id];
+  openSet.delete(id); noteDrafts.delete(id);
+  persist(); renderAll();
+  flashSave(`${row.name} removed`);
 }
 
 /* expand / collapse all */
@@ -6106,8 +6303,8 @@ $("#btnExpand").addEventListener("click", ()=>{
 });
 
 /* Reset decisions: every Yes / Maybe / No and star rating in this browser, after asking. The button then
-   offers an undo until a decision changes (an undo after that would silently discard it), a backup is
-   imported, or the page reloads. */
+   offers an undo until a decision changes (an undo after that would silently discard it), another tab
+   saves, a backup is imported, or the page reloads. The undo puts back decisions and ratings only. */
 let resetUndo = null;
 function clearResetUndo(){
   if(resetUndo === null) return;
@@ -6117,7 +6314,7 @@ function clearResetUndo(){
 function renderDecisions(){ renderCards(); renderStats(); renderMyGame(); route({front:false}); }
 $("#btnResetDecisions").addEventListener("click", ()=>{
   if(resetUndo !== null){
-    store = normalizeStore(JSON.parse(resetUndo));
+    restoreDecisions(store, JSON.parse(resetUndo));
     clearResetUndo();
     persist(); renderDecisions();
     flashSave("Decisions and ratings restored");
@@ -6155,9 +6352,8 @@ $("#btnSaveNew").addEventListener("click", ()=>{
   });
   ["nName","nGame","nHow","nLoop","nNotes"].forEach(i=> $("#"+i).value="");
   $("#addForm").classList.remove("show");
-  persist(); buildFilters(); renderCards();
-  // A custom mechanic marked Yes joins the shortlist, and the pillar counts with it.
-  renderMyGame();
+  // It counts on its game's card and page, and one marked Yes joins the shortlist and the pillar counts.
+  persist(); renderAll();
 });
 
 /* ============================= GAMES TAB ============================= */
@@ -6245,11 +6441,22 @@ function statusSelectHTML(g){
           </select>`;
 }
 function setGameStatus(title, value){
-  const custom = store.customGames.find(x=>x.title===title);
+  const custom = BASE_GAMES.some(g=> g.title === title) ? null : store.customGames.find(x=>x.title===title);
   if(custom) custom.status = value;
   else store.gameStatus[title] = value;
   persist(); renderStats(); renderGames();
   if(openGameTitle === title) renderGamePage(title);
+}
+/* Only a game the owner added or queued has a Remove button; the roster's own rows have none. */
+function removeButtonHTML(g){ return store.customGames.includes(g) ? `<button class="wbtn" data-remove title="Take this game off your list">Remove</button>` : ""; }
+function removeGame(title){
+  const row = store.customGames.find(g=> g.title === title), logged = allMechs().filter(m=> m.game === title).length;
+  if(!row || !confirm(`Remove ${title} from your list? This cannot be undone.` + (logged ? `\n\nThe ${logged === 1 ? "mechanic" : `${logged} mechanics`} you logged for it stay${logged === 1 ? "s" : ""} on the Mechanics tab.` : ""))) return;
+  store.customGames = store.customGames.filter(g=> g !== row);
+  persist();
+  if(openGameTitle === title) closeGame();
+  renderAll();
+  flashSave(`${title} removed`);
 }
 function gfRatingChip(g){
   const r = g.gf && g.gf.rating;
@@ -6307,7 +6514,7 @@ function renderGames(){
         <div class="g-main">
           <div class="g-top">
             <h3 class="g-title"><a href="#game=${encodeURIComponent(g.title)}" title="Open the game's page">${esc(g.title)}</a>${freshGameBadge(g.title)}</h3>
-            <span>${statusSelectHTML(g)}</span>
+            <span>${removeButtonHTML(g)}${statusSelectHTML(g)}</span>
           </div>
           <div class="game-sub">${gameSubHTML(g, q)} · ${mN} mechanic${mN===1?"":"s"} logged${gN?` · ${gN} minigame${gN===1?"":"s"} cataloged`:""}${freshN[g.title]?` · <span class="g-new">${freshN[g.title]} new or updated</span>`:""}${dates && (dates.get(g.title)||{}).any ? ` · updated ${esc(dates.get(g.title).any)}` : ""}${gfRatingChip(g)}</div>
           ${scoreRowHTML(g)}
@@ -6316,6 +6523,8 @@ function renderGames(){
         </div>
       </div>`;
     card.querySelector(".statusSel").addEventListener("change", e=> setGameStatus(g.title, e.target.value));
+    const rm = card.querySelector("[data-remove]");
+    if(rm) rm.addEventListener("click", ()=> removeGame(g.title));
     wireShotThumbs(card);
     box.appendChild(card);
   });
@@ -6419,15 +6628,14 @@ function renderCandidates(){
   }).join("");
   box.querySelectorAll("[data-queue]").forEach(b=> b.addEventListener("click", ()=> queueCandidate(b.dataset.queue)));
 }
-/* One writer for the research queue: a custom game row (the five keys the add-game form writes),
-   refused when the title is already on the roster. The GameFAQs panel and the catalogue both
-   call it, so the two cannot drift. */
-function queueGame({title, year, dev, why}){
-  if(allGames().some(g=> normTitle(g.title) === normTitle(title))){ flashSave(`${title} is already on the roster`); return false; }
-  store.customGames.push({title, year: year ?? "—", dev: dev || "—", status:"To Research", why});
+/* One writer for a custom game row, refused when the title is already on the roster. The add-a-game
+   form, the GameFAQs panel and the catalogue all call it, so the three cannot drift. */
+function queueGame({title, year, dev, why, status}){
+  if(onRoster(title)){ flashSave(`${title} is already on the roster`); return false; }
+  store.customGames.push({title, year: year ?? "—", dev: dev || "—", status: status || "To Research", why});
   persist(); renderGames(); buildFilters(); renderStats();
   if(openGameTitle) renderGamePage(openGameTitle);
-  flashSave(`${title} queued for research`);
+  flashSave(status && status !== "To Research" ? `${title} added` : `${title} queued for research`);
   return true;
 }
 function queueCandidate(t){
@@ -6501,10 +6709,6 @@ function renderCatalogue(){
   $("#catShowAll").addEventListener("change", e=>{ st.showAll = e.target.checked; draw(); });
   // Typing redraws only the list, so the box keeps its focus and caret.
   $("#catQ").addEventListener("input", e=>{ st.q = e.target.value; draw(); });
-  box.addEventListener("click", e=>{
-    const b = e.target.closest("[data-queue-wd]");
-    if(b) queueCatalogue(b.dataset.queueWd);
-  });
 }
 function queueCatalogue(wd){
   const r = CATALOGUE_ROWS.find(x=> x.wd === wd);
@@ -6592,7 +6796,7 @@ function renderGamePage(title){
         <div class="gp-main">
           <h2>${esc(g.title)}${freshGameBadge(g.title)}</h2>
           <div class="game-sub">${gameSubHTML(g, null)} · ${mechs.length} mechanic${mechs.length===1?"":"s"}${minis.length?` · ${minis.length} minigame${minis.length===1?"":"s"}`:""}</div>
-          <div class="gp-links">${links.join("")}<span>${statusSelectHTML(g)}</span></div>
+          <div class="gp-links">${links.join("")}${removeButtonHTML(g)}<span>${statusSelectHTML(g)}</span></div>
           ${scoreRowHTML(g)}
           ${cells.length ? `<div class="gp-grid">${cells.join("")}</div>` : `<p class="wn-note">No GameFAQs page harvested yet for this game.</p>`}
         </div>
@@ -6612,6 +6816,8 @@ function renderGamePage(title){
 
   $("#btnCloseGame").addEventListener("click", closeGame);
   box.querySelector(".statusSel").addEventListener("change", e=> setGameStatus(title, e.target.value));
+  const rm = box.querySelector("[data-remove]");
+  if(rm) rm.addEventListener("click", ()=> removeGame(title));
   box.querySelectorAll("[data-goto]").forEach(b=> b.addEventListener("click", ()=> gotoCard(b.dataset.goto)));
   box.querySelectorAll("[data-queue]").forEach(b=> b.addEventListener("click", ()=> queueCandidate(b.dataset.queue)));
   box.querySelectorAll("[data-lineage]").forEach(b=> b.addEventListener("click", ()=>{
@@ -6624,6 +6830,11 @@ function renderGamePage(title){
 $("#gameSort").addEventListener("change", renderGames);
 $("#gameBrowse").addEventListener("toggle", ()=>{ if($("#gameBrowse").open) renderBrowse(); });
 $("#catalogue").addEventListener("toggle", ()=>{ if($("#catalogue").open) renderCatalogue(); });
+// Once, on the box that outlives every redraw: bound inside renderCatalogue() it would fire once per redraw.
+$("#catBody").addEventListener("click", e=>{
+  const b = e.target.closest("[data-queue-wd]");
+  if(b) queueCatalogue(b.dataset.queueWd);
+});
 // "+N more" and "fewer" re-render the body in place. The panel's own <details> is never re-created, so
 // it stays open; folding a long group scrolls its heading back into view if it went above the nav.
 $("#gameBrowseBody").addEventListener("click", e=>{
@@ -6646,10 +6857,9 @@ $("#btnCancelGame").addEventListener("click", ()=> $("#gameForm").classList.remo
 $("#btnSaveGame").addEventListener("click", ()=>{
   const t = $("#gTitle").value.trim();
   if(!t){ alert("Give the game a title."); return; }
-  store.customGames.push({title:t, year:$("#gYear").value.trim()||"—", dev:$("#gDev").value.trim()||"—", status:$("#gStatus").value, why:$("#gWhy").value.trim()});
+  if(!queueGame({title:t, year:$("#gYear").value.trim()||"—", dev:$("#gDev").value.trim(), status:$("#gStatus").value, why:$("#gWhy").value.trim()})) return;
   ["gTitle","gYear","gDev","gWhy"].forEach(i=> $("#"+i).value="");
   $("#gameForm").classList.remove("show");
-  persist(); renderGames(); buildFilters(); renderStats();
 });
 
 /* ============================= PILLARS + LEGEND ============================= */
@@ -6828,24 +7038,50 @@ function renderStats(){
 /* ============================= EXPORT / IMPORT ============================= */
 $("#btnExport").addEventListener("click", ()=>{
   const blob = new Blob([JSON.stringify({exported:new Date().toISOString(), store, snapshot:{mechanics:allMechs(), games:allGames()}}, null, 2)], {type:"application/json"});
+  // Dated, so a newer backup never hides behind "(1)"; .gitignore covers jrpg-codex-backup*.json.
+  const d = new Date(), two = n=> String(n).padStart(2, "0");
+  downloadFile(blob, `jrpg-codex-backup-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}.json`);
+});
+function downloadFile(blob, name){
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "jrpg-codex-backup.json";
-  a.click(); URL.revokeObjectURL(a.href);
+  a.download = name;
+  a.click();
+  setTimeout(()=> URL.revokeObjectURL(a.href), 10000); // some browsers start reading only after the click returns
+}
+$("#saveBanner").addEventListener("click", e=>{
+  const what = (e.target.closest("[data-bn]") || {dataset:{}}).dataset.bn;
+  if(what === "export") $("#btnExport").click();
+  if(what === "import") $("#importFile").click();
+  if(what === "parked"){
+    const copies = parkedCopies();
+    downloadFile(new Blob([copies.length ? copies.map(c=> c.raw).join("\n") : lastRaw || ""], {type:"text/plain"}), "jrpg-codex-backup-unreadable.json");
+  }
+  if(what === "discard" && confirm("Discard the unreadable copy of your saved work? This cannot be undone.")){
+    try{ localStorage.removeItem(PARK_KEY); }catch(err){}
+    renderSaveBanner();
+  }
 });
 $("#btnImport").addEventListener("click", ()=> $("#importFile").click());
 $("#importFile").addEventListener("change", e=>{
   const f = e.target.files[0]; if(!f) return;
   const r = new FileReader();
   r.onload = ()=>{
-    try{
-      const data = JSON.parse(r.result);
-      if(!data.store) throw new Error("Not a codex backup");
-      store = normalizeStore(data.store);
-      clearResetUndo();
-      persist(); buildChangeMap(); renderWhatsNew(); buildFilters(); buildVerbChips(); renderCards(); renderGames(); renderStats(); buildMgFilters(); renderMinigames(); renderMyGame(); renderLineages(); renderGallery(); route({front:false});
-      flashSave("Backup restored");
-    }catch(err){ alert("Couldn't read that file — it doesn't look like a codex backup."); }
+    let data = null;
+    try{ data = JSON.parse(r.result); }catch(err){}
+    if(!isPlainObject(data) || !isPlainObject(data.store)){ alert("Couldn't read that file — it doesn't look like a codex backup. Nothing was changed."); return; }
+    const incoming = normalizeStore(data.store), mine = savedSummary(store);
+    if(mine && !confirm(`Replace what is saved in this browser with this backup?\n\nSaved here: ${mine}.\nIn the backup: ${savedSummary(incoming) || "nothing"}.\n\nThis cannot be undone. Export a backup first if you might want the current work back.`)) return;
+    const before = store;
+    store = incoming;
+    noteDrafts.clear();
+    // Drawn before it is saved: a backup the page cannot show must never replace one it can.
+    try{ renderAll(); }
+    catch(err){ store = before; renderAll(); alert("That backup could not be shown, so nothing was changed."); return; }
+    clearResetUndo();
+    storeLocked = false;
+    persist();
+    if(canSave) flashSave("Backup restored");
   };
   r.readAsText(f); e.target.value = "";
 });
@@ -6880,23 +7116,10 @@ function refsHTML(refs){
   return `<div class="refs"><span class="flabel">Sources</span>${items}</div>`;
 }
 function ytLink(m){
-  const pinned = (store.overrides[m.id]||{}).yt;
+  const pinned = cleanYt((store.overrides[m.id]||{}).yt);
   if(pinned) return pinned;
   const name = m.n.replace(/\s*\(.*?\)\s*/g, " ").trim();
   return "https://www.youtube.com/results?search_query=" + encodeURIComponent(m.g + " " + name + " minigame gameplay");
-}
-/* Only accept a real YouTube watch/share link, so a stray paste can't put a
-   javascript: or data: URL behind a link the owner will click later. */
-function cleanYt(url){
-  const s = String(url||"").trim();
-  if(!s) return "";
-  let u;
-  try{ u = new URL(s); }catch(e){ return null; }
-  if(u.protocol !== "https:") return null;
-  const host = u.hostname.replace(/^www\./, "");
-  if(!["youtube.com","m.youtube.com","youtu.be"].includes(host)) return null;
-  if(host === "youtu.be" ? !u.pathname.slice(1) : !u.searchParams.get("v")) return null;
-  return u.href;
 }
 const openMgGames = new Set();
 let mgExpanded = false;
@@ -6954,7 +7177,7 @@ function renderMinigames(){
     card.querySelector(".favbtn").addEventListener("click", ()=>{
       if(store.minigameFavs[m.id]) delete store.minigameFavs[m.id];
       else store.minigameFavs[m.id] = true;
-      persist(); renderMinigames();
+      persist(); keepFocus(renderMinigames);
     });
     card.querySelector(".pinbtn").addEventListener("click", ()=>{
       const cur = (store.overrides[m.id]||{}).yt || "";
@@ -7035,14 +7258,28 @@ function myPool(){
   return allMechs().filter(m => m.want==="Yes" || (wantMaybe && m.want==="Maybe"));
 }
 
+/* Saves a system's note once its text differs from what was drawn. A box merely left focused in one tab
+   must not write its old text over what another tab saved. */
+function saveBoardNote(ta){
+  if(ta.value === ta.defaultValue) return;
+  const k = ta.dataset.note;
+  if(ta.value.trim()) store.myGame.notes[k] = ta.value;
+  else delete store.myGame.notes[k];
+  ta.defaultValue = ta.value;
+  persist();
+}
 function renderMyGame(){
+  // The redraw below replaces a box still being typed in, so its text is saved before the store is read.
+  if(document.activeElement && document.activeElement.matches("#myBoard .bucket-note")) saveBoardNote(document.activeElement);
   const q = $("#myq").value.trim().toLowerCase();
   const pool = myPool();
   const match = m => !q || (m.name+" "+m.game+" "+m.cat+" "+m.how+" "+m.loop+" "+(m.notes||"")).toLowerCase().includes(q);
 
   // Tallies count the whole pool; the list below is what the filters let through.
+  // A placement in a system the board no longer has counts as unsorted, or the row would be nowhere.
+  const bucketOf = id => Object.hasOwn(BUCKET_NAME, store.myGame.assign[id]) ? store.myGame.assign[id] : "";
   const counts = {};
-  pool.forEach(m => { const b = store.myGame.assign[m.id] || ""; counts[b] = (counts[b]||0) + 1; });
+  pool.forEach(m => { const b = bucketOf(m.id); counts[b] = (counts[b]||0) + 1; });
   const sorted = pool.length - (counts[""]||0);
   const cov = pillarCoverage(pool, store.myGame.pillars);
   $("#myTally").innerHTML =
@@ -7071,9 +7308,9 @@ function renderMyGame(){
     return;
   }
 
-  const groups = BUCKETS.map(b=>({...b, rows: pool.filter(m => store.myGame.assign[m.id]===b.k && match(m))}))
+  const groups = BUCKETS.map(b=>({...b, rows: pool.filter(m => bucketOf(m.id)===b.k && match(m))}))
                         .concat([{k:"", n:"Unsorted", d:"Not yet placed in a system.", unsorted:true,
-                                  rows: pool.filter(m => !store.myGame.assign[m.id] && match(m))}]);
+                                  rows: pool.filter(m => !bucketOf(m.id) && match(m))}]);
   const shown = groups.reduce((n,g)=>n+g.rows.length, 0);
   $("#myCount").textContent = shown + " of " + pool.length + " shortlisted mechanic" + (pool.length===1?"":"s") + " shown";
 
@@ -7101,7 +7338,7 @@ function renderMyGame(){
             ${m.notes?`<p class="notes-p">${esc(m.notes)}</p>`:""}
           </div>
           <select data-assign="${esc(m.id)}" aria-label="Place ${esc(m.name)} in a system">
-            <option value=""${!store.myGame.assign[m.id]?" selected":""}>— unsorted —</option>
+            <option value=""${!bucketOf(m.id)?" selected":""}>— unsorted —</option>
             ${BUCKETS.map(b=>`<option value="${b.k}"${store.myGame.assign[m.id]===b.k?" selected":""}>${esc(b.n)}</option>`).join("")}
           </select>
         </div>`;
@@ -7136,21 +7373,19 @@ function renderMyGame(){
     });
   });
   // Save on blur, not per keystroke: a re-render mid-sentence would steal the caret.
-  board.querySelectorAll("[data-note]").forEach(ta=>{
-    ta.addEventListener("blur", ()=>{
-      const k = ta.dataset.note;
-      if(ta.value.trim()) store.myGame.notes[k] = ta.value;
-      else delete store.myGame.notes[k];
-      persist();
-    });
-  });
+  board.querySelectorAll("[data-note]").forEach(ta=> ta.addEventListener("blur", ()=> saveBoardNote(ta)));
 }
 ["myq","myMaybe"].forEach(id=> $("#"+id).addEventListener("input", renderMyGame));
 $("#myCredits").addEventListener("toggle", ()=>{ if($("#myCredits").open) renderMyCredits(); });
 
 /* ============================= INIT ============================= */
-buildChangeMap(); renderWhatsNew(); buildFilters(); buildVerbChips(); renderCards(); renderGames(); renderStats(); buildMgFilters(); renderMinigames(); renderMyGame(); renderLineages(); renderGallery(); route();
-if(!canSave) flashSave("Local saving unavailable — use Export backup");
+/* Everything the store can change, in one list: init, an import, another tab's save, and adding or
+   removing an entry all draw through it, so none of them can forget a view. */
+function renderAll(opts){
+  buildChangeMap(); renderWhatsNew(); buildFilters(); buildVerbChips(); renderCards(); renderGames(); renderStats(); buildMgFilters(); renderMinigames(); renderMyGame(); renderLineages(); renderGallery(); renderSaveBanner();
+  route(opts || {front:false});
+}
+renderAll({front:true});
 </script>
 </body>
 </html>
