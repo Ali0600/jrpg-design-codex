@@ -389,6 +389,13 @@ Single file: CSS + HTML + vanilla JS. No build step, no dependencies, no server.
   "Whose work you keep picking" panel lists the names on two or more distinct shortlisted games,
   counted by `creditTally(mechs, gameOf)` in the data region. A name counts once per GAME, so
   one game with many shortlisted rows is not a pattern. The panel body is built only while open.
+  **Export design brief** (added 2026-12-24): `#btnBrief` downloads the board as
+  `jrpg-design-brief-<date>.md` (gitignored: it holds the owner's notes). The text is
+  `designBrief({mechs, minigames, myGame, date})` in the data region, beside `BUCKETS` and
+  `bucketOf(assign, id)`, the one placement rule the board reads too. It takes the whole `myPool()`,
+  never the search or system chip, adds the saved minigame ideas, and returns `""` for an empty board,
+  which the button answers with what to do in `#briefNote`. Text of more than one line is quoted, so a
+  note cannot pass for a section (`scripts/mygame.test.mjs`; the click and the file, `scripts/app.test.mjs`).
 - **`VERBS`** — the 15 discovery verbs from GAME_PROMPT_V2 §3, keyed by display name
   (like CATS). Mechanics carry an optional `verbs:[...]`; **91 of 306 rows are tagged**
   (110 tags). **Every tag is justified in `docs/verbs.md`**, where it quotes a verbatim span

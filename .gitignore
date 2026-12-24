@@ -14,4 +14,6 @@ scores.json
 # This repo is public — the backup must never be committed.
 jrpg-codex-backup.json
 jrpg-codex-backup*.json
+# The My Game board exported as Markdown holds the same notes. Rename one to commit it on purpose.
+jrpg-design-brief*.md
 .claude/

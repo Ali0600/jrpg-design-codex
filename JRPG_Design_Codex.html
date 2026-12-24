@@ -120,6 +120,7 @@
     background:radial-gradient(circle at 34% 30%, #fff9 0%, var(--c) 45%, color-mix(in srgb, var(--c) 55%, #000) 100%);
     box-shadow:0 0 6px color-mix(in srgb, var(--c) 60%, transparent);
   }
+  .brief-note{font-size:12.5px; color:var(--ink-dim);}
   .count-note{font-size:12.5px; color:var(--ink-faint); margin:0 0 14px 4px;}
 
   /* ---------- mechanic cards ---------- */
@@ -687,6 +688,8 @@
       <div class="frow">
         <input type="search" id="myq" placeholder="Search your shortlist…" aria-label="Search your shortlist">
         <label class="chip" style="cursor:pointer"><input type="checkbox" id="myMaybe" style="accent-color:#f2cb4e"> Include Maybe</label>
+        <button class="btn" id="btnBrief" title="Download this whole board as a Markdown file, whatever the search or the system chips show">Export design brief</button>
+        <span class="brief-note" id="briefNote" role="status"></span>
       </div>
       <div class="frow" id="myChips"></div>
     </div>
@@ -741,6 +744,7 @@
     <p>Each shortlisted mechanic also carries the five design pillars as chips, <b>I</b> to <b>V</b>, and a <b>none</b>. Tick the pillars it really serves; hover a chip for that pillar's test question. The strip at the top counts how many mechanics serve each pillar and how many you have not judged yet, and each card on the <b>Design Pillars</b> tab carries the same count. A pillar with little behind it is the part of your design the shortlist does not support yet. Nothing here is worked out from a mechanic's category: the judgement is yours.</p>
     <p>Each shortlisted mechanic also names the people behind its game: director, designer, writer and composer. <b>Whose work you keep picking</b>, just above the board, lists the names that recur across two or more of your shortlisted games. It is a taste profile, and a name links to every codex game that person worked on.</p>
     <p>The value is in the placing. A mechanic you can't assign to a system is a mechanic you liked without knowing what it's <i>for</i>, and a system holding twelve entries is one you're overbuilding. Use <b>Parked</b> honestly — "worth loving, not worth building here" is a real answer, and a shortlist with nothing parked usually means nothing has been decided.</p>
+    <p><b>Export design brief</b>, beside the search on My Game, downloads the board as a Markdown file you can keep, edit or hand to whoever builds the game. It has a section for each system, with your notes on it and the mechanics you placed there: how each one works, its reward loop, the adaptation note and the pillars it serves. After those come the mechanics still unsorted, the minigame ideas you saved with <b>☆ Save idea</b>, and how many mechanics back each pillar. It takes the whole board whatever the search or the system chips are showing, and Maybes only while <b>Include Maybe</b> is ticked.</p>
 
     <h2>The UI Gallery</h2>
     <p>The <b>UI Gallery</b> tab holds real screenshots of the researched games' interfaces — battle HUDs, menu screens, minigames — filterable by game and by screen type, each captioned with what the UI is showing. Use it three ways: as reference when designing your own screens, to study how another game solved the same layout problem, and to check a codex claim against what's actually on screen. Thumbnails also appear on each game's card in the Games tab and on its page; the box art beside each game's name comes from <b>covers/</b> (sources in <code>covers/SOURCES.md</code>), and a bare copy of the file without that folder shows the game's initials instead.</p>
@@ -5776,6 +5780,69 @@ function creditTally(mechs, gameOf, min = 2){
   return {names, belowFloor: all.length - names.length};
 }
 
+/* The shortlist, organised into the systems of the game being designed. Buckets
+   mirror GAME_PROMPT_V2's structure so this board and the brief stay legible
+   against each other. "" means unsorted — the inbox, rendered last. */
+const BUCKETS = [
+  {k:"discovery", n:"Discovery & Traversal",  d:"How the world hides things, and how you reach them."},
+  {k:"combat",    n:"Combat (Timing)",        d:"The fight itself — defence as the skill expression."},
+  {k:"progress",  n:"Progression & Upgrades", d:"Everything that grows: party, gear, tools, shops."},
+  {k:"venues",    n:"Minigames & Venues",     d:"Side activities that pay back into the main game."},
+  {k:"world",     n:"World & Base-building",  d:"The place that becomes yours."},
+  {k:"parked",    n:"Parked",                 d:"Worth loving, not worth building here."},
+];
+const BUCKET_NAME = Object.fromEntries(BUCKETS.map(b=>[b.k,b.n]));
+/** The system a mechanic is placed in, or "" for unsorted: a placement in a system the board no
+    longer has counts as unsorted, or the row would be nowhere. */
+function bucketOf(assign, id){ return Object.hasOwn(BUCKET_NAME, assign[id]) ? assign[id] : ""; }
+const PILLAR_NUM = ["I","II","III","IV","V"];
+
+/* ---- the My Game board as a Markdown design brief, shaped like GAME_PROMPT_V2.md ---- */
+/* Codex text and the owner's own words both land in it. One line stays one line; anything longer is
+   quoted, so a heading or a rule typed into a note cannot pass for one of the brief's own. */
+const mdLine = s => String(s ?? "").replace(/\s+/g, " ").trim().replace(/<(?=[a-z!/?])/gi, "\\<");
+const mdCell = s => mdLine(s).replace(/\|/g, "\\|");
+const mdQuote = s => s.trim().split(/\r\n?|\n/).map(l=> ("> " + l.trimEnd()).trimEnd()).join("\n");
+function mdField(label, s){
+  const t = String(s ?? "").trim();
+  return !t ? "" : /[\r\n]/.test(t) ? `**${label}.**\n\n${mdQuote(t)}` : `**${label}.** ${mdLine(t)}`;
+}
+const mdTable = (head, rows) => [head, head.map(()=> "---"), ...rows.map(r=> r.map(mdCell))]
+  .map((r, i)=> i === 1 ? `|${r.join("|")}|` : `| ${r.join(" | ")} |`).join("\n");
+/** The brief for `mechs` (the shortlist, in board order), `minigames` (the saved ideas) and
+    `myGame` (store.myGame), dated `date`; "" when there is nothing to write down. Every system gets
+    a section, empty or not, because an empty one is a gap in the design. */
+function designBrief({mechs, minigames, myGame, date}){
+  const {assign, notes, pillars} = myGame, noteOf = k => (notes[k] || "").trim();
+  if(!mechs.length && !minigames.length && !BUCKETS.some(b=> noteOf(b.k))) return "";
+  const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const pillarName = p => `${PILLAR_NUM[p.n-1]}. ${p.t}`;
+  const serves = id => {
+    if(!Array.isArray(pillars[id])) return "Not yet judged.";
+    return PILLARS.filter(p=> pillars[id].includes(p.n)).map(pillarName).join(" · ") || "None of the five.";
+  };
+  const entry = (name, meta, fields) => [`### ${mdLine(name)}`, meta.map(mdLine).filter(Boolean).join(" · "), ...fields];
+  const mechanic = m => entry(m.name, ["`" + m.id + "`", m.game, m.cat, m.want === "Maybe" ? "Maybe" : ""],
+    [mdField("How it works", m.how), mdField("Reward loop", m.loop), mdField("Adaptation", m.notes), mdField("Pillars", serves(m.id))]);
+  const minigame = m => entry(m.n, ["`" + m.id + "`", m.g],
+    [mdField("How it plays", m.p), mdField("Rewards", m.r), m.rt && m.rt.length ? mdTable(["Condition", "Reward"], m.rt.map(r=> [r.at, r.get])) : "", mdField("Design lesson", m.l)]);
+
+  const inBucket = k => mechs.filter(m=> bucketOf(assign, m.id) === k), unsorted = inBucket("");
+  const maybes = mechs.filter(m=> m.want === "Maybe").length, cov = pillarCoverage(mechs, pillars);
+  const sections = BUCKETS.map(b=>{
+    const rows = inBucket(b.k);
+    return [b.n, `*${b.d}*`, noteOf(b.k) ? mdQuote(noteOf(b.k)) : "", ...(rows.length ? rows.flatMap(mechanic) : ["Nothing placed here yet."])];
+  });
+  if(unsorted.length) sections.push(["Unsorted", "*Not yet placed in a system.*", ...unsorted.flatMap(mechanic)]);
+  if(minigames.length) sections.push(["Minigame ideas", ...minigames.flatMap(minigame)]);
+  sections.push(["Pillar coverage", mdTable(["Pillar", "Test question", "Mechanics"], PILLARS.map(p=> [pillarName(p), p.q, cov.per[p.n]])),
+    `Judged against the pillars so far: ${cov.judged} of ${cov.total}.`]);
+
+  const intro = `# My game: design brief\n\n> Exported from the JRPG Design Codex on ${date}. Codex IDs (\`M001\`, \`g001\`) are cited throughout.\n>\n` +
+    `> ${count(mechs.length, "mechanic")} (${mechs.length - maybes} Yes, ${maybes} Maybe): ${mechs.length - unsorted.length} placed in a system, ${unsorted.length} unsorted. ${count(minigames.length, "saved minigame idea")}.`;
+  return [intro, ...sections.map(([title, ...blocks], i)=> [`## ${i + 1}. ${title}`, ...blocks].filter(Boolean).join("\n\n"))].join("\n\n---\n\n") + "\n";
+}
+
 /* ---- the platform catalogue against the roster. Pure, in the data region, so the validator
    and scripts/catalogue.test.mjs run this copy. ---- */
 /** Each catalogue row with `in` (the roster title it matches, or null) and `queued` (that game
@@ -6995,7 +7062,6 @@ $("#btnSaveGame").addEventListener("click", ()=>{
 });
 
 /* ============================= PILLARS + LEGEND ============================= */
-const PILLAR_NUM = ["I","II","III","IV","V"];
 /* Each card also says how much of the owner's shortlist serves it: the same pool and the same
    judgements as the My Game strip, counted by the same pillarCoverage(). renderMyGame() calls
    this, so every path that can change the shortlist refreshes both. */
@@ -7183,9 +7249,13 @@ function renderStats(){
 $("#btnExport").addEventListener("click", ()=>{
   const blob = new Blob([JSON.stringify({exported:new Date().toISOString(), store, snapshot:{mechanics:allMechs(), games:allGames()}}, null, 2)], {type:"application/json"});
   // Dated, so a newer backup never hides behind "(1)"; .gitignore covers jrpg-codex-backup*.json.
-  const d = new Date(), two = n=> String(n).padStart(2, "0");
-  downloadFile(blob, `jrpg-codex-backup-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}.json`);
+  downloadFile(blob, `jrpg-codex-backup-${localDate()}.json`);
 });
+/* The owner's calendar day, which toISOString() (UTC) gets wrong around midnight. */
+function localDate(){
+  const d = new Date(), two = n=> String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
 function downloadFile(blob, name){
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -7343,18 +7413,6 @@ $("#mgExpand").addEventListener("click", ()=>{
 });
 
 /* ============================= MY GAME ============================= */
-/* The shortlist, organised into the systems of the game being designed. Buckets
-   mirror GAME_PROMPT_V2's structure so this board and the brief stay legible
-   against each other. "" means unsorted — the inbox, rendered last. */
-const BUCKETS = [
-  {k:"discovery", n:"Discovery & Traversal",  d:"How the world hides things, and how you reach them."},
-  {k:"combat",    n:"Combat (Timing)",        d:"The fight itself — defence as the skill expression."},
-  {k:"progress",  n:"Progression & Upgrades", d:"Everything that grows: party, gear, tools, shops."},
-  {k:"venues",    n:"Minigames & Venues",     d:"Side activities that pay back into the main game."},
-  {k:"world",     n:"World & Base-building",  d:"The place that becomes yours."},
-  {k:"parked",    n:"Parked",                 d:"Worth loving, not worth building here."},
-];
-const BUCKET_NAME = Object.fromEntries(BUCKETS.map(b=>[b.k,b.n]));
 let myFocus = "";
 
 /* A row's credit line: who directed, designed, wrote and scored its game, as facet links that
@@ -7415,13 +7473,13 @@ function renderMyGame(){
   if(document.activeElement && document.activeElement.matches("#myBoard .bucket-note")) saveBoardNote(document.activeElement);
   const terms = searchTerms($("#myq").value);
   const pool = myPool();
+  $("#briefNote").textContent = ""; // it described the board before this change
   const match = m => textMatches(mechText(m), terms);
 
   // Tallies count the whole pool; the list below is what the filters let through.
-  // A placement in a system the board no longer has counts as unsorted, or the row would be nowhere.
-  const bucketOf = id => Object.hasOwn(BUCKET_NAME, store.myGame.assign[id]) ? store.myGame.assign[id] : "";
+  const placed = id => bucketOf(store.myGame.assign, id);
   const counts = {};
-  pool.forEach(m => { const b = bucketOf(m.id); counts[b] = (counts[b]||0) + 1; });
+  pool.forEach(m => { const b = placed(m.id); counts[b] = (counts[b]||0) + 1; });
   const sorted = pool.length - (counts[""]||0);
   const cov = pillarCoverage(pool, store.myGame.pillars);
   $("#myTally").innerHTML =
@@ -7450,9 +7508,9 @@ function renderMyGame(){
     return;
   }
 
-  const groups = BUCKETS.map(b=>({...b, rows: pool.filter(m => bucketOf(m.id)===b.k && match(m))}))
+  const groups = BUCKETS.map(b=>({...b, rows: pool.filter(m => placed(m.id)===b.k && match(m))}))
                         .concat([{k:"", n:"Unsorted", d:"Not yet placed in a system.", unsorted:true,
-                                  rows: pool.filter(m => !bucketOf(m.id) && match(m))}]);
+                                  rows: pool.filter(m => !placed(m.id) && match(m))}]);
   const visible = groups.filter(g=>{
     if(myFocus==="__unsorted") return g.unsorted;
     if(myFocus) return g.k===myFocus;
@@ -7479,7 +7537,7 @@ function renderMyGame(){
             ${m.notes?`<p class="notes-p">${esc(m.notes)}</p>`:""}
           </div>
           <select data-assign="${esc(m.id)}" aria-label="Place ${esc(m.name)} in a system">
-            <option value=""${!bucketOf(m.id)?" selected":""}>— unsorted —</option>
+            <option value=""${!placed(m.id)?" selected":""}>— unsorted —</option>
             ${BUCKETS.map(b=>`<option value="${b.k}"${store.myGame.assign[m.id]===b.k?" selected":""}>${esc(b.n)}</option>`).join("")}
           </select>
         </div>`;
@@ -7517,6 +7575,19 @@ function renderMyGame(){
   board.querySelectorAll("[data-note]").forEach(ta=> ta.addEventListener("blur", ()=> saveBoardNote(ta)));
 }
 ["myq","myMaybe"].forEach(id=> $("#"+id).addEventListener("input", renderMyGame));
+$("#btnBrief").addEventListener("click", ()=>{
+  const mechs = myPool(), minigames = MINIGAMES.filter(m=> store.minigameFavs[m.id]), date = localDate();
+  const text = designBrief({mechs, minigames, myGame: store.myGame, date});
+  if(!text){
+    const maybes = allMechs().filter(m=> m.want === "Maybe").length;
+    $("#briefNote").textContent = "Nothing to export yet. Mark a mechanic Yes on the Mechanics tab, or save an idea on the Minigames tab, and it goes into the brief." +
+      (maybes && !$("#myMaybe").checked ? ` Tick Include Maybe to export your ${maybes} Maybe${maybes === 1 ? "" : "s"}.` : "");
+    return;
+  }
+  const name = `jrpg-design-brief-${date}.md`; // .gitignore covers jrpg-design-brief*.md
+  downloadFile(new Blob([text], {type:"text/markdown"}), name);
+  $("#briefNote").textContent = `Exported ${mechs.length} mechanic${mechs.length === 1 ? "" : "s"} and ${minigames.length} minigame idea${minigames.length === 1 ? "" : "s"} to ${name}.`;
+});
 $("#myCredits").addEventListener("toggle", ()=>{ if($("#myCredits").open) renderMyCredits(); });
 
 /* ============================= INIT ============================= */
