@@ -16,6 +16,9 @@ remake) · GameFAQs: `/gamecube/920182-paper-mario-the-thousand-year-door` confi
 | 33125 | Guide and Walkthrough | DarthMarth | 1.00 | 05/02/2006 | Full Game Guides | 519 | https://gamefaqs.gamespot.com/gamecube/920182-paper-mario-the-thousand-year-door/faqs/33125 |
 | 38796 | Badge Set-Up FAQ | JPKilla | 1.62 | 12/29/2012 | In-Depth Guides | 105 | https://gamefaqs.gamespot.com/gamecube/920182-paper-mario-the-thousand-year-door/faqs/38796 |
 | wiki | Glitz Pit · Charlieton · Star Piece (Paper Mario series) · Badge · Badge Point · Level up · Audience | — | — | — | www.mariowiki.com | — | https://www.mariowiki.com/Glitz_Pit |
+| wiki | Coin/Spinoff appearances | — | — | — | mario.fandom.com | — | https://mario.fandom.com/wiki/Coin/Spinoff_appearances |
+| web | Chapter 3: Of Glitz and Glory | Nintendo Castle | — | — | www.nintendocastle.com | — | https://www.nintendocastle.com/paper-mario-the-thousand-year-door-walkthrough/chapter-3/ |
+| web | Badges | Wikibooks | — | — | en.wikibooks.org | — | https://en.wikibooks.org/wiki/Paper_Mario:_The_Thousand-Year_Door/Badges |
 
 Coverage 33039: single page, 28,477 chars, 31 sections — 2 read at 100% (Reading this FAQ,
 Badge List/Summary); greps: Star Piece, Merlow/Charlieton/Dazzle, BP cost, Trouble Center.
@@ -131,6 +134,7 @@ row: M274
 - Charlieton's inventory changes every time the party re-enters Rogueport, so the guide's advice for a specific badge is to go into the sewers and come back [gf:33039 §Reading this FAQ, Fullgore_EXE v8]
 - The wiki puts the reroll distance at two screens, and adds that because of it everything he sells can theoretically be obtained at any point after Chapter 1 [wiki:www.mariowiki.com/Charlieton]
 - He is the only way for Mario to complete his badge collection, his prices are high, and his stock is mostly rare [wiki:www.mariowiki.com/Charlieton]
+- Five badges are listed with him as their only location: Attack FX G, Hammerman, Jumpman, Mega Rush and Slow Go [web:en.wikibooks.org/wiki/Paper_Mario:_The_Thousand-Year_Door/Badges]
 - Charlieton's badge prices in coins: Slow Go 12; Double Pain 36; Mega Rush 60; Attack FX C 120; Timing Tutor 120; Jumpman 180; Hammerman 180 [gf:33039 §Badge List/Summary, Fullgore_EXE v8]
 - A third vendor, the Lovely Howz of Badges, sits above the Rogueport Plaza inn [gf:33039 §Reading this FAQ, Fullgore_EXE v8]
 
@@ -177,13 +181,13 @@ row: g095
 
 | at | get | src |
 |---|---|---|
-| Win the first ranked match | 5 coins | [wiki:www.mariowiki.com/Glitz Pit] |
+| Win the first ranked match | 5 coins | [wiki:www.mariowiki.com/Glitz Pit] [web:www.nintendocastle.com/paper-mario-the-thousand-year-door-walkthrough/chapter-3/] |
 | Each subsequent opponent defeated | 1 coin more than the last (6, 7, 8 …) | [wiki:www.mariowiki.com/Glitz Pit] |
 | Win but fail the imposed condition — minor league | a flat 4 coins, and no rank up | [wiki:www.mariowiki.com/Glitz Pit] |
 | Win but fail the imposed condition — major league | a flat 10 coins, and no rank up | [wiki:www.mariowiki.com/Glitz Pit] |
-| Lose or flee | 1 coin | [wiki:www.mariowiki.com/Glitz Pit] |
+| Lose or flee | 1 coin | [wiki:www.mariowiki.com/Glitz Pit] [wiki:mario.fandom.com/Coin/Spinoff appearances] |
 | Reach Rank 10 | promotion to the major league, a 30 coin bonus, and the major-league locker room | [wiki:www.mariowiki.com/Glitz Pit] [gf:34937 §The Opponents/Walkthrough, MarsJenkar] |
-| Defeat Rawk Hawk | champion, a 100 coin bonus, the champion's room and the Champ's Belt | [wiki:www.mariowiki.com/Glitz Pit] |
+| Defeat Rawk Hawk | champion, a 100 coin bonus, the champion's room and the Champ's Belt | [wiki:www.mariowiki.com/Glitz Pit] [web:www.nintendocastle.com/paper-mario-the-thousand-year-door-walkthrough/chapter-3/] |
 | Lose a match (GameCube version) | drop one rank; in the Switch version the rank is unchanged until you are champion | [wiki:www.mariowiki.com/Glitz Pit] [gf:33125 §Glitzville, DarthMarth v1.00] |
 
 ## Exploration & upgrade facts
@@ -219,6 +223,7 @@ row: g095
 - The Lovely Howz's discounted counter holds six badges in the walkthrough and five on MarioWiki, which adds that the selection changes on leaving and re-entering Rogueport; both give the discount as 30% [gf:33125 §Prologue, DarthMarth v1.00] [wiki:www.mariowiki.com/Lovely Howz of Badges]
 - The shop-point ladder rests on the walkthrough alone; MarioWiki's Toad Bros. Bazaar page does not mention points [gf:33125 §Shop Listings, DarthMarth v1.00] [wiki:www.mariowiki.com/Toad Bros. Bazaar]
 - Prize amounts come from MarioWiki, not from the Glitz Pit guide, which is a strategy guide and tabulates no purse; the two agree on the 30-coin promotion bonus, which is the only figure both state [wiki:www.mariowiki.com/Glitz Pit] [gf:34937 §The Opponents/Walkthrough, MarsJenkar]
+- Conditions are drawn at random except in some story fights: the first match, against the Goomba Bros., always asks for an appeal to the crowd [wiki:www.mariowiki.com/Glitz Pit] [web:www.nintendocastle.com/paper-mario-the-thousand-year-door-walkthrough/chapter-3/]
 
 ## Codex rows
 
@@ -235,3 +240,4 @@ row: g095
 - (ids after the splice)
 - 2026-09-15: the Most Recommended walkthrough, 33125, read under the owner's rule. It agrees with M273, M274, M275 and g095, which now cite it (g095's GameCube rank drop gains its second source), and it answers the brief's Trouble Center question: one badge in thirty Troubles. Contradicted: Dazzle's one-piece badge (recorded under Unverified; no row names it). The four rows are in the 2026-09-15 entry's `updated`.
 - 2026-09-28: the sources pass. M217–M218 sourced from the Super Mario Wiki, DarthMarth's walkthrough and JPKilla's Badge Set-Up FAQ. M217 lost the badge pairs that combine; M218 gained the theatre's seats and lost the falling props.
+- 2026-12-24: the one-source pass. Nintendo Castle backs the 5-coin first purse, the champion's prizes and the first fight's fixed condition; the Mario Wiki on Fandom backs the single coin for losing. Wikibooks lists five badges sold by Charlieton alone, which backs M274. The per-match increase and the two flat fees still rest on the Super Mario Wiki.

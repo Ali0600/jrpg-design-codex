@@ -19,6 +19,7 @@ now describe the remasters as well as the original, so where a name differs the 
 | 3880 | Deep Dungeon Guide | JArtanto | 1.1 | 07/28/2003 | In-Depth Guides | 36 | https://gamefaqs.gamespot.com/ps/197339-final-fantasy-tactics/faqs/3880 |
 | 3884 | Poaching List | MHobbs | 1.3 | 10/08/1998 | In-Depth Guides | 11 | https://gamefaqs.gamespot.com/ps/197339-final-fantasy-tactics/faqs/3884 |
 | wiki | Final Fantasy Tactics; Final Fantasy Tactics jobs; Poach; Midlight's Deep (Tactics); Treasure Hunter (Tactics); Errands | — | — | — | finalfantasy.fandom.com | — | https://finalfantasy.fandom.com/wiki/Final_Fantasy_Tactics |
+| web | Jobs; Poaching; Deep Dungeon | RPGClassics shrine | — | — | shrines.rpgclassics.com | — | http://shrines.rpgclassics.com/psx/fft/ |
 
 Coverage 30113: single page, 1,247,462 chars, 28,897 lines, 6,171 sections. Read: the ability-slot explanation (lines
 149–160) and XIV. Zodiac Compatability (14,177–14,333). Greps: zodiac and compatibility (8 hits), the ability slots (6),
@@ -136,7 +137,7 @@ No new rows. The blocks below source the three existing rows, each edited in pla
 pointers: [wiki:finalfantasy.fandom.com/Final Fantasy Tactics jobs] [wiki:finalfantasy.fandom.com/Final Fantasy Tactics] [gf:30113 §What's the deal with abilities?, BoardFourSixNineFour v87]
 row: M154
 - Characters gain experience for their own level and Job Points that level up jobs, and experience across jobs is what opens the more advanced ones [wiki:finalfantasy.fandom.com/Final Fantasy Tactics]
-- The generic job list runs to twenty, from Squire and Chemist up to Mime [wiki:finalfantasy.fandom.com/Final Fantasy Tactics jobs]
+- The generic job list runs to twenty, from Squire and Chemist up to Mime [wiki:finalfantasy.fandom.com/Final Fantasy Tactics jobs] [web:shrines.rpgclassics.com/psx/fft/jobs.shtml]
 - The tree the row names is exact: Squire at level 2 opens Knight, Knight at 3 opens Monk, Monk at 4 opens Geomancer [wiki:finalfantasy.fandom.com/Final Fantasy Tactics jobs]
 - The elite jobs each demand several: Samurai wants Knight 4, Monk 5 and Dragoon 2; Ninja wants Archer 4, Thief 5 and Geomancer 2; the Arithmetician — Calculator on the PlayStation — wants White Mage 5, Black Mage 5, Time Mage 4 and Mystic 4; Mime wants six jobs including Squire 8 and Chemist 8 [wiki:finalfantasy.fandom.com/Final Fantasy Tactics jobs] [wiki:finalfantasy.fandom.com/Final Fantasy Tactics]
 - The North American PlayStation release lowered every unlock prerequisite by one level, except those asking for level 2 or level 8 [wiki:finalfantasy.fandom.com/Final Fantasy Tactics jobs]
@@ -155,8 +156,8 @@ row: M155
 pointers: [gf:30113 §XIV. Zodiac Compatability (14.0), BoardFourSixNineFour v87] [wiki:finalfantasy.fandom.com/Final Fantasy Tactics]
 row: M156
 - There are five compatibilities — good, bad, best, worst and neutral — and they touch almost every action [gf:30113 §XIV. Zodiac Compatability (14.0), BoardFourSixNineFour v87]
-- Good raises damage, healing or success by 25%, Best by 50%, Bad lowers it by 25% and Worst by 50% [gf:30113 §XIV. Zodiac Compatability (14.0), BoardFourSixNineFour v87]
-- The worked example: a 50% sleep chance becomes 62%, 75%, 38% or 25% depending on the pairing [gf:30113 §XIV. Zodiac Compatability (14.0), BoardFourSixNineFour v87]
+- Good raises damage, healing or success by 25%, Best by 50%, Bad lowers it by 25% and Worst by 50% [gf:30113 §XIV. Zodiac Compatability (14.0), BoardFourSixNineFour v87] [wiki:finalfantasy.fandom.com/Zodiac (term)]
+- The worked example: a 50% sleep chance becomes 62%, 75%, 38% or 25% depending on the pairing, which is what the wiki's quarter and half steps give [gf:30113 §XIV. Zodiac Compatability (14.0), BoardFourSixNineFour v87] [wiki:finalfantasy.fandom.com/Zodiac (term)]
 - Ramza's sign comes from the birth date entered at the start; bosses and special characters have fixed signs and generic units random ones [gf:30113 §XIV. Zodiac Compatability (14.0), BoardFourSixNineFour v87]
 - Sex decides which end of the strongest pairing you get: across the square, same sex is Worst and different sex is Best; monsters have no sex, so that pairing becomes Bad [gf:30113 §XIV. Zodiac Compatability (14.0), BoardFourSixNineFour v87] [wiki:finalfantasy.fandom.com/Final Fantasy Tactics]
 - The wiki gives the same rule in one line: a male Pisces and a female Virgo hurt each other badly, a male Pisces and a male Virgo much less [wiki:finalfantasy.fandom.com/Final Fantasy Tactics]
@@ -196,7 +197,8 @@ row: g066
 
 | at | get | src |
 |---|---|---|
-| The ability | Poach, called Secret Hunt in the PlayStation version, is a Thief support ability learned for 200 JP | [wiki:finalfantasy.fandom.com/Poach] |
+| The ability | Poach, called Secret Hunt in the PlayStation version, is a Thief support ability | [wiki:finalfantasy.fandom.com/Poach] [web:shrines.rpgclassics.com/psx/fft/poaching.shtml] |
+| Its price | 200 JP | [wiki:finalfantasy.fandom.com/Poach] |
 | Poached remains | cashed in at Poachers' Dens in trade cities, and you only learn what you got by visiting one | [wiki:finalfantasy.fandom.com/Poach] |
 | Every monster species | one common and one rare item, the rare including equipment obtainable nowhere else; the rare result is always 5% | [wiki:finalfantasy.fandom.com/Poach] [gf:3884 §(preamble), MHobbs v1.3] |
 | Poach a Wild Boar | Ribbon on the common result, FS Bag on the rare | [gf:3884 §(preamble), MHobbs v1.3] [gf:3880 §b. The World of Poaching, JArtanto v1.1] |
@@ -262,3 +264,4 @@ The 2026-09-21 expansion pass adds two rows:
 ## Codex delta
 - 2026-09-18: M154–M156, g066 and g067, all five Final Fantasy Tactics rows, sourced from the Final Fantasy Wiki and three GameFAQs authors; M155, M156 and g066 corrected.
 - 2026-09-21: the expansion pass adds M301 (Move-Find Item, whose rare-item odds are 100 minus Brave) and M302 (Propositions, the bench earning gil and JP), from the wiki's Treasure Hunter and Errands pages and two further sections of the walkthrough. Final Fantasy Tactics goes from 3 mechanics / 2 minigames to 5 / 2.
+- 2026-12-24: the one-source pass. The RPGClassics shrine lists the same twenty jobs and calls the ability Secret Hunt; the wiki's zodiac page gives M156's quarter and half steps. g066 loses the 200 JP price, which the wiki alone gives.

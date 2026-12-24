@@ -18,6 +18,10 @@ walkthrough, which `pick()` names, and Godhand's Cooking FAQ. Ruk_Chan's Endings
 | 6289 | Cooking FAQ | Godhand | 3.1 | 09/23/2000 | In-Depth Guides | 71 | https://gamefaqs.gamespot.com/ps/198844-suikoden-ii/faqs/6289 |
 | 6813 | Endings Guide | Ruk_Chan | 2.3 | 01/08/2001 | In-Depth Guides | 13 | https://gamefaqs.gamespot.com/ps/198844-suikoden-ii/faqs/6813 |
 | wiki | Suikoden II; 108 Stars of Destiny; Dunan Castle; Unite Attack; Suikoden II - Unite attacks list; Chinchirorin; Army Battle; Weapons; Blacksmith | — | — | — | suikoden.fandom.com | — | https://suikoden.fandom.com/wiki/Suikoden_II |
+| web | Cook-off; North Window | Gensopedia | — | — | gensopedia.org | — | https://gensopedia.org/w/Cook-off |
+| web | Suikoden II Walkthrough | RPG Site | — | — | www.rpgsite.net | — | https://www.rpgsite.net/guide/16979-suikoden-ii-walkthrough-where-to-go-all-recruits-achievements-missables-true-ending-step-by-step-guide |
+| web | Blacksmith Guide: All Hammers | SRPG Guides | — | — | srpgguides.com | — | https://srpgguides.com/suikoden-ii/guides/blacksmith-hammers/ |
+| web | Careful cooking is love and a minigame in Suikoden II | Grinding Down | — | — | grindingdown.wordpress.com | — | https://grindingdown.wordpress.com/2014/11/20/careful-cooking-is-love-and-a-minigame-in-suikoden-ii/ |
 
 Coverage 8064: single page, 708,066 chars, 16,372 lines, 1,707 sections. Read: the castle-level recruit lists (lines
 10380–10434), the Chinchirorin entry (11415–11449), the opening of the unite-combo tables (10120–10159), the cooking contest block (11448–11495) and the first
@@ -96,12 +100,12 @@ row: M136
 - Others open a service inside the castle: the restaurant, the blacksmith, the rune shop, the gambling parlour, the farm, the ranch, the fishing spot [wiki:suikoden.fandom.com/Dunan Castle] [gf:8064 §DUNGEON, CCajes v2.0]
 - Recruits arrive by story beats, by conditions met elsewhere and by bringing the right character to the right person: Karen joins after Luca dies and you dance with her at Castle Level 3, Vincent at Castle Level 4 once Simione is brought to Radat [gf:8064 §CHARACTERS FOUND IN KUSKUS TOWN, CCajes v2.0] [gf:8064 §CHARACTERS FOUND IN RADAT TOWN, CCajes v2.0]
 - The army in the war battles is stronger the more of the 108 have been recruited, and a bad choice there can kill a party member for good [wiki:suikoden.fandom.com/Army Battle]
-- Leknaat appears only once the 108 have gathered, and that appearance is what opens the ending in which Nanami lives [gf:6813 §1. WHAT IS LEKNAAT'S SIGNIFICANCE?, Ruk_Chan v2.3] [gf:6813 §I. YOU AGREE TO LEAD THE NEW COUNTRY, Ruk_Chan v2.3]
+- Leknaat appears only once the 108 have gathered, and that appearance is what opens the ending in which Nanami lives [gf:6813 §1. WHAT IS LEKNAAT'S SIGNIFICANCE?, Ruk_Chan v2.3] [gf:6813 §I. YOU AGREE TO LEAD THE NEW COUNTRY, Ruk_Chan v2.3] [web:www.rpgsite.net/guide/16979-suikoden-ii-walkthrough-where-to-go-all-recruits-achievements-missables-true-ending-step-by-step-guide]
 
 ### M137 Growing Castle HQ (Dunan Castle)
 pointers: [wiki:suikoden.fandom.com/Dunan Castle] [wiki:suikoden.fandom.com/Suikoden II] [gf:8064 §HOW TO GET NEW CHARACTERS, CCajes v2.0]
 row: M137
-- The castle was North Window, a town abandoned after the vampire Neclord attacked it, and it becomes the army's headquarters [wiki:suikoden.fandom.com/Dunan Castle]
+- The castle was North Window, a town abandoned after the vampire Neclord attacked it, and it becomes the army's headquarters [wiki:suikoden.fandom.com/Dunan Castle] [web:gensopedia.org/w/North_Window]
 - It changes as more of the 108 Stars are recruited, opening further sidequests and minigames along with a stronger army [wiki:suikoden.fandom.com/Suikoden II]
 - CCajes lists the recruits by Castle Level, 1 through 4, each level naming who can join at it [gf:8064 §HOW TO GET NEW CHARACTERS, CCajes v2.0] [gf:8064 §CASTLE LEVEL 1, CCajes v2.0]
 - Some recruits are gated on the level itself: Karen at Castle Level 3, Vincent at Castle Level 4 [gf:8064 §CHARACTERS FOUND IN KUSKUS TOWN, CCajes v2.0] [gf:8064 §CHARACTERS FOUND IN RADAT TOWN, CCajes v2.0]
@@ -126,7 +130,7 @@ row: M299
 - Each character has their own weapon that cannot be removed; sharpening raises it a level at a time, each level adding a fixed amount of attack power [wiki:suikoden.fandom.com/Weapons] [gf:8064 §HERO (TONFAR), CCajes v2.0]
 - A weapon's name changes at certain levels — the hero's runs Twin Fang at 1, Twin Heaven Fang at 6, Twin Destiny Fang at 13 — and 16 is the last level for every character [wiki:suikoden.fandom.com/Weapons] [gf:8064 §HERO (TONFAR), CCajes v2.0]
 - Town blacksmiths each stop at a level of their own; the castle smith's reach is raised by hammers, of which there are four: iron, copper, silver and gold [wiki:suikoden.fandom.com/Weapons] [gf:8064 §TESSAI'S HAMMER UPGRADE LOCATIONS, CCajes v2.0]
-- The hammers: iron from the man in Forest Village's armour shop, copper from the man in the first room on the right at Gregminster Castle, silver from the blacksmith room inside Greenhill academy once Jude joins, and gold from the Rare Finds stock in Sajah village [gf:8064 §TESSAI'S HAMMER UPGRADE LOCATIONS, CCajes v2.0]
+- The hammers: iron from the man in Forest Village's armour shop, copper from the man in the first room on the right at Gregminster Castle, silver from the blacksmith room inside Greenhill academy once Jude joins, and gold from the Rare Finds stock in Sajah village [gf:8064 §TESSAI'S HAMMER UPGRADE LOCATIONS, CCajes v2.0] [web:srpgguides.com/suikoden-ii/guides/blacksmith-hammers/]
 - The golden hammer is what takes a weapon to level 16, and the guide prices it at 6,500 [gf:8064 §GOLDEN HAMMER 6500, CCajes v2.0]
 - Each weapon also has a range — short, medium or long — which decides the rows it can attack from and reach [wiki:suikoden.fandom.com/Weapons] [gf:8064 §HERO (TONFAR), CCajes v2.0]
 
@@ -185,6 +189,10 @@ row: g058
 
 ## Unverified or contradicted
 
+- **What the cook-off's meter does and how it is scored.** Godhand has the player fill the bar by hammering a button and scores each dish 1 to 5. Gensopedia says the meter mostly fills by itself, six presses adding 1%, and scores run 0 to 5; a blogger's play-through says the meters cannot be touched at all. Four judges drawn at random, each with a taste, is common ground [gf:6289 §IV.RULES, Godhand v3.1] [web:gensopedia.org/w/Cook-off] [web:grindingdown.wordpress.com/2014/11/20/careful-cooking-is-love-and-a-minigame-in-suikoden-ii/]
+- **Who must join before the Silver Hammer.** CCajes says Jude; SRPG Guides says Tessai himself, once Greenhill is liberated. M299 says only that a particular recruit must have joined [gf:8064 §TESSAI'S HAMMER UPGRADE LOCATIONS, CCajes v2.0] [web:srpgguides.com/suikoden-ii/guides/blacksmith-hammers/]
+- **An army that grows stronger with each recruit.** The wiki says it of the whole series; neither web guide read says it of this game, and M136 no longer does [wiki:suikoden.fandom.com/Army Battle]
+- **Gensopedia on the dice game.** Its Chinchirorin page repeats the Suikoden Wiki's wording, so the two count as one source for g058's Storm rolls [wiki:suikoden.fandom.com/Chinchirorin] [web:gensopedia.org/w/Chinchirorin]
 - **What the Family Attack does to Nanami.** CCajes says she is left unbalanced; the wiki's list says there is a chance she recovers HP. M138 cites the Warrior Attack, where both would call the effect a cost, and names no example either way [gf:8064 §LEVEL 2 COMBINATION COMBO, CCajes v2.0] [wiki:suikoden.fandom.com/Suikoden II - Unite attacks list]
 - **Judges scoring from 0.** g057 said 0 to 5. Godhand's rules say the score is 1 to 5, and CCajes describes an unbeatable chef taking 5 from every judge. The row now says 1 to 5 [gf:6289 §IV.RULES, Godhand v3.1] [gf:8064 §LIST OF CHALLENGING CHIEFS, CCajes v2.0]
 - **A restaurant popularity rank and passive income.** g057 said recipes raise a popularity rank and passive income. Godhand says the restaurant earns from its menu and that more recipes and ingredients make the dishes dearer; no source describes a rank. The row now says only that a won recipe joins the menu [gf:6289 §IV.RULES, Godhand v3.1]
@@ -212,3 +220,4 @@ The 2026-09-21 expansion pass adds one row:
 ## Codex delta
 - 2026-09-18: M136–M138, g057 and g058, all five Suikoden II rows, sourced from the Suikoden Wiki and three GameFAQs authors; M138 and g057 corrected.
 - 2026-09-21: the expansion pass adds M299 (one weapon per character, sharpened to a ceiling raised by four found hammers), from the Suikoden Wiki's Weapons page and two further sections of CCajes's walkthrough. Suikoden II goes from 3 mechanics / 2 minigames to 4 / 2.
+- 2026-12-24: the one-source pass. M299's four hammers, M137's ruined town and Leknaat's condition in M136 have second sources; M136 loses the army claim. g057's scoring needs a correction, which waits for the next day's changelog entry.
