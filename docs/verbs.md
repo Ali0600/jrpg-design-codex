@@ -341,8 +341,8 @@ category and for every row the digest tagged.
 - Traded · how · `Given to the shopkeeper Hobbs for free, it cuts his permanent stat items from 30,000 G to 5,000 G`
 
 ### M265 — Spell effects as hidden collectibles — each found a different way
-- Tool-gated · how · `Circle under a cliff rock blown up with Graviton and then a pixel-perfect jump`
-- Guarded · how · `Hyper by rematching the dragon Wygraf in a narrow story window`
+- Tool-gated · how · `Circle under a cliff rock blown up with Graviton and then an awkward jump`
+- Guarded · how · `Hyper by rematching the dragon Wygraf after the Tower of Maya`
 
 ### M266 — Scavenger Hunts (the found item creates the quest)
 - Guarded · how · `guarded by a level 7 Wraith`

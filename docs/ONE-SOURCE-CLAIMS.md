@@ -1,6 +1,6 @@
 # Claims that rest on one recorded source
 
-A full audit on 2026-12-24 compared every row with its game's digest. These 89 statements in 27 games are in a live
+A full audit on 2026-12-24 compared every row with its game's digest. These 77 statements in 26 games are in a live
 row while the digest records a single source for them. The rule is two (`docs/research/README.md`), so each one needs settling.
 None is known to be wrong. A second source may already say it without the digest having recorded that, so read it before cutting.
 
@@ -75,16 +75,6 @@ Digest: [`golden-sun`](research/golden-sun.md)
 - g093 · p · “one ticket scores the middle row only, four scores every row and both diagonals” — only [wiki:goldensun.fandom.com/Lucky Wheels]
 - g094 · rt · “Adept's Helm, Assassin Blade, Burning Axe, Cocktail Dress, Earth Shield, Spirit Armor” — only [wiki:goldensun.fandom.com/Lucky Medal Fountains]
 
-## Grandia
-
-Digest: [`grandia`](research/grandia.md)
-
-- M140 · how · “A CRITICAL attack hits for less than a normal attack but CANCELS an enemy's move outright; a normal COMBO strikes twice for more damage and cannot cancel.” — only [gf:6812 §Issuing Commands, Dalez v2.25]
-- M140 · how · “at the COM mark you choose that unit's action, which only fires once its icon reaches the ACT mark” — only [gf:6812 §IP Bar, Dalez v2.25] [gf:6812 §Issuing Commands, Dalez v2.25]
-- M140 · how · “hit a unit while it is mid-attack and it takes extra — and enemies break your charge the same way” — only [gf:6812 §Issuing Commands, Dalez v2.25]
-- M141 · how · “a compass sits in the corner at all times with its arrow on your destination” — only [gf:6812 §Exploring, Dalez v2.25]
-- M141 · how · “the world believes adventuring is obsolete because 'The End of the World' — a colossal, supposedly-insurmountable stone wall — was discovered, and the game's spine is the party crossing that false edge” — only [wiki:grandia.fandom.com/Grandia]
-
 ## Jade Cocoon
 
 Digest: [`jade-cocoon`](research/jade-cocoon.md)
@@ -137,13 +127,12 @@ Digest: [`parasite-eve`](research/parasite-eve.md)
 
 Digest: [`persona-4`](research/persona-4.md)
 
-- M282 · how · “Monsters almost never drop equipment.” — only [gf:53550 §Weapon List, Zoel v0.65]
-- M282 · how · “the smith himself hints at what a piece needs when you talk to him” — only [wiki:megamitensei.fandom.com/Daidara Metalworks]
-- M283 · how · “60 yen per SP at rank 1, 15 yen at rank 10, with a bad mood pushing a given day's price up” — only [gf:55038 §Schedule, penguin_knight v1.5] [wiki:megamitensei.fandom.com/Fox]
-- M283 · how · “When every wish is granted, the townsfolk's offerings pay to restore the run-down shrine, and the fox hands over an item that unlocks a Persona fusion.” — only [wiki:megamitensei.fandom.com/Fox] [wiki:megamitensei.fandom.com/Social Link/Fox]
-- g097 · p · “big fish are likelier in the rain. Every fish is also a healing item, so each catch is either used or traded.” — only [wiki:megamitensei.fandom.com/Fishing]
-- g097 · rt · “August: 2 Huge Fish” — only [gf:53550 §Fish Exchange, Zoel v0.65]
-- g097 · rt · “August: 6 Red Goldfish” — see line 209 of the digest
+- M282 · how · “Monsters almost never drop equipment.” — only [gf:53550 §Weapon List, Zoel v0.65] — **open:** no page read on 2026-12-24 says it. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M282 · how · “the smith himself hints at what a piece needs when you talk to him” — only [wiki:megamitensei.fandom.com/Daidara Metalworks] — **open:** as above.
+- M283 · how · “When every wish is granted, the townsfolk's offerings pay to restore the run-down shrine, and the fox hands over an item that unlocks a Persona fusion.” — only [wiki:megamitensei.fandom.com/Fox] [wiki:megamitensei.fandom.com/Social Link/Fox] — **open:** RPG Site's fox guide covers the prices, not the ending. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g097 · p · “big fish are likelier in the rain. Every fish is also a healing item, so each catch is either used or traded.” — only [wiki:megamitensei.fandom.com/Fishing] — **open:** SegmentNext and hXcHector confirm that fish restore HP; what rain does is told differently for Golden, where it favours the Guardian. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g097 · rt · “August: 2 Huge Fish” — only [gf:53550 §Fish Exchange, Zoel v0.65] — **open:** a scanned PS2 booklet listed in a web search shows the same counts, but the page could not be opened to read it. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g097 · rt · “August: 6 Red Goldfish” — see line 209 of the digest — **open:** as above.
 
 ## Persona 5 Royal
 
@@ -205,15 +194,9 @@ Digest: [`witcher-3`](research/witcher-3.md)
 
 Digest: [`threads-of-fate`](research/threads-of-fate.md)
 
-- M262 · how · “(1,000 G buys ten Bronze, 30,000 G one Platinum)” — only [gf:8585 §Useless/Useful Items, d0wner v1.1] (not settled: check first)
-- M262 · how · “(Bronze 50 G up to Platinum 15,000 G)” — only [gf:38095 §Coins, SIMSteven v1.0]
-- M264 · how · “about 110 MP” — only [gf:8585 §Magic Colors/Effects, d0wner v1.1]
-- M264 · notes · “let the 'sell it for 6,000' temptation be real” — see line 205 of the digest
-- M265 · how · “Power on a boss's body after returning to a cleared dungeon, Circle under a cliff rock blown up with Graviton and then a pixel-perfect jump, Hyper by rematching the dragon Wygraf in a narrow story window” — only [gf:8585 §Magic Colors/Effects, d0wner v1.1]
-- M295 · how · “A tier REPLACES the last rather than adding to it — buy the +8 bracer over the +4 and the bonus is +8, not +12 — and the models you have outgrown drop off his list” — only [gf:8509 §Donation | Coins | Description, krystalklyr v1.3] [wiki:threadsoffate.fandom.com/Carona]
-- g090 · p · “after every win his Strength and Defense rise by 4 and his HP by 40” — only [gf:38095 §Rod, SIMSteven v1.0]
-- g090 · r · “then Gold / Silver / Bronze at 10 / 15 / 20 wins on his final weapon” — only [gf:38095 §Rod, SIMSteven v1.0]
-- g091 · r · “Gold Coin with more than 75% of the timer left, Silver at 50–75%, Bronze at 25–50%” — see line 214 of the digest
+- g090 · p · “after every win his Strength and Defense rise by 4 and his HP by 40” — only [gf:38095 §Rod, SIMSteven v1.0] — **open:** the RPGClassics shrine has no Rod page. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g090 · r · “then Gold / Silver / Bronze at 10 / 15 / 20 wins on his final weapon” — only [gf:38095 §Rod, SIMSteven v1.0] — **open:** as above.
+- g091 · r · “Gold Coin with more than 75% of the timer left, Silver at 50–75%, Bronze at 25–50%” — see line 214 of the digest — **open:** as above.
 
 ## Wild ARMs
 
