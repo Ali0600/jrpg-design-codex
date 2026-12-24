@@ -720,7 +720,7 @@
   <!-- ================= GUIDE ================= -->
   <section class="view guide" id="view-guide">
     <h2>Reading the codex</h2>
-    <p>The <b>Mechanics</b> and <b>Minigames</b> tabs list games first, the most recently updated on top; click a game to show its cards, or <b>Expand all</b> to open everything. A search or a filter opens every game that still matches. Every mechanic is one card. The colored orb is its category — hover the legend below. Click a card to open it. The green <b>Reward Loop</b> panel is the heart of each entry: what the player does, what they get, and why it feels good. That's the part to study for your exploration-reward design.</p>
+    <p>The <b>Mechanics</b> and <b>Minigames</b> tabs list games first, the most recently updated on top; click a game to show its cards, or <b>Expand all</b> to open everything. A search or a filter opens every game that still matches. Every mechanic is one card. The colored orb is its category (see the legend below). Click a card to open it. The green <b>Reward Loop</b> panel is the heart of each entry: what the player does, what they get, and why it feels good. That's the part to study for your exploration-reward design.</p>
     <div class="legend" id="legend"></div>
 
     <h2>The research pipeline</h2>
@@ -728,7 +728,7 @@
     <p><b>Every game has a page.</b> Click a game's name anywhere — its card, a mechanic, a minigame — to open it: the cover, what its GameFAQs page says (platform, genre, developer, publisher, release, franchise, and how GameFAQs readers rate it, its difficulty and its length), every mechanic and minigame it contributed, its screenshots, its sources, the lineages it sits in, the codex games most related to it (a shared series, studio, director, composer or other credit, each shown as a link), and the games GameFAQs readers pair it with — those already in the codex link across, the rest can be queued for research with one click. The address carries the page (<code>#game=…</code>), so the browser's Back button returns to the list and a link can be shared. The list itself can be searched by title, developer, genre, franchise or platform (every word has to match, in any order, and quotes keep a phrase together; the other searches work the same way), and sorted by the GameFAQs rating beside the Metacritic sorts.</p>
     <p><b>Everything on a game is a filter.</b> Click a platform, a genre, a developer, a publisher, a series, a theme, a feature, an award, a year or a name in its credits on a game's page to list every game that shares it (the platforms, credits, themes and awards come from the game's Wikipedia article as well as its GameFAQs page); click one on a card in the list to narrow the list you already have. The search box takes the same filters as words — <code>platform:PC genre:"Action RPG"</code>, alongside ordinary text — and shows each one as a chip you can remove. <b>Browse</b>, under the search box, lists every value with the number of games carrying it: the ten most common of each kind at a glance, and the rest behind a <i>more</i> chip. Sources spell one thing several ways, so each value is shown in one spelling: GameFAQs' <i>Role-Playing</i> is <b>RPG</b>, and SquareSoft, Squaresoft and Square are all <b>Square</b>. The address carries the filters, so Back returns to the page you came from and a filtered list can be shared. The <b>Mechanics</b> and <b>Minigames</b> searches take the same words, answered through each row's game (<code>platform:SNES</code> on Mechanics lists every mechanic from a SNES game), plus words about the row itself: <code>cat:</code>, <code>verb:</code>, <code>want:</code> (yes, maybe, no or undecided), <code>game:</code> and <code>id:</code> for mechanics, and <code>table:yes</code> or <code>table:no</code> (whether a minigame has a reward table), <code>game:</code> and <code>id:</code> for minigames. Those two searches are not kept in the address.</p>
     <ol>
-      <li><b>Queue it.</b> Add the game with status <i>To Research</i>, and write the "why" as a <b>research brief</b>: the specific question this game should answer (the queued cards marked BRIEF show the shape).</li>
+      <li><b>Queue it.</b> Add the game with status <i>To Research</i>, and write the "why" as a <b>research brief</b>: the specific question this game should answer (the queued cards marked BRIEF show the shape). Two panels at the foot of the Games tab queue a game in one click: <b>Suggested by GameFAQs</b>, and the <b>Platform catalogue</b>, every RPG on thirteen consoles with the ones already in the codex marked.</li>
       <li><b>Research it.</b> Set it to <i>Researching</i>, then play it or work through deep dives and wikis with the codex open. Log mechanics with <b>+ Add mechanic</b> as you notice them.</li>
       <li>Always fill the Reward Loop. If you can't describe the loop, you haven't understood the mechanic yet.</li>
       <li><b>Rewards must be concrete.</b> "Prizes and gil" is not research — name the actual items and the thresholds that earn them. Minigame cards carry a reward table for exactly this.</li>
@@ -5883,6 +5883,12 @@ function syncFromStorage(){
 }
 window.addEventListener("storage", e=>{ if(e.key === LS_KEY) syncFromStorage(); });
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) syncFromStorage(); });
+// Closing the page takes the focus from nothing, so a box still being typed in is saved here.
+window.addEventListener("pagehide", ()=>{
+  [...noteDrafts].forEach(([id, text])=> saveNote(id, text));
+  const at = document.activeElement;
+  if(at && at.matches("#myBoard .bucket-note")) saveBoardNote(at);
+});
 
 function allMechs(){
   return BASE_MECHS.map(m=>{
@@ -6089,8 +6095,13 @@ function setGamesQuery(q){
 // Every game link goes through gotoGame, so a link to the page that is ALREADY open
 // (from another tab, say) still brings the Games tab forward.
 document.addEventListener("click", e=>{
-  const a = e.target.closest && e.target.closest('a[href^="#game="]');
+  const a = e.target.closest && e.target.closest('a[href^="#game="], a[href^="#games="]');
   if(!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  // A filter link needs help only when its query is already in the address, which fires no hashchange.
+  if(a.getAttribute("href").startsWith("#games=")){
+    if(a.hash === location.hash){ e.preventDefault(); route(); }
+    return;
+  }
   e.preventDefault();
   let t = a.getAttribute("href").slice(6);
   try{ t = decodeURIComponent(t); }catch(err){}
@@ -6381,16 +6392,18 @@ $("#btnCancelNew").addEventListener("click", ()=> $("#addForm").classList.remove
 $("#btnSaveNew").addEventListener("click", ()=>{
   const name = $("#nName").value.trim(), game = $("#nGame").value.trim();
   if(!name || !game){ alert("Give it at least a game and a mechanic name."); return; }
+  const id = "C" + Date.now();
   store.customMechs.push({
-    id: "C" + Date.now(), game, name,
+    id, game, name,
     cat: $("#nCat").value, how: $("#nHow").value.trim(),
     loop: $("#nLoop").value.trim(), notes: $("#nNotes").value.trim(),
     want: $("#nWant").value, rating: 0
   });
-  ["nName","nGame","nHow","nLoop","nNotes"].forEach(i=> $("#"+i).value="");
+  ["nName","nGame","nHow","nLoop","nNotes","nWant"].forEach(i=> $("#"+i).value="");
   $("#addForm").classList.remove("show");
   // It counts on its game's card and page, and one marked Yes joins the shortlist and the pillar counts.
-  persist(); renderAll();
+  // It has no changelog date, so its game would sort last and closed: go to it instead.
+  persist(); renderAll(); gotoCard(id);
 });
 
 /* ============================= GAMES TAB ============================= */
@@ -7356,14 +7369,13 @@ function renderMyGame(){
   const groups = BUCKETS.map(b=>({...b, rows: pool.filter(m => bucketOf(m.id)===b.k && match(m))}))
                         .concat([{k:"", n:"Unsorted", d:"Not yet placed in a system.", unsorted:true,
                                   rows: pool.filter(m => !bucketOf(m.id) && match(m))}]);
-  const shown = groups.reduce((n,g)=>n+g.rows.length, 0);
-  $("#myCount").textContent = shown + " of " + pool.length + " shortlisted mechanic" + (pool.length===1?"":"s") + " shown";
-
   const visible = groups.filter(g=>{
     if(myFocus==="__unsorted") return g.unsorted;
     if(myFocus) return g.k===myFocus;
     return g.rows.length || !g.unsorted; // keep empty buckets visible as targets; hide an empty inbox
   });
+  const shown = visible.reduce((n,g)=>n+g.rows.length, 0);
+  $("#myCount").textContent = shown + " of " + pool.length + " shortlisted mechanic" + (pool.length===1?"":"s") + " shown";
 
   const rowFacts = new Map();
   const factsFor = title => { if(!rowFacts.has(title)){ const g = gameByTitle(title); rowFacts.set(title, g ? facetsOf(g) : null); } return rowFacts.get(title); };

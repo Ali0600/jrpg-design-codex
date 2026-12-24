@@ -15,7 +15,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, normalize, sep } from "node:path";
 
-const DEADLINE = 15000;
+const DEADLINE = 15000, START = 30000;
 const TYPES = { ".html": "text/html; charset=utf-8", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
 
 export function findChrome() {
@@ -50,16 +50,28 @@ export async function openBrowser({ chrome, root, html }) {
     "--no-default-browser-check", "--disable-gpu", "--disable-extensions", "--disable-background-networking", "--window-size=1280,900", "about:blank"],
     { stdio: ["ignore", "ignore", "pipe"] });
   const exited = new Promise(resolve => proc.once("exit", resolve));
+  // Whatever ends this process (a failed start, a test timeout, Ctrl-C), Chrome goes with it.
+  const reap = () => { proc.kill("SIGKILL"); };
+  const quit = () => { reap(); process.exit(1); };
+  process.once("exit", reap); process.once("SIGTERM", quit); process.once("SIGINT", quit);
+  const cleanUp = async () => {
+    await within(exited, "Chrome to exit", 5000).catch(() => { reap(); return exited; });
+    process.off("exit", reap); process.off("SIGTERM", quit); process.off("SIGINT", quit);
+    server.close(); server.closeAllConnections();
+    rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  };
 
-  let log = "";
-  const endpoint = await within(new Promise((resolve, reject) => {
-    proc.stderr.on("data", d => { log += d; const m = log.match(/DevTools listening on (ws:\/\/\S+)/); if (m) resolve(m[1]); });
-    proc.once("error", reject);
-    proc.once("exit", code => reject(new Error(`Chrome exited (${code}) before it was ready:\n${log.slice(-800)}`)));
-  }), "Chrome's DevTools address");
+  let log = "", ws;
+  try {
+    const endpoint = await within(new Promise((resolve, reject) => {
+      proc.stderr.on("data", d => { log += d; const m = log.match(/DevTools listening on (ws:\/\/\S+)/); if (m) resolve(m[1]); });
+      proc.once("error", reject);
+      proc.once("exit", code => reject(new Error(`Chrome exited (${code}) before it was ready:\n${log.slice(-800)}`)));
+    }), "Chrome's DevTools address", START);
 
-  const ws = new WebSocket(endpoint);
-  await within(new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = () => reject(new Error("the DevTools socket failed")); }), "the DevTools socket");
+    ws = new WebSocket(endpoint);
+    await within(new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = () => reject(new Error("the DevTools socket failed")); }), "the DevTools socket");
+  } catch (e) { reap(); await cleanUp(); throw e; }
   let seq = 0;
   const waiting = new Map(), listeners = new Map();
   ws.onmessage = ({ data }) => {
@@ -139,9 +151,8 @@ export async function openBrowser({ chrome, root, html }) {
     async close() {
       // Chrome drops the socket instead of answering this one, so the exit is what gets waited for.
       ws.send(JSON.stringify({ id: ++seq, method: "Browser.close" }));
-      await within(exited, "Chrome to exit", 5000).catch(() => { proc.kill("SIGKILL"); return exited; });
-      ws.close(); server.close(); server.closeAllConnections();
-      rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+      await cleanUp();
+      ws.close();
     },
   };
 }
