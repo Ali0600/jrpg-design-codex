@@ -25,16 +25,16 @@
  * are written by scripts (splice_game.mjs, fetch_covers.mjs, splice_rows.mjs), not by hand.
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractScript, extractData } from "./validate_codex.mjs";
+import { Refusal, refuse, isMain, checkOptions, writeUnchanged } from "./shared.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CODEX = join(ROOT, "JRPG_Design_Codex.html");
 
-export class Refusal extends Error {}
-export const refuse = msg => { throw new Refusal(msg); };
+export { Refusal, refuse };
 
 export const OWNED = ["gf", "cover", "wp", "wd", "infobox", "wpcats", "digest"];
 /** The keys `gf` may carry, in the order they are written. The validator holds the same list. */
@@ -202,6 +202,7 @@ function parseValue(raw) {
 }
 
 function main(argv) {
+  checkOptions(argv, { switches: ["--write"], valued: ["--game", "--codex", "--set", "--unset"] });
   const write = argv.includes("--write");
   const arg = (flag, dflt) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : dflt);
   const title = arg("--game");
@@ -227,11 +228,11 @@ function main(argv) {
   const rowText = next.slice(c.start, c.end);
   console.log(rowText.split("\n").filter(l => OWNED_LINE.test(l)).map(l => "  " + l.slice(0, 140)).join("\n") || "  (no owned fields left on the row)");
   if (!write) { console.log(`\ndry run: ${next.length - html.length} chars would change. Re-run with --write to apply.`); return; }
-  writeFileSync(codexPath, next);
+  writeUnchanged(codexPath, html, next);
   console.log(`\nwrote ${JSON.stringify(title)}.`);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isMain(import.meta.url)) {
   try {
     main(process.argv.slice(2));
   } catch (e) {

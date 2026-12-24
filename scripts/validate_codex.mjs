@@ -12,8 +12,8 @@
  * passed cannot distinguish "the data is sound" from "the check does nothing".
  */
 
-import { readFileSync, readdirSync } from "node:fs";
-import { dirname, join, resolve, sep } from "node:path";
+import { readFileSync, readdirSync, realpathSync } from "node:fs";
+import { dirname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -191,6 +191,10 @@ export function readRefHosts(script) {
 export function suiteFiles(workflow) {
   const line = (workflow ?? "").match(/^\s*run:\s*node --test ([^\n]+)$/m);
   return line ? line[1].trim().split(/\s+/) : null;
+}
+/** Every test file any step runs: the offline line above and the browser suite's own step. */
+function ranFiles(workflow) {
+  return [...(workflow ?? "").matchAll(/^\s*run:\s*node --test ([^\n]+)$/gm)].flatMap(m => m[1].trim().split(/\s+/));
 }
 
 /**
@@ -528,6 +532,11 @@ export function validate(html, docs = {}) {
   const errors = [];
   const script = extractScript(html);
 
+  // A browser ends the script at the FIRST closing tag, and `<!--` followed by `<script` swallows the rest,
+  // whatever string literal they sit in. extractScript() reads to the last tag, so it would see neither.
+  const tag = script.match(/<\/script|<!--|<script/i);
+  if (tag) errors.push(`the page's script contains ${JSON.stringify(tag[0])} — a browser would end or swallow the script there; write it as "<\\/script" or reword it`);
+
   // Parse-only. Never call it: this is page code that expects a DOM.
   try {
     new Function(script);
@@ -808,6 +817,10 @@ export function validate(html, docs = {}) {
     }
   };
   BASE_MECHS.forEach(m => checkRefs(m, `mechanic ${m.id}`));
+  // A key the page never reads is a typo ("note" for "notes") whose text nobody would see.
+  const known = (row, keys, label) => { for (const k of Object.keys(row)) if (!keys.includes(k)) errors.push(`${label}: unknown field ${JSON.stringify(k)} — the page shows none of it`); };
+  BASE_MECHS.forEach(m => known(m, ["id", "verbs", "game", "name", "cat", "how", "loop", "rating", "want", "notes", "refs"], `mechanic ${m.id}`));
+  MINIGAMES.forEach(m => known(m, ["id", "g", "n", "p", "r", "rt", "l", "refs"], `minigame ${m.id}`));
   MINIGAMES.forEach(g => checkRefs(g, `minigame ${g.id}`));
 
   if (SHOTS) {
@@ -882,6 +895,10 @@ export function validate(html, docs = {}) {
       CHANGES.forEach((c, i) => {
         const label = `CHANGES[${i}] ${JSON.stringify(c?.title ?? "(untitled)")}`;
         if (!ISO.test(c?.date ?? "")) errors.push(`${label}: date ${JSON.stringify(c?.date ?? "")} is not YYYY-MM-DD`);
+        else if (new Date(c.date + "T00:00:00Z").getUTCDate() !== Number(c.date.slice(8))) errors.push(`${label}: ${c.date} is not a day on the calendar`);
+        // "Mark all as seen" stores this date in the owner's browser, so a date from the future would hide
+        // everything logged until then. A day of slack covers a writer east of the machine that checks.
+        else if (Date.parse(c.date + "T00:00:00Z") > (docs.now ?? Date.now()) + 86400000) errors.push(`${label}: ${c.date} is in the future`);
         else if (prevDate !== null && !(c.date < prevDate)) {
           errors.push(`${label}: dates must run newest-first and strictly decrease — ${c.date} follows ${prevDate}`);
         } else prevDate = c.date;
@@ -1033,6 +1050,7 @@ export function validate(html, docs = {}) {
     shotGames: new Set((SHOTS ?? []).map(s => s.game)).size,
     digestRows: BASE_GAMES.filter(g => g.digest != null).length,
     catalogue: (CATALOGUE ?? []).length,
+    catalogueIn: (CATALOGUE ?? []).filter(r => BASE_GAMES.some(g => g.wd && g.wd === r.wd)).length,
     cataloguePlatforms: (CATALOGUE_PLATFORMS ?? []).length,
   };
   // "**1,026 RPGs** on **13 consoles**" in both docs; the comma is for the reader.
@@ -1044,6 +1062,16 @@ export function validate(html, docs = {}) {
       errors.push(`${doc} says ${m[1]} RPGs on ${m[2]} consoles, the catalogue has ${stats.catalogue} on ${stats.cataloguePlatforms}`);
     }
   };
+
+  // undefined means the caller supplied no docs; null means the file was looked for and is not there.
+  for (const [key, name] of [["claude", "CLAUDE.md"], ["agents", "AGENTS.md"], ["readme", "README.md"]]) {
+    if (docs[key] === null) errors.push(`${name} is missing, so nothing it says can be checked`);
+  }
+  if (docs.testFiles != null && docs.workflow != null) {
+    const ran = new Set(ranFiles(docs.workflow));
+    for (const f of docs.testFiles) if (!ran.has(f)) errors.push(`${f} is on no \`node --test\` line in the workflow — its tests never run in CI`);
+    for (const f of ran) if (!docs.testFiles.includes(f)) errors.push(`the workflow runs ${f}, which does not exist`);
+  }
 
   if (docs.claude != null) {
     const claim = (re, what) => {
@@ -1132,6 +1160,13 @@ export function validate(html, docs = {}) {
     if (rt != null && rt !== stats.games) errors.push(`README.md says ${rt} games, file has ${stats.games}`);
     if (rr != null && rr !== stats.rewardTables) errors.push(`README.md says ${rr} reward tables, file has ${stats.rewardTables}`);
     catalogueClaim(docs.readme, "README.md");
+    if (CATALOGUE) {
+      const inCodex = cell(/(\d+) are in the codex/, "`N are in the codex`");
+      if (inCodex != null && inCodex !== stats.catalogueIn) errors.push(`README.md says ${inCodex} catalogue games are in the codex, the roster matches ${stats.catalogueIn}`);
+      for (const m of docs.readme.matchAll(/([\d,]+) games with an English Wikipedia article/g)) {
+        if (Number(m[1].replace(/,/g, "")) !== stats.catalogue) errors.push(`README.md says ${m[1]} games with an English Wikipedia article, the catalogue has ${stats.catalogue}`);
+      }
+    }
     const intro = docs.readme.match(/(\d+) mechanics across (\d+) games, (\d+) minigames/);
     if (!intro) errors.push("README.md: could not find the intro sentence `N mechanics across N games, N minigames`");
     else if (Number(intro[1]) !== stats.mechanics || Number(intro[2]) !== stats.games || Number(intro[3]) !== stats.minigames) {
@@ -1213,6 +1248,16 @@ function replaceAfterState(src, needle, repl, label) {
  * an unrelated rule and reading as coverage it doesn't have.
  */
 const SABOTAGES = [
+  { name: "a closing script tag inside a row", expect: /script contains "<\/script"/,
+    apply: s => replaceFirst(s, /notes:"/, 'notes:"</script>', "a closing script tag inside a row") },
+  { name: "a comment opener inside a row", expect: /script contains "<!--"/,
+    apply: s => replaceFirst(s, /notes:"/, 'notes:"<!-- ', "a comment opener inside a row") },
+  { name: "a mechanic field the page never reads", expect: /mechanic M\d+: unknown field "note"/,
+    apply: s => replaceFirst(s, /\nnotes:"/, '\nnote:"', "a mechanic field the page never reads") },
+  { name: "a minigame field the page never reads", expect: /minigame g\d+: unknown field "reward"/,
+    apply: s => replaceFirst(s, /(\{id:"g001",)/, '$1reward:"x",', "a minigame field the page never reads") },
+  { name: "a changelog date that is not a day", expect: /2026-02-31 is not a day on the calendar/,
+    apply: s => replaceFirst(s, /(const CHANGES = \[\s*\{date:")\d{4}-\d{2}-\d{2}/, (_, head) => head + "2026-02-31", "a changelog date that is not a day") },
   { name: "changelog leaves a row unlisted", expect: /appears in no CHANGES entry/,
     apply: s => replaceFirst(s, '"M001-M243"', '"M001-M242"', "changelog leaves a row unlisted") },
   { name: "changelog names a row that does not exist", expect: /names M999, which is not a row/,
@@ -1570,6 +1615,17 @@ const DOC_SABOTAGES = [
     apply: d => ({ ...d, readme: replaceInDoc(d.readme, /\d+(-case\s+offline\s+suite)/, "999$1", "README.md offline-suite count drift") }) },
   { name: "a test file dropped from the workflow's node --test line", expect: /README\.md says a \d+-case offline suite, the workflow's node --test line runs \d+ cases/,
     apply: d => ({ ...d, workflow: replaceInDoc(d.workflow ?? "", / scripts\/dates\.test\.mjs/, "", "a test file dropped from the workflow's node --test line") }) },
+  { name: "a test file no workflow step runs", expect: /scripts\/ghost\.test\.mjs is on no `node --test` line/,
+    apply: d => ({ ...d, testFiles: [...d.testFiles, "scripts/ghost.test.mjs"] }) },
+  { name: "the workflow running a test file that is not there", expect: /the workflow runs scripts\/dates\.test\.mjs, which does not exist/,
+    apply: d => ({ ...d, testFiles: d.testFiles.filter(f => f !== "scripts/dates.test.mjs") }) },
+  { name: "AGENTS.md deleted", expect: /AGENTS\.md is missing/, apply: d => ({ ...d, agents: null }) },
+  { name: "a changelog date from the future", expect: /is in the future/,
+    apply: d => ({ ...d, now: Date.parse("2026-01-01T00:00:00Z") }) },
+  { name: "README.md count of catalogue games in the codex", expect: /README\.md says 999 catalogue games are in the codex/,
+    apply: d => ({ ...d, readme: replaceInDoc(d.readme, /\d+( are in the codex)/, "999$1", "README.md count of catalogue games in the codex") }) },
+  { name: "README.md second copy of the catalogue total", expect: /README\.md says 999 games with an English Wikipedia article/,
+    apply: d => ({ ...d, readme: replaceInDoc(d.readme, /[\d,]+( games with an English Wikipedia article)/, "999$1", "README.md second copy of the catalogue total") }) },
   { name: "CLAUDE.md catalogue count drift", expect: /CLAUDE\.md says 999 RPGs/,
     apply: d => ({ ...d, claude: replaceInDoc(d.claude, /\*\*[\d,]+ RPGs\*\*/, "**999 RPGs**", "CLAUDE.md catalogue count drift") }) },
   { name: "README.md catalogue count drift", expect: /README\.md says 999 RPGs/,
@@ -1672,7 +1728,9 @@ function main() {
   const workflow = read(".github/workflows/validate.yml");
   const testSources = new Map((suiteFiles(workflow) ?? []).map(f => [f, read(f)]));
 
-  const docs = { claude: read("CLAUDE.md"), agents: read("AGENTS.md"), readme: read("README.md"), verbLedger: read("docs/verbs.md"), lineageLedger: read("docs/lineages.md"), shotFiles, digestFiles, coverFiles, unrosteredDigests: UNROSTERED_DIGESTS, workflow, testSources };
+  const testFiles = readdirSync(join(ROOT, "scripts")).filter(f => f.endsWith(".test.mjs")).map(f => "scripts/" + f).sort();
+
+  const docs = { testFiles, claude: read("CLAUDE.md"), agents: read("AGENTS.md"), readme: read("README.md"), verbLedger: read("docs/verbs.md"), lineageLedger: read("docs/lineages.md"), shotFiles, digestFiles, coverFiles, unrosteredDigests: UNROSTERED_DIGESTS, workflow, testSources };
 
   const { errors, stats } = validate(html, docs);
 
@@ -1702,4 +1760,8 @@ function main() {
   }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main();
+/* The same comparison as isMain() in shared.mjs, which this file may not import. */
+function isMain() {
+  try { return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]); } catch { return false; }
+}
+if (isMain()) main();

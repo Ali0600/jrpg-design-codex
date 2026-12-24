@@ -37,12 +37,13 @@
  * categories, a category over 120 characters, and a resolved title that is not `wp`.
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractScript, extractData } from "./validate_codex.mjs";
-import { Refusal, refuse, evalCodex, setOwnedFields, canonInfobox } from "./game_rows.mjs";
-import { API, USER_AGENT, RETRY_DELAYS_MS } from "./fetch_covers.mjs";
+import { evalCodex, setOwnedFields, canonInfobox } from "./game_rows.mjs";
+import { API, USER_AGENT } from "./fetch_covers.mjs";
+import { Refusal, refuse, isMain, checkOptions, patientFetch, updateFile, sleep, RETRY_DELAYS_MS } from "./shared.mjs";
 import { localToday } from "./dates.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -50,7 +51,6 @@ const CODEX = join(ROOT, "JRPG_Design_Codex.html");
 
 export const MAX_TEXT = 120;
 const PAUSE_MS = 1000;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 const isText = v => typeof v === "string" && v.trim() !== "";
 
 /** Infobox label -> infobox key. `null` = known and deliberately not stored. */
@@ -167,13 +167,7 @@ export function infoboxOf(rows, { lookup } = {}) {
 /** One MediaWiki API call's JSON. A 429 or a 5xx is retried with backoff; any other failure refuses. */
 async function apiJson(params, wp, { fetchImpl = fetch, delays = RETRY_DELAYS_MS, sleepImpl = sleep } = {}) {
   const url = API + "?" + new URLSearchParams(params);
-  let res;
-  for (let attempt = 0; ; attempt++) {
-    res = await fetchImpl(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
-    const transient = res.status === 429 || res.status >= 500;
-    if (!transient || attempt >= delays.length) break;
-    await sleepImpl(delays[attempt]);
-  }
+  const res = await patientFetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" }, what: JSON.stringify(wp), fetchImpl, sleepImpl, delays });
   if (!res.ok) refuse(`Wikipedia API answered HTTP ${res.status} for ${JSON.stringify(wp)}`);
   return res.json();
 }
@@ -290,36 +284,42 @@ export async function harvest(html, { only = [], note = null, today, fetchImpl =
 
   const changed = results.filter(r => !r.problems.length && r.changed).map(r => r.title);
   if (results.some(r => r.problems.length) || !changed.length) return { html, results, changed };
+  return { html: applyHarvest(html, results, changed, today), results, changed };
+}
+
+/** The harvested rows and their changelog entry, put onto a page: the one that was read, or a newer copy. */
+export function applyHarvest(html, results, changed, today) {
   let next = html;
   for (const t of changed) {
     const r = results.find(x => x.title === t);
     next = setOwnedFields(next, t, { infobox: r.infobox, wd: r.wd, wpcats: r.wpcats });
   }
-  next = logGames(next, { date: today, title: CHANGE_TITLE, note: CHANGE_NOTE, games: changed });
-  return { html: next, results, changed };
+  return logGames(next, { date: today, title: CHANGE_TITLE, note: CHANGE_NOTE, games: changed });
 }
 
 // ---------------------------------------------------------------------- main
 
 async function main(argv) {
+  checkOptions(argv, { switches: ["--write"], valued: ["--only", "--note", "--today", "--codex"] });
   const write = argv.includes("--write");
   const arg = (flag, dflt) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : dflt);
   const only = argv.flatMap((a, i) => (a === "--only" ? [argv[i + 1]] : []));
   const codexPath = resolve(ROOT, arg("--codex", CODEX));
   const html = readFileSync(codexPath, "utf8");
-  const { html: next, results, changed } = await harvest(html, {
-    only, note: arg("--note", null), today: arg("--today", localToday()),
+  const today = arg("--today", localToday());
+  const { results, changed } = await harvest(html, {
+    only, note: arg("--note", null), today,
     onRow: r => console.log(`${r.problems.length ? "REFUSED" : r.changed ? "changed" : "same   "}  ${r.title}${r.infobox ? ` — ${(r.infobox.plat || []).length} platform(s)` : ""}${r.wpcats ? `, ${r.wpcats.length} categories` : ""}${r.problems.map(p => `\n           ${p}`).join("")}`),
   });
   const refused = results.filter(r => r.problems.length).length;
   if (refused) { console.error(`\n${refused} of ${results.length} row(s) refused; nothing written.`); process.exit(1); }
   if (!changed.length) { console.log("\nevery row already matches its infobox"); return; }
   if (!write) { console.log(`\ndry run: ${changed.length} row(s) would change. Re-run with --write to apply.`); return; }
-  writeFileSync(codexPath, next);
+  updateFile(codexPath, now => applyHarvest(now, results, changed, today));
   console.log(`\nwrote ${changed.length} row(s) and logged them in CHANGES`);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isMain(import.meta.url)) {
   main(process.argv.slice(2)).catch(e => {
     if (!(e instanceof Refusal)) throw e;
     console.error(`refused: ${e.message}`);

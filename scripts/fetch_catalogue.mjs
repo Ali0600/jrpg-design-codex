@@ -39,12 +39,13 @@
  * one refusal anywhere means nothing is written.
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractScript, extractData } from "./validate_codex.mjs";
-import { Refusal, refuse, evalCodex } from "./game_rows.mjs";
-import { USER_AGENT, RETRY_DELAYS_MS } from "./fetch_covers.mjs";
+import { evalCodex } from "./game_rows.mjs";
+import { USER_AGENT } from "./fetch_covers.mjs";
+import { Refusal, refuse, isMain, checkOptions, patientFetch, retryAfterMs, updateFile, sleep, RETRY_DELAYS_MS, RETRY_AFTER_CAP_MS } from "./shared.mjs";
 import { localToday } from "./dates.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -64,11 +65,10 @@ export const PAUSE_MS = 250;
 /** A subtree wider or deeper than this is not a genre tree any more. */
 export const MAX_SUBTREE = 500;
 export const MAX_DEPTH = 12;
-export const RETRY_AFTER_CAP_MS = 60000;
+export { retryAfterMs, RETRY_AFTER_CAP_MS };
 /** The keys a catalogue row may carry, in the order they are written. The validator holds the same list. */
 export const ROW_KEYS = ["wd", "t", "y", "plat", "genre", "dev", "pub", "wp"];
 const WD_ID = /^Q[1-9]\d*$/;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 const isText = v => typeof v === "string" && v.trim() !== "";
 const uniq = xs => [...new Set(xs)];
 
@@ -97,15 +97,6 @@ export function readCatalogue(html) {
 
 // ------------------------------------------------------------------ the API
 
-/** `Retry-After` in milliseconds, capped; null when the header is absent or unreadable. */
-export function retryAfterMs(value, cap = RETRY_AFTER_CAP_MS) {
-  if (value == null) return null;
-  const s = String(value).trim();
-  if (/^\d+$/.test(s)) return Math.min(Number(s) * 1000, cap);
-  const at = Date.parse(s);
-  return Number.isFinite(at) ? Math.min(Math.max(at - Date.now(), 0), cap) : null;
-}
-
 /**
  * One API answer as JSON. A 429 or a 5xx is retried — `Retry-After` when the service says so, else
  * backoff — and each wait is reported; any other failure, an API error and a body that is not JSON
@@ -120,16 +111,7 @@ export async function apiJson(params, what, { fetchImpl = fetch, sleepImpl = sle
   const url = WD_API + "?" + new URLSearchParams({ format: "json", ...params });
   const u = new URL(url);
   if (u.protocol !== "https:" || u.hostname !== "www.wikidata.org") refuse(`refusing to fetch ${what} from ${u.hostname}`);
-  let res;
-  for (let attempt = 0; ; attempt++) {
-    res = await fetchImpl(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
-    const transient = res.status === 429 || res.status >= 500;
-    if (!transient || attempt >= delays.length) break;
-    const after = retryAfterMs(res.headers && typeof res.headers.get === "function" ? res.headers.get("retry-after") : null);
-    const wait = after ?? delays[attempt];
-    onWait({ what, status: res.status, ms: wait, attempt: attempt + 1 });
-    await sleepImpl(wait);
-  }
+  const res = await patientFetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" }, what, fetchImpl, sleepImpl, delays, onWait });
   if (!res.ok) refuse(`Wikidata answered HTTP ${res.status} for ${what}`);
   const text = await res.text();
   let body;
@@ -474,22 +456,29 @@ export async function harvest(html, { only = [], today, fetchImpl = fetch, sleep
 
   const changed = renderRows(page.CATALOGUE) !== renderRows(rows);
   const meta = { source: "wikidata", genre: page.CATALOGUE_META.genre, at: today };
-  return { html: changed ? writeCatalogue(html, rows, meta) : html, rows, counts, report, leftOut, unnamed: [...unnamed], changed };
+  return { html: changed ? writeCatalogue(html, rows, meta) : html, rows, counts, report, leftOut, unnamed: [...unnamed], changed, meta };
+}
+
+/** The harvested catalogue put onto a page, unless that page's own catalogue moved since the harvest read it. */
+export function applyCatalogue(html, before, rows, meta) {
+  if (renderRows(readCatalogue(html).CATALOGUE) !== renderRows(before)) refuse("the page's catalogue changed while this ran; nothing written. Run it again.");
+  return writeCatalogue(html, rows, meta);
 }
 
 // ---------------------------------------------------------------------- main
 
 async function main(argv) {
+  checkOptions(argv, { switches: ["--write"], valued: ["--only", "--today", "--codex"] });
   const write = argv.includes("--write");
   const arg = (flag, dflt) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : dflt);
   const only = argv.flatMap((a, i) => (a === "--only" ? [argv[i + 1]] : []));
   const codexPath = resolve(ROOT, arg("--codex", CODEX));
   const html = readFileSync(codexPath, "utf8");
   const before = readCatalogue(html).CATALOGUE;
-  const { html: next, rows, counts, report, changed } = await harvest(html, {
+  const { rows, counts, report, changed, meta } = await harvest(html, {
     only, today: arg("--today", localToday()),
     onLog: line => console.log(line),
-    onWait: w => console.log(`  HTTP ${w.status} on ${w.what}: waiting ${(w.ms / 1000).toFixed(0)}s (retry ${w.attempt})`),
+    onWait: w => console.log(`  ${typeof w.status === "number" ? `HTTP ${w.status}` : w.status} on ${w.what}: waiting ${(w.ms / 1000).toFixed(0)}s (retry ${w.attempt})`),
   });
   console.log("");
   for (const [name, c] of Object.entries(counts)) console.log(`  ${name.padEnd(18)} ${String(c.all).padStart(4)} game(s), ${c.in} in the codex`);
@@ -504,11 +493,11 @@ async function main(argv) {
   for (const r of d.changed.slice(0, 10)) console.log(`  ~ ${r.t} (${r.wd})`);
   if (!changed) { console.log("\nthe page already holds this catalogue; nothing to write"); return; }
   if (!write) { console.log("\ndry run: nothing written. Re-run with --write to apply."); return; }
-  writeFileSync(codexPath, next);
+  updateFile(codexPath, now => applyCatalogue(now, before, rows, meta));
   console.log(`\nwrote ${rows.length} row(s) to CATALOGUE`);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (isMain(import.meta.url)) {
   main(process.argv.slice(2)).catch(e => {
     if (!(e instanceof Refusal)) throw e;
     console.error(`refused: ${e.message}`);
