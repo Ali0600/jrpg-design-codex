@@ -171,7 +171,7 @@ No new rows. The blocks below source the seven existing mechanics rows, each edi
 pointers: [wiki:finalfantasy.fandom.com/Final Fantasy IX abilities] [wiki:finalfantasy.fandom.com/Magic Stone (Final Fantasy IX)] [gf:29957 §2.3 - Ability System, Andrew_Testa v96]
 row: M086
 - Equipped gear lets a character use the abilities in it; winning battles adds AP to each, and a mastered ability stays usable after the item comes off [wiki:finalfantasy.fandom.com/Final Fantasy IX abilities] [gf:29957 §2.3 - Ability System, Andrew_Testa v96]
-- AP already earned is kept when the item is unequipped, so an ability can be finished later [gf:29957 §2.3 - Ability System, Andrew_Testa v96]
+- AP already earned is kept when the item is unequipped, so an ability can be finished later [gf:29957 §2.3 - Ability System, Andrew_Testa v96] [wiki:finalfantasy.fandom.com/Final Fantasy IX/Manual/North America]
 - The AP an ability needs differs from character to character [wiki:finalfantasy.fandom.com/Final Fantasy IX abilities] [gf:29957 §2.3 - Ability System, Andrew_Testa v96]
 - Support abilities work only with Magic Stones assigned, a stronger ability costing more, and the stone total rises with level [wiki:finalfantasy.fandom.com/Magic Stone (Final Fantasy IX)] [gf:29957 §2.3 - Ability System, Andrew_Testa v96]
 
@@ -407,3 +407,4 @@ The 2026-09-21 expansion pass adds one minigame row:
 - 2026-09-15: the Most Recommended walkthrough, 29957, read under the owner's rule for its blackjack section. It agrees with g036, which cites it (logged in the 2026-09-15 entry), and it disagrees on the code's first four buttons, recorded under Unverified.
 - 2026-09-17: the sources pass. M086–M091, M131 and g027–g035 sourced from the Final Fantasy Wiki and GameFAQs (29957, YSF's 9946 and 9771, Shotgunnova's 47344). Corrected: the Stellazzio verses, the Ragtime Mouse's questions, the golden frog and where the auction's key items resell; the claims cut for one source are listed under Unverified.
 - 2026-09-21: the expansion pass adds g105 — the nine friendly monsters, each wanting a gem and paying AP plus the next one's gem, with Ozma opened to physical attacks at the end — from the wiki's Friendly monsters page and YSF's own section, whose tables agree on all nine. Final Fantasy IX goes from 7 mechanics / 10 minigames to 7 / 11.
+- 2026-12-24: the one-source pass. The North American manual, on the Final Fantasy Wiki, says in its own words that earned AP stays when the item comes off, which backs M086.

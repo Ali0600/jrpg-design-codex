@@ -18,7 +18,7 @@ because it is HTML.
 | 78384 | Velvet Room Guide | Paltheos | 1.0 | — | In-Depth Guides | 273 | https://gamefaqs.gamespot.com/ps4/260936-persona-5-royal/faqs/78384 |
 | 80350 | New Game Plus Guide (grep only) | Personabot345 | — | — | In-Depth Guides | 29 | https://gamefaqs.gamespot.com/ps4/260936-persona-5-royal/faqs/80350 |
 | 78212 | Walkthrough (four chapters) | marendarade | 1.1.3 | — | Full Game Guides | 307 | https://gamefaqs.gamespot.com/ps4/260936-persona-5-royal/faqs/78212 |
-| wiki | Confidant; Social Stats; Will Seed; Mementos; Compendium; Jazz Jin; Darts; Batting Cage; Calendar | — | — | — | megamitensei.fandom.com | — | https://megamitensei.fandom.com/wiki/Confidant |
+| wiki | Confidant; Confidant/Makoto Niijima; Confidant/Munehisa Iwai; Confidant/Tae Takemi; Fool Arcana; Jose's Shop; Social Stats; Will Seed; Mementos; Compendium; Jazz Jin; Darts; Batting Cage; Calendar | — | — | — | megamitensei.fandom.com | — | https://megamitensei.fandom.com/wiki/Confidant |
 
 Coverage 78335: single page, 324,546 chars, 6,191 lines, 26 sections — greps for confidant unlocks and social-stat
 requirements (182 and 124 hits), then the sections of Iwai, his continuation, Takemi, Ryuji and Yoshida read for their
@@ -68,8 +68,9 @@ The seven existing rows, sourced on 2026-09-16. No new rows: M044–M050 are edi
 pointers: [wiki:megamitensei.fandom.com/Confidant] [gf:78335 §12. Hanged Man - Munehisa Iwai, Road_to_Dawn v0.95] [gf:78335 §0. Fool - Igor, Road_to_Dawn v0.95]
 row: M044
 - Each confidant is tied to an arcana; ranking one up gives newly fused personas of that arcana bonus experience and shortens their resistance training in the Velvet Room, and unlocks new abilities [wiki:megamitensei.fandom.com/Confidant]
-- The guide lists 23 confidants, Igor to Maruki, with their rank unlocks: Iwai's Starter, Camo and Expert Customization and a Discount, and Takemi's Discount [gf:78335 §12. Hanged Man - Munehisa Iwai, Road_to_Dawn v0.95] [gf:78335 §13. Death - Tae Takemi, Road_to_Dawn v0.95]
-- Some ranks unlock personas for fusion, such as Vishnu from the Fool and Futsunushi from the Magician [gf:78335 §0. Fool - Igor, Road_to_Dawn v0.95] [gf:78335 §1. Magician - Morgana, Road_to_Dawn v0.95]
+- The guide lists 23 confidants, Igor to Maruki, with their rank unlocks: Iwai's Starter, Camo and Expert Customization and a Discount, and Takemi's Discount [gf:78335 §12. Hanged Man - Munehisa Iwai, Road_to_Dawn v0.95] [gf:78335 §13. Death - Tae Takemi, Road_to_Dawn v0.95] [wiki:megamitensei.fandom.com/Confidant] [wiki:megamitensei.fandom.com/Confidant/Munehisa Iwai] [wiki:megamitensei.fandom.com/Confidant/Tae Takemi]
+- Some ranks unlock personas for fusion, such as Vishnu from the Fool at its maximum rank [gf:78335 §0. Fool - Igor, Road_to_Dawn v0.95] [wiki:megamitensei.fandom.com/Fool Arcana]
+- The Magician unlocks Futsunushi [gf:78335 §1. Magician - Morgana, Road_to_Dawn v0.95]
 
 ### M045 Calendar / time economy
 pointers: [wiki:megamitensei.fandom.com/Calendar] [gf:80350 §(preamble), Personabot345]
@@ -82,7 +83,8 @@ pointers: [wiki:megamitensei.fandom.com/Social Stats] [gf:78335 §2. Priestess -
 row: M046
 - There are five social stats — Knowledge, Guts, Proficiency, Kindness and Charm — and raising them lets the protagonist start or resume certain confidants and work certain part-time jobs [wiki:megamitensei.fandom.com/Social Stats]
 - Each stat needs different effort: Proficiency takes the fewest points to max, Knowledge the most [wiki:megamitensei.fandom.com/Social Stats]
-- Confidant ranks name their requirements: Makoto's first rank needs Knowledge at level 3, her sixth Charm at level 5, and Haru's second and fourth Proficiency at level 5 [gf:78335 §2. Priestess - Makoto Niijima, Road_to_Dawn v0.95] [gf:78335 §3. Empress - Haru Okumura, Road_to_Dawn v0.95]
+- Confidant ranks name their requirements: Makoto's first rank needs Knowledge at level 3, her sixth Charm at level 5 [gf:78335 §2. Priestess - Makoto Niijima, Road_to_Dawn v0.95] [wiki:megamitensei.fandom.com/Confidant/Makoto Niijima]
+- Haru's second and fourth ranks need Proficiency at level 5 [gf:78335 §3. Empress - Haru Okumura, Road_to_Dawn v0.95]
 
 ### M047 Persona fusion + compendium
 pointers: [wiki:megamitensei.fandom.com/Compendium] [gf:78384 §Persona Compendium PCRS, Paltheos v1.0] [gf:78384 §Skill Inheritance GUSI, Paltheos v1.0]
@@ -104,7 +106,7 @@ row: M049
 - Requests unlock extra mini-bosses in Mementos; most arrive as phone messages naming a target, and a confidant's request must be cleared before that confidant ranks up [gf:78212 §Requests, marendarade v1.1.3] [wiki:megamitensei.fandom.com/Mementos]
 - Mementos deepens over the calendar, new paths opening on set dates [wiki:megamitensei.fandom.com/Mementos]
 - Royal adds Jose, whose shop takes flowers collected while driving, which reset on leaving, and stamps found on every floor [wiki:megamitensei.fandom.com/Mementos] [gf:78212 §Flower Trading, marendarade v1.1.3]
-- Each stamp step raises battle EXP or battle money by 10%, up to +100%, or items per search by one, up to +10 [gf:78212 §Stamp Trading, marendarade v1.1.3]
+- Each stamp step raises battle EXP or battle money by 10%, up to +100%, or items per search by one, up to +10 [gf:78212 §Stamp Trading, marendarade v1.1.3] [wiki:megamitensei.fandom.com/Jose's Shop]
 
 ### M050 Daily activities that upgrade combat
 pointers: [gf:78212 §Darts, marendarade v1.1.3] [gf:78212 §Jazz Club, marendarade v1.1.3] [gf:78212 §Gym, marendarade v1.1.3] [wiki:megamitensei.fandom.com/Darts] [wiki:megamitensei.fandom.com/Jazz Jin] [wiki:megamitensei.fandom.com/Batting Cage]
@@ -146,3 +148,4 @@ None. Persona 5 Royal has no minigame rows.
 
 ## Codex delta
 - 2026-09-16: M044–M050, all seven Persona 5 Royal rows, sourced from the Megami Tensei Wiki and four GameFAQs guides.
+- 2026-12-24: the one-source pass. The wiki's confidant, arcana and shop pages back M044, M046 and M049; M047's compendium discount still rests on one guide.
