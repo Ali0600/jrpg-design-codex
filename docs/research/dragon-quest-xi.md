@@ -17,6 +17,8 @@ three chapters of AzMuch's official walkthrough and DarkAncient2's Tickington gu
 | 78060 | Tickington Guide | DarkAncient2 | 1.0.0 | 11/14/2019 | In-Depth Guides | 19 | https://gamefaqs.gamespot.com/ps4/179347-dragon-quest-xi-echoes-of-an-elusive-age/faqs/78060 |
 | 76494 | Character/Skill Guide (grep only) | Etner | 1.12 | 09/30/2018 | In-Depth Guides | 133 | https://gamefaqs.gamespot.com/ps4/179347-dragon-quest-xi-echoes-of-an-elusive-age/faqs/76494 |
 | wiki | Dragon Quest XI: Echoes of an Elusive Age; Fun-Size Forge; Perfectionist's pearl; Pep Power; Pep Up; Tickington; Tockle; Draconian Quest; Mount (Dragon Quest XI) | — | — | — | dragonquest.fandom.com | — | https://dragonquest.fandom.com/wiki/Fun-Size_Forge |
+| web | Pep Power Requirements | Dragon's Den | — | — | www.woodus.com | — | https://www.woodus.com/den/games/dq11/peprequirements.php |
+| web | Dragon Quest XI walkthrough | RPG Guides | — | — | rpg-guides.co.uk | — | https://rpg-guides.co.uk/dragon-quest/dragon-quest-xi/ |
 
 Coverage 76716: a chaptered HTML guide. The index (8,091 chars; its table of contents) and three chapters: Game Play
 (21,741 chars, 366 lines, 16 sections; one grep, 30 hits, then GETTING AROUND, TREASURE, TACTICS and Other Features
@@ -83,7 +85,9 @@ row: M060
 pointers: [wiki:dragonquest.fandom.com/Pep Power] [wiki:dragonquest.fandom.com/Pep Up] [gf:76716 §TACTICS, AzMuch v1.30]
 row: M061
 - In battle a character can become Pepped Up, a temporary state [gf:76716 §TACTICS, AzMuch v1.30] [wiki:dragonquest.fandom.com/Pep Up]; the Luminary's Pep Up skill forces it for 4 to 6 turns [wiki:dragonquest.fandom.com/Pep Up]
-- Pep powers are combination moves that need specific characters pepped up at once [gf:76716 §TACTICS, AzMuch v1.30] [wiki:dragonquest.fandom.com/Pep Power]; Chop 'n' Churn needs the Luminary and Serena, Gigaburst the Luminary and three allies [wiki:dragonquest.fandom.com/Pep Power]
+- Pep powers are combination moves by specific characters [gf:76716 §TACTICS, AzMuch v1.30] [wiki:dragonquest.fandom.com/Pep Power]
+- They run from pairs, as with Chop 'n' Churn's Luminary and Serena, to the Luminary and three allies for Gigaburst [wiki:dragonquest.fandom.com/Pep Power] [web:www.woodus.com/den/games/dq11/peprequirements.php]
+- Some need everyone taking part pepped up, as Gigaburst does; others need only one of them, as Kazapple does [wiki:dragonquest.fandom.com/Pep Power] [web:www.woodus.com/den/games/dq11/peprequirements.php]
 - AzMuch adds that pep comes most often after repeated enemy attacks, raises stats that differ per character, carries into the next battle and ends when a pep power is used [gf:76716 §TACTICS, AzMuch v1.30]
 
 ### M062 Tickington / Tockles (retro world collect-a-thon)
@@ -102,7 +106,7 @@ row: M063
 - Draconian Quest restrictions are chosen when a new adventure log is started [wiki:dragonquest.fandom.com/Draconian Quest] [gf:76716 §Other Features, AzMuch v1.30]
 - The original release offers six: no fleeing, no shopping, no armour, reduced experience from easy fights, super-strong enemies and Shypox [gf:76716 §Other Features, AzMuch v1.30] [wiki:dragonquest.fandom.com/Draconian Quest]; the Definitive Edition adds three more and drops no fleeing [wiki:dragonquest.fandom.com/Draconian Quest]
 - Shypox makes the hero hesitate at random, losing a turn or failing to talk to someone [wiki:dragonquest.fandom.com/Draconian Quest] [gf:76716 §Other Features, AzMuch v1.30]
-- A restriction can be removed later but not added back [wiki:dragonquest.fandom.com/Draconian Quest]; AzMuch says the removal is done at a church [gf:76716 §Other Features, AzMuch v1.30]
+- A restriction can be removed later but not added back [wiki:dragonquest.fandom.com/Draconian Quest] [web:rpg-guides.co.uk/dragon-quest/dragon-quest-xi/]; AzMuch says the removal is done at a church [gf:76716 §Other Features, AzMuch v1.30]
 - Finishing with a restriction on puts a star beside the save file [wiki:dragonquest.fandom.com/Draconian Quest]
 
 ### M064 Monster mounts (enemies as traversal keys)
@@ -148,3 +152,4 @@ None. Dragon Quest XI has no minigame rows.
 
 ## Codex delta
 - 2026-09-16: M058–M064, all seven Dragon Quest XI rows, sourced from the Dragon Quest Wiki and GameFAQs (AzMuch's walkthrough, DarkAncient2's Tickington guide).
+- 2026-12-24: the one-source pass. M063 stands. M061 said every pep power needs all its characters pepped up at once; the wiki's Kazapple entry and Dragon's Den's table of requirements both show powers that need only one.
