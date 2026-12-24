@@ -1,6 +1,6 @@
 # Claims that rest on one recorded source
 
-A full audit on 2026-12-24 compared every row with its game's digest. These 114 statements in 28 games are in a live
+A full audit on 2026-12-24 compared every row with its game's digest. These 100 statements in 28 games are in a live
 row while the digest records a single source for them. The rule is two (`docs/research/README.md`), so each one needs settling.
 None is known to be wrong. A second source may already say it without the digest having recorded that, so read it before cutting.
 
@@ -57,11 +57,7 @@ Digest: [`elden-ring`](research/elden-ring.md)
 
 Digest: [`final-fantasy-tactics`](research/final-fantasy-tactics.md)
 
-- M154 · how · “Every human unit picks from twenty generic jobs.” — only [wiki:finalfantasy.fandom.com/Final Fantasy Tactics jobs]
-- M156 · how · “a 50% sleep chance quietly becomes anything from 25% to 75%” — only [gf:30113 §XIV. Zodiac Compatability (14.0), BoardFourSixNineFour v87]
-- M156 · how · “across five grades: Good +25%, Best +50%, Bad -25%, Worst -50%, and neutral” — only [gf:30113 §XIV. Zodiac Compatability (14.0), BoardFourSixNineFour v87]
 - M301 · how · “Each hidden item can be taken once, and” — only [wiki:finalfantasy.fandom.com/Treasure Hunter (Tactics)]
-- g066 · p · “(learned for 200 JP, called Secret Hunt in the PlayStation version)” — only [wiki:finalfantasy.fandom.com/Poach]
 - g067 · p · “Each floor hides its exit in one of five secret squares a unit must step on, and only then does clearing the enemies open the next floor.” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)]
 - g067 · rt · “Excalibur on the rare result, else a Phoenix Down” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)]
 - g067 · rt · “Save the Queen or the Blood Sword on the rare result, else a Phoenix Down” — only [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)]
@@ -128,15 +124,9 @@ Digest: [`ni-no-kuni-wrath-of-the-white-witch`](research/ni-no-kuni-wrath-of-the
 
 Digest: [`paper-mario-ttyd`](research/paper-mario-ttyd.md)
 
-- M274 · how · “he is the only source that can finish a badge collection” — only [wiki:www.mariowiki.com/Charlieton]
-- M274 · name · “(a shop that rerolls, and the only route to a full collection)” — only [wiki:www.mariowiki.com/Charlieton]
-- M275 · how · “though a few story fights have fixed ones” — only [wiki:www.mariowiki.com/Glitz Pit]
-- g095 · rt · “1 coin more than the last (6, 7, 8 and so on)” — only [wiki:www.mariowiki.com/Glitz Pit]
-- g095 · rt · “1 coin” — only [wiki:www.mariowiki.com/Glitz Pit]
-- g095 · rt · “5 coins” — only [wiki:www.mariowiki.com/Glitz Pit]
-- g095 · rt · “A flat 10 coins, and no rank up” — only [wiki:www.mariowiki.com/Glitz Pit]
-- g095 · rt · “A flat 4 coins, and no rank up” — only [wiki:www.mariowiki.com/Glitz Pit]
-- g095 · rt · “Champion, a 100 coin bonus, the champion's room and the Champ's Belt” — only [wiki:www.mariowiki.com/Glitz Pit]
+- g095 · rt · “1 coin more than the last (6, 7, 8 and so on)” — only [wiki:www.mariowiki.com/Glitz Pit] — **open:** the Mario Wiki on Fandom says only that the purse rises with rank. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g095 · rt · “A flat 10 coins, and no rank up” — only [wiki:www.mariowiki.com/Glitz Pit] — **open:** not in Nintendo Castle's walkthrough or the Mario Wiki on Fandom. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g095 · rt · “A flat 4 coins, and no rank up” — only [wiki:www.mariowiki.com/Glitz Pit] — **open:** as for the 10 coins.
 
 ## Parasite Eve
 
@@ -183,17 +173,13 @@ Digest: [`saga-frontier`](research/saga-frontier.md)
 
 Digest: [`suikoden-ii`](research/suikoden-ii.md)
 
-- M136 · how · “The army is stronger the more of the 108 you have found, and Leknaat appears — opening the ending in which Nanami lives — only once every one of them is gathered.” — only [wiki:suikoden.fandom.com/Army Battle]
 - M136 · how · “They split into combatants, who can take one of the six party slots and carry runes and armour, and non-combatants, some of whom act in the army battles” — only [wiki:suikoden.fandom.com/Suikoden II]
 - M137 · how · “and the growing castle opens sidequests and minigames too” — only [wiki:suikoden.fandom.com/Suikoden II]
-- M137 · how · “begins as a ruined town” — only [wiki:suikoden.fandom.com/Dunan Castle]
-- M299 · how · “iron from an armour shop in Forest Village, copper from a man in a room at Gregminster Castle, silver from the blacksmith room of Greenhill's academy once a particular recruit joins, and gold from a village's rare-finds stock” — only [gf:8064 §TESSAI'S HAMMER UPGRADE LOCATIONS, CCajes v2.0]
-- M299 · notes · “Note where the hammers sit: a shop, a man in a room, a recruit's academy and a rare-finds list, four different kinds of place, so the hunt is never one checklist.” — only [gf:8064 §TESSAI'S HAMMER UPGRADE LOCATIONS, CCajes v2.0]
-- g057 · p · “A speed bar runs alongside the cooking, filled by hammering the button. There is no rematch: a contest lost is that cook's recipe lost.” — only [gf:6289 §Challenger Descriptions, Godhand v3.1] [gf:6289 §IV.RULES, Godhand v3.1]
-- g057 · p · “judged by four castle members drawn at random, each with a favourite kind of food; every dish scores 1 to 5 from each judge” — only [gf:6289 §IV.RULES, Godhand v3.1] [gf:6289 §VIII.JUDGES, Godhand v3.1]
-- g058 · rt · “instant loss, pay 3x wager” — only [wiki:suikoden.fandom.com/Chinchirorin]
-- g058 · rt · “instant loss, pay the full wager” — only [wiki:suikoden.fandom.com/Chinchirorin]
-- g058 · rt · “instant win, 3x wager” — only [wiki:suikoden.fandom.com/Chinchirorin]
+- g057 · p · “A speed bar runs alongside the cooking, filled by hammering the button. There is no rematch: a contest lost is that cook's recipe lost.” — only [gf:6289 §Challenger Descriptions, Godhand v3.1] [gf:6289 §IV.RULES, Godhand v3.1] — **open:** the row was already edited on 2026-12-24, so from 2026-12-25 say that hammering the button adds only a little to a bar that mostly fills itself (Godhand, Gensopedia). No second source for "no rematch".
+- g057 · p · “judged by four castle members drawn at random, each with a favourite kind of food; every dish scores 1 to 5 from each judge” — only [gf:6289 §IV.RULES, Godhand v3.1] [gf:6289 §VIII.JUDGES, Godhand v3.1] — **open:** the row was already edited on 2026-12-24, so from 2026-12-25 change "scores 1 to 5" to "scores up to 5": Gensopedia's scale starts at 0. The four random judges and their tastes are confirmed.
+- g058 · rt · “instant loss, pay 3x wager” — only [wiki:suikoden.fandom.com/Chinchirorin] — **open:** Gensopedia repeats the wiki's wording, so it is no second source. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g058 · rt · “instant loss, pay the full wager” — only [wiki:suikoden.fandom.com/Chinchirorin] — **open:** as above.
+- g058 · rt · “instant win, 3x wager” — only [wiki:suikoden.fandom.com/Chinchirorin] — **open:** as above.
 
 ## Terranigma
 
