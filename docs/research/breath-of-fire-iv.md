@@ -94,7 +94,7 @@ row: M143
 - The gems are found in the world, some of them at unmarked "?" areas [gf:9928 §2. Wyvern, Raiu v1.5] [gf:9928 §3. Behemoth, Raiu v1.5] [wiki:bof.fandom.com/Ni Ryong]
 - Forms are permanently upgraded by spending Game Points, and a form that can upgrade can only do it once [wiki:bof.fandom.com/Dragon Form System] [gf:9833 §12-D: Evolving Dragons, Billy_Lee v4.30]
 - The thresholds are 10,000, 20,000, 35,000 and 50,000 Game Points; at each one the next elemental dragon selected upgrades automatically [gf:9833 §12-D: Evolving Dragons, Billy_Lee v4.30] [wiki:bof.fandom.com/Dragon Form System]
-- Named upgrades: Wyvern to Weyr, Behemoth to Mammoth, Myrmidon to Knight, Mutant to Punk, Serpent to Peist [gf:9833 §12-D: Evolving Dragons, Billy_Lee v4.30]
+- Named upgrades: Wyvern to Weyr, Behemoth to Mammoth, Myrmidon to Knight, Mutant to Punk, Serpent to Peist [gf:9833 §12-D: Evolving Dragons, Billy_Lee v4.30] [wiki:bof.fandom.com/Dragon Form System]
 - Game Points come from minigames and from advancing the story, and a minigame's first completion pays ten times what a replay does [gf:9833 §3. Basics, Billy_Lee v4.30] [gf:9928 §D. Mini-Game Madness, Raiu v1.5]
 - Points are LOST for hitting people in the field with Ryu's sword, Ershin's bash or Ursula's gun [gf:9833 §3. Basics, Billy_Lee v4.30] [gf:9928 §D. Mini-Game Madness, Raiu v1.5]
 - Fishing points are a separate currency and cannot be spent on dragons [gf:9928 §D. Mini-Game Madness, Raiu v1.5]
@@ -126,10 +126,10 @@ row: g060
 | Use a caught fish as an item | effects from healing HP and AP to magical attacks | [wiki:bof.fandom.com/Fishing System] |
 | Sell a catch | zenny, easy and steady | [wiki:bof.fandom.com/Fishing System] |
 | Fish with the Coin bait | a Manillo Fish Merchant, who trades rare gear for fish instead of zenny | [wiki:bof.fandom.com/Fishing System] [gf:9833 §Type Fish Points, Billy_Lee v4.30] |
-| A Manillo trade, worked | Holy Mantle for 3 RainbowTrout and 6 BrownTail at Shyde; Flail for 3 Black Bass, 3 Blue Gill and 6 Piranha | [gf:9833 §Type Fish Points, Billy_Lee v4.30] |
+| A Manillo trade, worked | Holy Mantle for 3 RainbowTrout and 6 BrownTail at Shyde; Flail for 3 Black Bass, 3 Blue Gill and 6 Piranha | [gf:9833 §Type Fish Points, Billy_Lee v4.30] [wiki:bof.fandom.com/Manillo Shop] |
 | 3,000 cumulative fishing points | Gyosil joins as an apprenticeable master, and apprenticing to him unlocks Lyta | [gf:9833 §9. Masters, Billy_Lee v4.30] [wiki:bof.fandom.com/List of Breath of Fire IV Masters] |
 | 4,000 / 6,000 / 9,500 fishing points | Ring of Ice / Spanner / Master's Rod from Gyosil | [gf:9833 §9. Masters, Billy_Lee v4.30] [wiki:bof.fandom.com/List of Breath of Fire IV Masters] |
-| Fishing points are their own currency | they cannot be spent on dragon upgrades | [gf:9928 §D. Mini-Game Madness, Raiu v1.5] |
+| Fishing points are their own currency | they cannot be spent on dragon upgrades | [gf:9928 §D. Mini-Game Madness, Raiu v1.5] [wiki:bof.fandom.com/Game Points] |
 
 ### g061 Faerie Village (Colony Builder)
 pointers: [wiki:bof.fandom.com/Faerie Village] [gf:9833 §7. Fairy Village, Billy_Lee v4.30] [gf:9833 §7-D-a: Faerie Shopping Lists, Billy_Lee v4.30]
@@ -152,7 +152,8 @@ row: g061
 ## Exploration & upgrade facts
 
 ### Hidden
-- Njomo and Kahn are both found at "?" spots on the world map [gf:9833 §9. Masters, Billy_Lee v4.30]
+- Njomo is found at a "?" spot on the world map [gf:9833 §9. Masters, Billy_Lee v4.30] [wiki:bof.fandom.com/Njomo]
+- Billy_Lee puts Kahn at another; the wiki has him swim ashore north of Saldine [gf:9833 §9. Masters, Billy_Lee v4.30] [wiki:bof.fandom.com/Kahn]
 
 ### Upgrades
 - The faerie skills themselves come from Njomo, the master, not from the village: FaerieAttack, FaerieBreath, War Shout and FaerieCharge at 8, 12, 16 and 20 faeries [gf:9833 §9. Masters, Billy_Lee v4.30] [gf:9833 §7-D-a: Faerie Shopping Lists, Billy_Lee v4.30]
@@ -179,3 +180,4 @@ row: g061
 ## Codex delta
 - 2026-09-18: M142–M144, g060 and g061, all five Breath of Fire IV rows, sourced from the Breath of Fire Wiki and three GameFAQs authors; M143, g060 and g061 corrected.
 - 2026-09-21: the PS1 expansion pass probed this game and added no row. Every lead left in this digest is already inside a row — the Manillo fish traders and the fishing-point tiers are g060's table, the masters at "?" spots are M142, the six found summons and the Game Point thresholds are M143, and the faerie skills are split between M142 and g061. The Breath of Fire Wiki's Fishing System page is series-wide and its Breath of Fire IV section is a list of spots and fish, which g060 already carries.
+- 2026-12-24: the one-source pass. The wiki's form, shop and Game Points pages back M143 and g060. M142 now counts one master at an unmarked spot, the one both sources place there; M144's skill colours rest on Billy_Lee.
