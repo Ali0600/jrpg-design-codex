@@ -322,4 +322,46 @@ describe("the codex in Chrome", { skip, concurrency: 4 }, () => {
     const { page } = await open(t);
     assert.equal(await page.eval(`!!document.querySelector('link[rel="icon"][href^="data:"]') && !!document.querySelector('meta[name="description"]').content`), true);
   });
+
+  test("My Game counts the rows it draws, whichever system is chosen", async t => {
+    const { page } = await open(t, { saved: { overrides: { M001: { want: "Yes" }, M002: { want: "Yes" }, M003: { want: "Yes" } }, myGame: { assign: { M001: "combat" } } } });
+    await tab(page, "mygame");
+    await page.eval(`[...document.querySelectorAll("#myChips .chip")].find(c=>/^Combat/.test(c.textContent)).click()`);
+    assert.equal(await page.eval(`document.querySelectorAll("#myBoard [data-assign]").length`), 1);
+    assert.match(await page.eval(`document.querySelector("#myCount").textContent`), /^1 of 3 /);
+  });
+
+  test("a filter link opens the Games tab every time, not only the first", async t => {
+    const { page } = await open(t, { saved: { overrides: { M001: { want: "Yes" } } } });
+    for (const time of ["first", "second"]) {
+      await tab(page, "mygame");
+      await page.click('#myBoard .mine-credits a[href^="#games="]');
+      await page.until(`document.querySelector("#view-games").classList.contains("active")`, `${time} click opens Games`);
+    }
+  });
+
+  test("a mechanic just logged is shown, and the form does not carry its Yes to the next one", async t => {
+    const { page } = await open(t);
+    await tab(page, "mechanics");
+    await page.click("#btnAdd");
+    await page.eval(`(document.querySelector("#nGame").value="A Brand New Game", document.querySelector("#nName").value="Mine", document.querySelector("#nWant").value="Yes")`);
+    await page.click("#btnSaveNew");
+    assert.equal(await page.eval(`document.querySelector("#nWant").value`), "");
+    assert.equal(await page.eval(`(()=>{ const c=document.querySelector(".card.target"), r=c&&c.getBoundingClientRect(); return !!c && c.querySelector("h3").textContent==="Mine" && r.top>=0 && r.top<innerHeight; })()`), true);
+  });
+
+  test("text still being typed when the page closes is saved", async t => {
+    const { page } = await open(t, { saved: { overrides: { M001: { want: "Yes" } } } });
+    await tab(page, "mygame");
+    await page.click(`#myBoard [data-note="combat"]`);
+    await page.type("last words");
+    await page.load();
+    assert.equal(await page.eval(`store.myGame.notes.combat ?? null`), "last words");
+    await openCard(page, "M002");
+    await page.click(`${card("M002")} [data-editnote]`);
+    await page.eval(`document.querySelector('${card("M002")} .edit-note').select()`);
+    await page.type("and a thought");
+    await page.load();
+    assert.equal(await page.eval(`store.overrides.M002?.notes ?? null`), "and a thought");
+  });
 });
