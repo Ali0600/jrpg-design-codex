@@ -168,7 +168,7 @@ still match the data.
 
 `--selftest` then injects 118 sabotages into the data in memory — a duplicated ID, an
 out-of-range score, a broken reference — and requires every one to fire. CI also runs a
-234-case offline suite. A validator that has only
+241-case offline suite. A validator that has only
 ever passed cannot tell you the data is sound. It can only tell you it ran.
 
 Research a game through the MediaWiki API. Fandom answers bots with a 403 over HTML, but
