@@ -19,6 +19,71 @@ and the bookkeeping below, and runs in CI.
 
 Start a digest by copying [`_template.md`](_template.md) to `<game-slug>.md`.
 
+## Which sources answer, and how
+
+The steps from `research <game>` to finished rows are the Research playbook in [`CLAUDE.md`](../../CLAUDE.md).
+This is what the passes so far learned about the sources they read.
+
+Fandom & other MediaWiki wikis 403 their HTML to bots (even with a browser UA),
+but their api.php endpoint is open — so DON'T settle for search snippets. Use the
+helper: `python3 scripts/wiki_fetch.py finalfantasy.fandom.com "Page Title"`
+(add `--plain` for readable prose; default is raw wikitext with reward tables intact).
+It's the sanctioned front-door (the MediaWiki API), not a scraper bypass, and it
+fails closed on missing pages. Non-MediaWiki sites (Jegged, Game8, RPG Site, FFExodus,
+Caves of Narshe) fetch fine directly. Only a site with neither open API nor fetchable
+HTML (e.g. Neoseeker) drops to snippets — corroborate those with a readable source.
+A 402/403 is a bot-block, not a missing page.
+
+Source notes as of 2026-08-12: **strategywiki.org now 403s its api.php too**, so it is
+no longer a usable second source. **wikibound.info** (EarthBound/Mother) was added to
+the allowlist — it blocks HTML but serves api.php openly, the same wrong-door pattern
+as Fandom. Wiki page titles are frequently NOT what you would guess: Lost Odyssey's
+pages are `Skills` / `Immortal` / `Rings`, and Mother 3's combo system lives at
+`Sound Battle` on WikiBound and nowhere on Fandom. Probe a few titles before concluding
+a wiki lacks coverage.
+
+Source notes as of 2026-09-06 (wave 2): **a game's own Fandom wiki is often LORE-only** —
+`xenogears.fandom.com` has no Gear, Deathblow, Fuel or Hyper Mode page at all, the
+Xeno-series wiki's Gear page is origin-and-history with no stats, and
+`suikoden.fandom.com`'s Trading page covers I, II and Tierkreis but has no Suikoden V
+section. When the wiki cannot carry a MECHANICAL cross-check, take the second source from
+a second GameFAQs AUTHOR instead; a strong In-Depth list usually supplies one, and
+Xenogears had two independent Deathblow guides. Also: the GameFAQs search page
+occasionally renders its EMPTY form and ignores `?game=`, returning zero rows — re-navigate
+the same URL once before concluding the game is not there.
+
+Source notes as of 2026-12-24, from settling one-source claims: GameFAQs showed its verification page in the Browser
+pane, and Game8 answered scripts with one too, so neither was read that day. **Some fan wikis copy each other or
+Wikipedia, so compare the wording before counting two sources**: goldensunwiki.net copies the Golden Sun Fandom wiki, and
+the SaGa and Radiata Stories Fandom pages share Wikipedia's sentences. Hosts that answered plain requests include
+jegged.com, cavesofnarshe.com, shrines.rpgclassics.com, powerpyx.com, rpgsite.net, lparchive.org and nintendocastle.com.
+
+## Batches: anything over about three games
+
+Proven across five batches (PS1, Clair Obscur, PS2, popular-classics, modern-hits):
+1. **Stage** each game's verified result in `docs/research/<slug>.md` FIRST — the
+   committed digest (copy `docs/research/_template.md`), written the moment that game's
+   facts land, a pointer on every one. This replaced the scratchpad JSON that a lost
+   staging dir once cost a re-do; `node scripts/digest_lint.mjs` keeps it honest.
+2–3. **Compile + splice** with `node scripts/splice_rows.mjs docs/research/<slug>.md`
+   (dry run) then `--write`. It does what the old throwaway scripts did — sequential ids
+   from the current max, `cat` checked against CATS, `->` converted to `→`, anchors
+   asserted found-and-unique, both array endings (`}` and `},`) handled — and refuses
+   rather than guessing. The hand-rolled version is gone; do not write another.
+4. **Validate**: parse via `new Function(<script>)`, then assert exact counts, ID
+   sequentiality + zero dupes, every `cat` in CATS, and zero orphan `game`/`g` refs.
+5. **Score + docs**: `fetch_scores.py` for new rows, then update the counts in `CLAUDE.md`.
+
+### Research subagents die on account usage limits
+
+Twice in one session an entire fan-out (12 agents) was killed mid-flight by an
+account-level weekly limit, and later agents returned hours late. **Launch one canary
+agent first**; if it errors on limits, fall back immediately to researching directly
+(wiki_fetch.py + targeted greps, staging each game before starting the next). The
+direct path is slower per game but produced the same verified standard. Also: a late
+agent may still deliver — if its data is better than the hand-done version, upgrade
+the entry in place (see the ID rule in `CLAUDE.md`) rather than discarding the better research.
+
 ## The GameFAQs flow
 
 GameFAQs answers every scripted client with a Cloudflare challenge — `curl` gets a 403
@@ -123,8 +188,9 @@ fingerprint, `get_page_text` / `read_page` on a GameFAQs page (the consent dialo
    `want`, `rt` row and `refs` host against the page's own vocabularies, appends to both
    arrays, writes the assigned ids back into the digest's `row:` lines, and logs the batch
    in the page's `CHANGES` list so the new rows show as **NEW** in the app.
-   Sharpening an EXISTING row stays a hand edit — **and its id must go in that entry's
-   `updated` list by hand too**, or `scripts/check_changes.mjs` fails the build. That gate
+   Sharpening an EXISTING row goes through `scripts/edit_rows.mjs`, which logs the id under `updated`.
+   A hand edit (its `refs`, a new reward-table row) **must log the id in today's entry by hand**,
+   or `scripts/check_changes.mjs` fails the build. That gate
    exists because an edited row changes nothing the structural validator can see, so
    without it the sharpened row keeps its original date and the owner's review misses it. Then update the counts in CLAUDE.md, copy it to
    AGENTS.md, and run `node scripts/validate_codex.mjs --selftest` and
@@ -183,18 +249,22 @@ the row follows the two that agree or states neither.
    Two pointers on a bullet that makes three claims can each cover a different one, and the linter counts
    pointers, not claims (M209 kept a one-source number that way). `## Codex rows` says no new rows. Stamp a new
    digest with `node scripts/game_rows.mjs --game "<title>" --set digest=<slug> --write`.
-5. **The row**: rewrite it in place, renaming it if the name overclaims, and append two or three `refs`
+5. **The row**: rewrite it with `scripts/edit_rows.mjs`, renaming it if the name overclaims, and append by hand two or three `refs`
    labelled with the page and its source. Then **find every number and name in the finished row on two of the
    cited pages**. If a span the ledgers quote is gone, re-quote it and run `node scripts/verb_tags.mjs --write`.
-6. **The changelog**: the ids go in today's `CHANGES` entry under `updated`, one entry per local day. A row that
-   entry already names cannot be edited again until the next day.
-7. **The gates**, each read unpiped: `validate_codex.mjs --selftest`, the workflow's `node --test` line,
+6. **The brief**: check the game's `why` on its `BASE_GAMES` row, shown on its card, against the same sources. On 2026-12-24,
+   26 briefs still repeated claims the passes had cut from the rows. `edit_rows.mjs` does not reach it, so edit it by
+   hand and put the game's title in the `CHANGES` entry's `games` list.
+7. **The changelog**: the ids go in today's `CHANGES` entry under `updated`, one entry per local day. A row that
+   entry already names cannot be edited again until the next day, unless the entry is not on `main` yet
+   (`edit_rows.mjs --unpublished`).
+8. **The gates**, each read unpiped: `validate_codex.mjs --selftest`, the workflow's `node --test` line,
    `check_changes.mjs --base origin/main` (it must name exactly the rows you edited) and `digest_lint.mjs`.
    The `refs` and `digest` counts in CLAUDE.md move with every PR.
-8. **The browser**: every card shows its links as links, and an UPDATED pill.
+9. **The browser**: every card shows its links as links, and an UPDATED pill.
 
 A game with five or more owed rows gets its own PR; smaller games go two or three to a PR. When a batch
-closes, CLAUDE.md gains one paragraph and the DECISIONS entry's *Built* line gains the batch.
+closes, [`docs/MILESTONES.md`](../MILESTONES.md) gains one entry and the DECISIONS entry's *Built* line gains the batch.
 
 ### Traps
 

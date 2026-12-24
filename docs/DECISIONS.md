@@ -15,7 +15,7 @@ rejected options still offer.
   default; 18 checks, each mutation-proven).
 - **An at-least-three gate on discovery verbs** (from the verb-evidence fork, 2026-09-13) —
   revisit hook: once research adds rows whose own text brings *The fleeing rare* (1 today),
-  *Vista sketch* (2) and *The wanderer* (2 since 2026-09-16) to three mechanics each, add the rule to `validate()` beside the
+  *Vista sketch* (3 since 2026-09-21) and *The wanderer* (2 since 2026-09-16) to three mechanics each, add the rule to `validate()` beside the
   ledger checks, with one sabotage that inserts an unused verb into `VERBS`.
 - **Wikidata ids for facets** (from the facet-vocabulary fork, 2026-09-13) — revisit hook:
   every row carries its `wd` since 2026-09-13, so what remains is fetching each item's platform
@@ -227,7 +227,7 @@ the sources pass, so their digests' recorded facts and Unverified sections were 
 **Status:** A `built — 2026-09-21` (#111–#116: twelve mechanics rows and one minigame across ten games, two rows sharpened, and the other eleven games probed and recorded thin).
 B and C `rejected by the owner — a floor is an instruction to pad`. D `deferred — worth trying: the 17 suggested PS1
 titles are already ranked in the Games tab's candidates panel`. **Revisit hook:** the research queue, empty since
-2026-08-12, is where a new game enters; the candidates panel's Queue-it button writes to it.
+2026-08-29, is where a new game enters; the candidates panel's Queue-it button writes to it.
 
 **What the pass taught, for the next one:** a game's own digest is the cheapest lead list, because its Unverified
 section records exactly which claims failed a second source and its fact sections hold what no row used. After that,
@@ -658,7 +658,7 @@ the `validate` job and its `needs:` gate stay exactly as they are.
 **Status:** B — `deferred — worth trying` once the fixed six prove too coarse.
 C — `rejected — pillars are tests, not containers`.
 
-**Revisit hook:** `BUCKETS` is a single const near the My Game render code; making it
+**Revisit hook:** `BUCKETS` is a single const in the page's data region; making it
 user-editable means persisting it into `store.myGame` and adding an editor.
 
 ## 2026-08-12 — Dropping the card-game side project

@@ -124,6 +124,8 @@ scripts/validate_codex.mjs structural validator (runs in CI)
 scripts/gf_probe.js        in-page probe for reading GameFAQs guides (tests alongside)
 scripts/digest_lint.mjs    lint for the research digests: pointers, Coverage lines, the Triage record
 scripts/splice_rows.mjs    writes a research digest's rows into the app, and logs them
+scripts/edit_rows.mjs      rewrites spans of existing rows, proves nothing else changed, and logs them
+scripts/app.test.mjs       tests that run the page in a real Chrome
 scripts/check_changes.mjs  CI gate: every rewritten row must be logged in the changelog
 scripts/verb_tags.mjs      writes each row's discovery verbs from the evidence ledger
 scripts/fetch_infobox.mjs  every platform, credit, theme and award, from each game's Wikipedia article
@@ -134,6 +136,9 @@ docs/verbs.md              the evidence ledger: each verb tag with the quote tha
 docs/lineages.md           the lineage ledger: each chain node with the quote that places it
 docs/                      learnings, design decisions, and ost-sources.md (where to buy each soundtrack)
 ```
+
+How the page is built is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), what each script does and refuses in
+[`docs/SCRIPTS.md`](docs/SCRIPTS.md), and what each batch of work added in [`docs/MILESTONES.md`](docs/MILESTONES.md).
 
 ## Working on it
 
@@ -175,7 +180,7 @@ still match the data.
 
 `--selftest` then injects 129 sabotages into the data in memory — a duplicated ID, an
 out-of-range score, a broken reference — and requires every one to fire. CI also runs a
-274-case offline suite. A validator that has only
+274-case offline suite, and tests that run the page in a real Chrome. A validator that has only
 ever passed cannot tell you the data is sound. It can only tell you it ran.
 
 Research a game through the MediaWiki API. Fandom answers bots with a 403 over HTML, but
