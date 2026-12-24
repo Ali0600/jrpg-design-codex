@@ -150,9 +150,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 async function apiGet(params, fetchImpl) {
   const url = API + "?" + new URLSearchParams(params).toString();
-  const res = await patientFetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" }, what: "the Wikipedia API", fetchImpl });
+  const { res, body } = await patientFetch(url, { read: r => r.json(), headers: { "User-Agent": USER_AGENT, Accept: "application/json" }, what: "the Wikipedia API", fetchImpl });
   if (!res.ok) refuse(`Wikipedia API answered ${res.status} for ${url.slice(0, 120)}…`);
-  const body = await res.json();
   if (!body || !body.query) refuse(`Wikipedia API answered without a query object: ${JSON.stringify(body).slice(0, 200)}`);
   return body.query;
 }
@@ -165,11 +164,13 @@ async function apiGet(params, fetchImpl) {
 export async function download(source, fetchImpl = fetch, { delays = RETRY_DELAYS_MS, sleepImpl = sleep } = {}) {
   const u = new URL(source);
   if (u.protocol !== "https:" || !IMG_HOST.test(u.hostname)) refuse(`refusing to download from ${u.hostname}`);
-  const res = await patientFetch(source, { headers: { "User-Agent": USER_AGENT }, fetchImpl, sleepImpl, delays });
+  const read = async r => {
+    const len = Number(r.headers && r.headers.get && r.headers.get("content-length"));
+    if (Number.isFinite(len) && len > MAX_BYTES) refuse(`${source}: ${len} bytes is over the ${MAX_BYTES}-byte cap`);
+    return Buffer.from(await r.arrayBuffer());
+  };
+  const { res, body: buf } = await patientFetch(source, { read, headers: { "User-Agent": USER_AGENT }, fetchImpl, sleepImpl, delays });
   if (!res.ok) refuse(`${source}: HTTP ${res.status}${res.status === 429 || res.status >= 500 ? ` after ${delays.length + 1} attempts` : ""}`);
-  const len = Number(res.headers && res.headers.get && res.headers.get("content-length"));
-  if (Number.isFinite(len) && len > MAX_BYTES) refuse(`${source}: ${len} bytes is over the ${MAX_BYTES}-byte cap`);
-  const buf = Buffer.from(await res.arrayBuffer());
   if (buf.length > MAX_BYTES) refuse(`${source}: ${buf.length} bytes is over the ${MAX_BYTES}-byte cap`);
   if (!buf.length) refuse(`${source}: empty body`);
   return { buf, ext: magicExt(buf) };

@@ -140,6 +140,7 @@ describe("the codex in Chrome", { skip, concurrency: 4 }, () => {
     await page.click(`${card("M001")} .wbtn[data-w="Yes"]`);
     assert.deepEqual((await stored(page)).overrides.M001, { notes: "my own thought", want: "Yes" });
     assert.equal(await page.eval(`document.querySelector('${card("M001")} .notes-p').textContent`), "my own thought");
+    assert.equal(await visible(page, `${card("M001")} .notes-p`), false, "the box is still open, so the note is not shown twice");
   });
 
   test("a note being typed survives another tab saving", async t => {
@@ -191,6 +192,7 @@ describe("the codex in Chrome", { skip, concurrency: 4 }, () => {
     assert.deepEqual((await page.eval(`store.customMechs`)), [mine], "every field the form writes comes back from storage");
     await openCard(page, mine.id);
     await page.click(`${card(mine.id)} [data-remove]`);
+    await page.until(`store.customMechs.length === 0`, "the mechanic to go");
     assert.deepEqual((await stored(page)).customMechs, []);
     assert.equal(await count(), was);
   });
@@ -211,8 +213,9 @@ describe("the codex in Chrome", { skip, concurrency: 4 }, () => {
   });
 
   test("a queued game can be taken off the queue again", async t => {
-    const { page } = await open(t, { saved: { customGames: [{ title: "Suikoden", year: 1995, dev: "Konami", status: "To Research", why: "BRIEF: x" }] }, hash: "#game=Suikoden" });
+    const { page } = await open(t, { saved: { customGames: [{ title: "Lantern Vale", year: 1995, dev: "Konami", status: "To Research", why: "BRIEF: x" }] }, hash: "#game=Lantern%20Vale" });
     await page.click(`#gamePage [data-remove]`);
+    await page.until(`store.customGames.length === 0`, "the game to go");
     assert.deepEqual((await stored(page)).customGames, []);
     assert.equal(await page.eval(`document.querySelector("#gamePage").hidden`), true);
   });
@@ -243,7 +246,7 @@ describe("the codex in Chrome", { skip, concurrency: 4 }, () => {
     const { page } = await open(t, { saved: { overrides: { M001: { want: "Yes", rating: 4 } } } });
     await tab(page, "mechanics");
     await page.click("#btnResetDecisions");
-    assert.equal(await page.eval(`allMechs().find(m=>m.id==="M001").want`), "");
+    await page.until(`allMechs().find(m=>m.id==="M001").want === ""`, "the reset");
     await page.eval(`(store.myGame.notes.combat = "written after the reset", persist())`);
     await page.click("#btnResetDecisions");
     const s = await stored(page);
@@ -275,13 +278,13 @@ describe("the codex in Chrome", { skip, concurrency: 4 }, () => {
 
   test("a search finds rows holding all its words, on every tab that has a search", async t => {
     const { page } = await open(t, { saved: { overrides: { M001: { want: "Yes" } } } });
-    const n = (box, q, count) => page.eval(`(()=>{ const i = document.querySelector("${box}"); i.value = ${JSON.stringify(q)}; i.dispatchEvent(new Event("input")); return document.querySelectorAll("${count}").length; })()`);
+    const n = (box, q, count) => page.eval(`(()=>{ const i = document.querySelector("${box}"); i.value = ${JSON.stringify(q)}; i.dispatchEvent(new Event("input")); return document.querySelectorAll(${JSON.stringify(count)}).length; })()`);
     for (const [box, count, two] of [["#q", "#cards .card", "weapon upgrade"], ["#mgq", "#mgCards .card", "card prize"], ["#gq", "#gameCards .card", "square tactics"]]) {
       const forwards = await n(box, two, count), backwards = await n(box, two.split(" ").reverse().join(" "), count);
       assert.ok(forwards > 0, box + " " + two);
       assert.equal(backwards, forwards, box);
     }
-    assert.equal(await n("#q", "M175", "#cards .card"), 1, "a row's id finds it");
+    assert.equal(await n("#q", "M175", '#cards .card[data-id="M175"]'), 1, "a row's id finds it");
     const words = await page.eval(`BASE_MECHS[0].name.split(/[^A-Za-z]+/).filter(w=>w.length>3).reverse().slice(0,2).join(" ")`);
     assert.equal(await n("#myq", words, "#myBoard .mine-row h4"), 1, "My Game: " + words);
   });
@@ -363,5 +366,121 @@ describe("the codex in Chrome", { skip, concurrency: 4 }, () => {
     await page.type("and a thought");
     await page.load();
     assert.equal(await page.eval(`store.overrides.M002?.notes ?? null`), "and a thought");
+  });
+
+  /** Two tabs of one browser on the same saved work. */
+  async function openTwo(t, saved) {
+    const { page: a, session } = await open(t, { saved });
+    const b = await session.page();
+    await b.load();
+    t.after(() => assert.deepEqual(b.errors, []));
+    return { a, b };
+  }
+  const wanted = id => `allMechs().find(m=>m.id==="${id}").want`;
+  const noteBox = id => `${card(id)} .edit-note`;
+
+  test("answering a dialog does not undo what another tab saved while it was open", async t => {
+    const { a, b } = await openTwo(t, { customGames: [{ title: "Lantern Vale" }], overrides: { M003: { want: "No" } } });
+    const during = id => async () => { await b.eval(`updateMech("${id}", {want:"Yes"})`); return "https://youtu.be/abc"; };
+    a.onDialog(during("M001"));
+    await a.click(`#gameCards .game-card [data-remove]`);
+    await a.until(`store.customGames.length === 0`);
+    a.onDialog(during("M002"));
+    await a.eval(`gotoCard("g055")`); await a.click(`#mgCards .card[data-id="g055"] .pinbtn`);
+    await a.until(`!!(store.overrides.g055 || {}).yt`);
+    let s = await stored(a);
+    assert.deepEqual([s.overrides.M001, s.overrides.M002, s.overrides.g055, s.customGames], [{ want: "Yes" }, { want: "Yes" }, { yt: "https://youtu.be/abc" }, []]);
+    a.onDialog(async () => { await b.eval(`(store.myGame.notes.world="from B", persist())`); return true; });
+    await tab(a, "mechanics"); await a.click("#btnResetDecisions");
+    await a.until(`${wanted("M001")} === ""`);
+    s = await stored(a);
+    assert.equal(s.myGame.notes.world, "from B");
+  });
+
+  test("a note typed and put back leaves nothing behind to overwrite another tab's note", async t => {
+    const { a, b } = await openTwo(t);
+    await openCard(a, "M001"); await a.click(`${card("M001")} [data-editnote]`);
+    await a.type("x"); await a.press("Backspace", "Backspace", 8);
+    await a.click(`${card("M001")} .flabel`);
+    await b.eval(`saveNote("M001", "a much better note")`);
+    await a.until(`store.overrides.M001?.notes === "a much better note"`);
+    assert.equal(await a.eval(`document.querySelector('${noteBox("M001")}').value`), "a much better note", "the open box shows the newer note");
+    await a.load();
+    assert.deepEqual((await stored(b)).overrides, { M001: { notes: "a much better note" } });
+  });
+
+  test("changes that could not be saved survive another tab's save, and are saved with it", async t => {
+    const { a, b } = await openTwo(t, { overrides: { M001: { notes: "long" }, M004: { want: "No" } } });
+    await a.eval(`(window.__set=Storage.prototype.setItem, Storage.prototype.setItem=()=>{ throw new Error("full") }, updateMech("M002",{want:"Yes"}), saveNote("M003","unsaved words"), updateMech("M004",{want:"Maybe"}))`);
+    await b.eval(`(saveNote("M001","short"), updateMech("M005",{want:"No"}))`);
+    await a.until(`store.overrides.M001.notes === "short" && ${wanted("M005")} === "No"`, "tab A to take tab B's work");
+    assert.deepEqual(await a.eval(`[${wanted("M002")}, store.overrides.M003.notes, ${wanted("M004")}]`), ["Yes", "unsaved words", "Maybe"]);
+    assert.equal(await visible(a, "#saveBanner"), true);
+    // Saving works again in tab A: the next save anywhere brings its waiting changes along, with nothing done there.
+    await a.eval(`(Storage.prototype.setItem=window.__set, 1)`);
+    await b.eval(`updateMech("M006",{want:"Yes"})`);
+    await b.until(`${wanted("M002")} === "Yes"`, "tab B to receive what tab A could not save");
+    assert.deepEqual((await stored(b)).overrides, { M001: { notes: "short" }, M002: { want: "Yes" }, M003: { notes: "unsaved words" }, M004: { want: "Maybe" }, M005: { want: "No" }, M006: { want: "Yes" } });
+    assert.equal(await visible(a, "#saveBanner"), false);
+  });
+
+  test("a note saved by leaving its box shows on My Game at once", async t => {
+    const { page } = await open(t, { saved: { overrides: { M001: { want: "Yes" } } } });
+    await openCard(page, "M001"); await page.click(`${card("M001")} [data-editnote]`);
+    await page.eval(`document.querySelector('${noteBox("M001")}').select()`); await page.type("my new note");
+    await tab(page, "mygame");
+    assert.equal(await page.eval(`document.querySelector("#myBoard .mine-row .notes-p").textContent`), "my new note");
+    await tab(page, "mechanics");
+    assert.equal(await visible(page, `${card("M001")} .notes-p`), false, "the note above does not show the old text beside the open box");
+    await page.click(`${card("M001")} [data-editnote]`);
+    assert.equal(await page.eval(`document.querySelector('${card("M001")} .notes-p').textContent`), "my new note");
+    assert.equal(await visible(page, noteBox("M001")), false);
+  });
+
+  test("typing goes on where it was after another tab saves", async t => {
+    const { a, b } = await openTwo(t, { overrides: { M001: { want: "Yes" } } });
+    await openCard(a, "M001"); await a.click(`${card("M001")} [data-editnote]`);
+    await a.eval(`document.querySelector('${noteBox("M001")}').select()`); await a.type("Parry first, last");
+    for (let i = 0; i < 4; i++) await a.press("ArrowLeft", "ArrowLeft", 37);
+    await b.eval(`updateMech("M050", {want:"No"})`); await a.until(`${wanted("M050")} === "No"`);
+    await a.type("answer ");
+    assert.equal(await a.eval(`document.activeElement.value`), "Parry first, answer last");
+    await tab(a, "mygame"); await a.click(`#myBoard [data-note="combat"]`); await a.type("One, ");
+    await b.eval(`updateMech("M051", {want:"No"})`); await a.until(`${wanted("M051")} === "No"`);
+    await a.type("two");
+    assert.equal(await a.eval(`document.activeElement.value`), "One, two");
+  });
+
+  test("Remove takes the card it is on when two added games share a title", async t => {
+    const { page } = await open(t, { saved: { customGames: [{ title: "Lantern Vale", why: "first brief" }, { title: "Lantern Vale", why: "second brief" }] } });
+    await page.eval(`[...document.querySelectorAll("#gameCards .card")].find(c=>c.textContent.includes("second brief")).id = "second"`);
+    await page.click("#second [data-remove]");
+    await page.until(`store.customGames.length === 1`);
+    assert.equal((await stored(page)).customGames[0].why, "first brief");
+  });
+
+  test("a mechanic logged under a queued game's spelling moves to the researched game", async t => {
+    const { page } = await open(t, { saved: { customGames: [{ title: "Wild Arms" }], customMechs: [{ id: "C1", game: "Wild Arms", name: "Mine" }] }, hash: "#game=Wild%20ARMs" });
+    assert.equal(await page.eval(`!!document.querySelector('#gamePage [data-goto="C1"]')`), true);
+    assert.equal((await stored(page)).customMechs[0].game, "Wild Arms", "what was typed is not rewritten");
+  });
+
+  test("an import says when it would replace unreadable work that has no copy", async t => {
+    const { page } = await open(t);
+    await page.eval(`(storeLocked = true, renderSaveBanner())`);
+    page.onDialog(() => false);
+    await importFile(page, JSON.stringify({ store: { overrides: { M003: { want: "No" } } } }));
+    assert.match(page.dialogs[0] ?? "", /could not be read[\s\S]*download/i);
+    assert.equal(await page.eval(`storeLocked`), true);
+  });
+
+  test("Undo reset outlives another tab's save, until a decision changes there", async t => {
+    const { a, b } = await openTwo(t, { overrides: { M001: { want: "Yes" } } });
+    await tab(a, "mechanics"); await a.click("#btnResetDecisions"); await a.until(`${wanted("M001")} === ""`);
+    await b.until(`${wanted("M001")} === ""`);
+    await b.eval(`(store.minigameFavs.g055 = true, persist())`); await a.until(`store.minigameFavs.g055 === true`);
+    assert.equal(await a.eval(`document.querySelector("#btnResetDecisions").textContent`), "Undo reset");
+    await b.eval(`updateMech("M002", {want:"No"})`); await a.until(`${wanted("M002")} === "No"`);
+    assert.equal(await a.eval(`document.querySelector("#btnResetDecisions").textContent`), "Reset decisions");
   });
 });

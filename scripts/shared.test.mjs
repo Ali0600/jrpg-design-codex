@@ -107,10 +107,10 @@ test("a catalogue harvest keeps other edits, and refuses when the catalogue itse
 });
 
 test("a dropped connection is tried again, a dead one is named, and every call has a time limit", async () => {
-  const waits = [], signals = [], sleepImpl = async ms => { waits.push(ms); }, ok = { ok: true, status: 200 };
+  const waits = [], signals = [], sleepImpl = async ms => { waits.push(ms); }, ok = { ok: true, status: 200, text: async () => "text" };
   let n = 0;
   const flaky = async (_, init) => { signals.push(init.signal); if (++n === 1) throw new TypeError("fetch failed", { cause: new Error("ECONNRESET") }); return ok; };
-  assert.equal(await patientFetch("https://x/", { fetchImpl: flaky, sleepImpl }), ok);
+  assert.deepEqual(await patientFetch("https://x/", { fetchImpl: flaky, sleepImpl }), { res: ok, body: "text" });
   assert.deepEqual(waits, [2000]);
   assert.ok(signals.every(s => s instanceof AbortSignal) && signals.length === 2);
   await assert.rejects(patientFetch("https://x/", { what: "the page", delays: [1, 1], sleepImpl, fetchImpl: async () => { throw new TypeError("fetch failed", { cause: new Error("ECONNRESET") }); } }),
@@ -119,5 +119,18 @@ test("a dropped connection is tried again, a dead one is named, and every call h
   const keepAlive = setTimeout(() => {}, 5000);
   await assert.rejects(patientFetch("https://x/", { timeoutMs: 20, delays: [], fetchImpl: stalled }), Refusal);
   clearTimeout(keepAlive);
-  assert.equal((await patientFetch("https://x/", { delays: [1], sleepImpl, fetchImpl: async () => ({ status: 503 }) })).status, 503, "the last answer is the caller's to judge");
+  assert.equal((await patientFetch("https://x/", { delays: [1], sleepImpl, fetchImpl: async () => ({ status: 503 }) })).res.status, 503, "the last answer is the caller's to judge");
+});
+
+test("a body that breaks off is fetched again, a slow one is waited for, and a refusal is not retried", async () => {
+  const sleepImpl = async () => {}, good = { ok: true, status: 200, text: async () => "whole" };
+  let n = 0;
+  const cut = async () => ++n === 1 ? { ok: true, status: 200, text: async () => { throw new TypeError("terminated"); } } : good;
+  assert.equal((await patientFetch("https://x/", { fetchImpl: cut, sleepImpl })).body, "whole");
+  const slow = async (_, { signal }) => ({ ok: true, status: 200, text: () => new Promise((resolve, reject) => { setTimeout(() => resolve("slow"), 60); signal.addEventListener("abort", () => reject(signal.reason)); }) });
+  assert.equal((await patientFetch("https://x/", { fetchImpl: slow, timeoutMs: 20, delays: [] })).body, "slow", "the short limit is for the answer to begin, not to end");
+  await assert.rejects(patientFetch("https://x/", { fetchImpl: slow, bodyTimeoutMs: 20, delays: [] }), /the time limit passed/);
+  n = 0;
+  await assert.rejects(patientFetch("https://x/", { sleepImpl, fetchImpl: async () => { n++; return good; }, read: () => { throw new Refusal("too big"); } }), /too big/);
+  assert.equal(n, 1);
 });

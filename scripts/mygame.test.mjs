@@ -15,8 +15,8 @@ import { extractScript, extractData } from "./validate_codex.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const HTML = readFileSync(join(ROOT, "JRPG_Design_Codex.html"), "utf8");
-const { cleanOverrides, cleanCustomMechs, cleanCustomGames, cleanBag, cleanYt, savedSummary, restoreDecisions } =
-  new Function(extractData(extractScript(HTML)) + "; return {cleanOverrides, cleanCustomMechs, cleanCustomGames, cleanBag, cleanYt, savedSummary, restoreDecisions};")();
+const { cleanOverrides, cleanCustomMechs, cleanCustomGames, cleanBag, cleanYt, savedSummary, restoreDecisions, mergeSaved } =
+  new Function(extractData(extractScript(HTML)) + "; return {cleanOverrides, cleanCustomMechs, cleanCustomGames, cleanBag, cleanYt, savedSummary, restoreDecisions, mergeSaved};")();
 const { PILLARS, pillarCoverage, BOARD_CREDITS, FACET_KINDS, creditTally, migrateRetired, resetDecisions } =
   new Function(extractData(extractScript(HTML)) + "; return {PILLARS, pillarCoverage, BOARD_CREDITS, FACET_KINDS, creditTally, migrateRetired, resetDecisions: typeof resetDecisions === 'undefined' ? undefined : resetDecisions};")();
 
@@ -256,4 +256,23 @@ test("undoing a reset puts back decisions and ratings and leaves everything else
   assert.deepEqual(now.overrides, { M001: { notes: "new", want: "Yes", rating: 4 } });
   assert.deepEqual(now.customMechs, [{ id: "C1", want: "No", rating: 1, notes: "x" }]);
   assert.deepEqual(now.minigameFavs, { g001: true });
+});
+
+test("a merge keeps what each side changed, and this tab's version where both did", () => {
+  const base = { overrides: { M1: { want: "Yes", notes: "a" }, M2: { want: "No" }, M3: { want: "No" } }, favs: { g1: true }, list: [1, 2] };
+  const mine = { overrides: { M1: { want: "Yes", notes: "mine" }, M3: { want: "No" }, M4: { want: "Yes" } }, favs: { g1: true }, list: [1] };
+  const theirs = { overrides: { M1: { want: "No", notes: "theirs" }, M2: { want: "No" }, M5: { rating: 3 } }, favs: {}, list: [1, 2, 3] };
+  assert.deepEqual(mergeSaved(base, mine, theirs), { overrides: { M1: { want: "No", notes: "mine" }, M4: { want: "Yes" }, M5: { rating: 3 } }, favs: {}, list: [1] });
+  assert.deepEqual(mergeSaved(base, base, theirs), theirs);
+  assert.deepEqual(mergeSaved(base, mine, base), mine);
+});
+
+test("added games and mechanics merge entry by entry", () => {
+  const game = (title, status = "To Research") => ({ title, status }), mech = (id, name) => ({ id, name });
+  const out = mergeSaved({ customGames: [game("A"), game("B")], customMechs: [mech("C1", "x")] },
+    { customGames: [game("A", "Researched"), game("B"), game("Mine")], customMechs: [] },
+    { customGames: [game("A"), game("Theirs")], customMechs: [mech("C1", "x"), mech("C2", "y")] });
+  assert.deepEqual(out, { customGames: [game("A", "Researched"), game("Theirs"), game("Mine")], customMechs: [mech("C2", "y")] });
+  const twins = [{ title: "A", why: "1" }, { title: "A", why: "2" }];
+  assert.deepEqual(mergeSaved({ g: twins }, { g: twins }, { g: [...twins, { title: "B" }] }).g.length, 3, "two entries sharing a title stay two");
 });
