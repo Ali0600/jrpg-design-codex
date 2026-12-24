@@ -43,7 +43,7 @@ row: M028
 - Reaching the place a painting depicts — the point of perspective it was painted from — makes the Artist's apparition appear, and a unique item can be taken from the spot [wiki:eldenring.fandom.com/Paintings] [web:game8.co/games/Elden-Ring/archives/369333]
 - Collected paintings can be looked at again in the Info section [web:game8.co/games/Elden-Ring/archives/369333]
 
-### M029 Unmarked world density (every landmark pays off)
+### M029 Unmarked world density (every dungeon has its boss)
 pointers: [wiki:eldenring.fandom.com/Landmarks] [wiki:eldenring.fandom.com/Catacombs] [web:game8.co/games/Elden-Ring/archives/459776] [web:game8.co/games/Elden-Ring/archives/370639]
 row: M029
 - A named landmark appears on the map only once the location has been discovered [wiki:eldenring.fandom.com/Landmarks]

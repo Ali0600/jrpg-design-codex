@@ -63,7 +63,7 @@ line per chain.
 ### M082 — Rainbow Conches → tiered trade-in
 - A collection you cash in with someone · how · `handing them to a collector NPC pays out escalating reward tiers`
 
-### M083 — Mirth (build a town from found plans)
+### M083 — Mirth (build a town from traded plans)
 - The place that becomes yours · loop · `exploration builds a place that's YOURS`
 
 ### M086 — Ability learning from equipment
@@ -73,7 +73,7 @@ line per chain.
 - The world is the answer key · loop · `recognize the place from its scenery → travel and dig`
 
 ### M091 — Stellazzio coins (riddle-clued treasure)
-- The world is the answer key · loop · `Read a verse → interpret it against places you know → find the coin`
+- The world is the answer key · loop · `read the lines on their backs in order → work out where the hidden thirteenth coin is`
 - A collection you cash in with someone · how · `Turning coins in to Queen Stella pays escalating rewards`
 
 ### M099 — Home / Another World (mirrored dual dimensions)
@@ -180,7 +180,7 @@ line per chain.
 - A new verb reopens old ground · loop · `puzzles and blocked routes you walked past become solvable`
 
 ### M214 — Monster recruitment (the pre-Pokemon original)
-- Collection that converts into power · notes · `recruits are FULL characters (gear, levels, orders), so the collection converts to power`
+- Collection that converts into power · notes · `recruits are FULL characters (gear, levels, spells), so the collection converts to power`
 - A cast you recruit · how · `certain monsters from ordinary random encounters may ASK to join your party after being defeated`
 
 ### M221 — Colony 6 Reconstruction

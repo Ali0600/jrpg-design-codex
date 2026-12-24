@@ -59,7 +59,7 @@ row: M082
 - Her rewards come at set totals: Inn Plans at 4, Cornucopia at 11, Shop Plans at 19, Fishing Hut Plans at 22, the Falcon-eyed Parrot at 27, a Poutine recipe at 35, Spa Plans at 39, a Pudding Chômeur recipe at 47 and the Rainbow Star at 60 [wiki:seaofstars.fandom.com/Rainbow Conch]; Game Rant gives the same totals for the four plans, the parrot, the pudding recipe and the star [web:gamerant.com/sea-of-stars-all-rainbow-conch-locations] [web:gamerant.com/sea-of-stars-all-building-plans-locations]
 - Bringing all 60 is a step toward the true ending [web:gamerant.com/sea-of-stars-how-get-true-ending]; the wiki says the Rainbow Star, once the first ending is done, lights the left monolith of The Chronophage [wiki:seaofstars.fandom.com/Rainbow Star]
 
-### M083 Mirth (build a town from found plans)
+### M083 Mirth (build a town from traded plans)
 pointers: [wiki:seaofstars.fandom.com/Mirth] [web:gamerant.com/sea-of-stars-all-building-plans-locations] [web:www.thegamer.com/sea-of-stars-relics-best-most-useful]
 row: M083
 - Giving building plans to the town's builder raises an inn, a shop, a fishing hut and a spa in Mirth [wiki:seaofstars.fandom.com/Mirth] [web:gamerant.com/sea-of-stars-all-building-plans-locations]

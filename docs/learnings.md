@@ -611,3 +611,36 @@ them. The text came back only by replaying the edits recorded in old session tra
 
 **Takeaway:** a plan is disposable, a procedure is not. Once a plan contains steps that will be run again,
 move those steps into the repo, and let docs point only at things the repo itself holds.
+
+## A restore has to prove itself before it overwrites what it replaces
+Reading a backup, checking it and saving it are three steps. Saving before the check means the one time the
+backup is bad is also the time the good copy is destroyed.
+
+**Why it came up:** importing a codex backup saved it first and drew the page second. A file with one broken
+entry was reported as unreadable, but by then it had replaced every saved decision, and the page failed on
+each later load because it read the broken copy back.
+
+**Takeaway:** build the new state beside the old one, use it once for real, and only then overwrite. If it
+fails, the old state was never touched.
+
+## Removing a focused text box fires its change event
+A browser treats taking a focused field out of the page as leaving it, so `change` and `blur` run in the
+middle of the code that is redrawing the page.
+
+**Why it came up:** notes were saved on `change`. When another tab's save made the page redraw, the box being
+typed in was removed, its handler ran halfway through the redraw, and a half-typed or outdated note could be
+saved over a newer one.
+
+**Takeaway:** a handler that saves must know whether a person left the field or the code removed it. Compare
+the text with what was drawn, and ignore the event while redrawing.
+
+## A real browser can test a page without a test framework
+CI images already ship Chrome, and Node has a built-in WebSocket. Chrome's DevTools protocol over that socket
+is enough to load a page, click, type and read the result, with nothing to install.
+
+**Why it came up:** the codex has no dependencies on purpose, so its saving and drawing code had never been
+tested. A driver of about 150 lines runs that code in the runner's own Chrome, and 20 of its first 22 tests
+failed on the live page.
+
+**Takeaway:** "no dependencies" does not have to mean "no browser tests". Give every wait a deadline, and
+make sure Chrome ends with the test process: a driver that gives up on a slow start leaves it running.
