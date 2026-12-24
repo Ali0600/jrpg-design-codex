@@ -15,6 +15,7 @@ Codex: `Persona 4` (2008, PlayStation 2) · GameFAQs: `/ps2/945498-shin-megami-t
 | 53550 | Guide and Walkthrough | Zoel | 0.65 | 05/08/2013 | Full Game Guides | 815 | https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/53550 |
 | 60532 | Guide and Walkthrough (grep only, cross-check) | neoXsaga | 2.2 | 06/03/2017 | Full Game Guides | 618 | https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/60532 |
 | 65252 | Walkthrough (grep only, item names) | KADFC | 0.86 | 11/16/2012 | Full Game Guides | 530 | https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/65252 |
+| web | Persona 4 Golden: Fox Quests & Hermit social link guide | RPG Site | — | — | www.rpgsite.net | — | https://www.rpgsite.net/feature/9832-persona-4-golden-fox-quests-hermit-social-link-guide |
 
 Coverage 56627: single page, 26,796 chars, 666 lines, 4 sections — no whole section read; greps:
 reward (25 hits), fox|fish|Daidara (18 hits); four `lines()` reads at the introduction's reward
@@ -103,7 +104,7 @@ pointers: [gf:56627 §Introduction, ssk9716757 v1.01] [gf:55038 §Schedule, peng
 row: M283
 - The Quest FAQ counts 50 requests in all, and every completed request pays out a reward from the person who asked [gf:56627 §Introduction, ssk9716757 v1.01]
 - Granting the wishes on the fox's ema maxes the Hermit Social Link, and the discount on the fox's healing inside the TV grows with that rank [gf:56627 §Introduction, ssk9716757 v1.01]
-- The fox's dungeon SP recovery starts at 60 yen per SP at rank 1 and falls to 15 yen at rank 10 [gf:55038 §Schedule, penguin_knight v1.5]
+- The fox's dungeon SP recovery starts at 60 yen per SP at rank 1 and falls to 15 yen at rank 10 [gf:55038 §Schedule, penguin_knight v1.5] [web:www.rpgsite.net/feature/9832-persona-4-golden-fox-quests-hermit-social-link-guide]
 - The fox's is the one link that ranks through errands rather than meetings: its wishes are folded into the game's 50 quests [gf:55038 §Schedule, penguin_knight v1.5]
 - The same guide lists "discount on service" as one of the kinds of benefit a Social Link can give, with Hermit as its example [gf:55038 §E) Discount on service, penguin_knight v1.5]
 - The fox charges more when it is in a bad mood that day [wiki:megamitensei.fandom.com/Fox]
@@ -228,3 +229,4 @@ row: g097
 - M188 (the weather deadline) and M189 (Shuffle Time) were not re-sourced this pass: the walkthroughs touch both, but not every claim in those rows.
 - 2026-09-15: the Most Recommended walkthrough, 53550, read under the owner's rule; its Coverage line says what was read. Its facts are above, and no row was edited.
 - 2026-09-21: the sources pass. M188 and M189 sourced from the Megami Tensei Wiki and the Zoel and neoXsaga walkthroughs. M188 lost its rain-then-fog pattern and the week's rollback, M189 its All-Out Attack guarantee and the rule about Personas already owned, each resting on one source.
+- 2026-12-24: the one-source pass. RPG Site backs M283's 60 and 15 yen; the fox's bad mood rests on the wiki and leaves the row. The rest of the Persona 4 claims need a second PlayStation 2 guide.

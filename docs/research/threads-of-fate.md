@@ -15,6 +15,7 @@ digest started 2026-09-05
 | 8585 | Secrets Guide | d0wner | 1.1 | 02/11/2001 | Codes and Secrets | 30 | https://gamefaqs.gamespot.com/ps/197110-threads-of-fate/faqs/8585 |
 | 8509 | Guide and Walkthrough | krystalklyr | 1.3 | 06/25/2002 | Full Game Guides | 380 | https://gamefaqs.gamespot.com/ps/197110-threads-of-fate/faqs/8509 |
 | wiki | Threads of Fate · Rue · Arc Edge · Dual Rings · Carona | — | — | — | threadsoffate.fandom.com | — | https://threadsoffate.fandom.com/wiki/Threads_of_Fate |
+| web | Items; Magic; Side Quests | RPGClassics shrine | — | — | tartarus.rpgclassics.com | — | https://tartarus.rpgclassics.com/tof/ |
 
 Triage (2026-09-05, `__gf.triage()` on 10 guides): Power-Up/Item FAQ 10 · Secrets Guide 6 ·
 Rue Walkthrough / Mint Mini-FAQ 4 · the three full walkthroughs (380/132/138KB) kept for
@@ -65,11 +66,11 @@ loop: kill → pocket the coin → choose: spend it, sell it, or wear it → eve
 notes: Three currencies collapsed into one drop with no conversion menu — the player decides at the moment of use, not in a shop. The transferable part for the owner's pillar: the SAME collectible feeds traversal (transformation), survival (continues) and progression (stat shop), so nothing found is ever dead weight. The church selling coins for donations is the pressure valve that keeps the continue economy from starving a struggling player.
 pointers: [gf:38095 §Coins, SIMSteven v1.0] [gf:8585 §Useless/Useful Items, d0wner v1.1] [gf:38095 §Stones, SIMSteven v1.0] [gf:8585 §Rue's Sidequests, d0wner v1.1]
 row: M262
-- Sell values: Bronze Coin 50 G, Silver 500 G, Gold 2,500 G, Platinum 15,000 G; with the Rare Wine discount an upgrade is 5,000 G, so two Gold Coins or one Platinum buy upgrades outright [gf:38095 §Coins, SIMSteven v1.0]
+- Sell values: Bronze Coin 50 G, Silver 500 G, Gold 2,500 G, Platinum 15,000 G; with the Rare Wine discount an upgrade is 5,000 G, so two Gold Coins or one Platinum buy upgrades outright [gf:38095 §Coins, SIMSteven v1.0] [web:tartarus.rpgclassics.com/tof/items.shtml]
 - Continuing with a better coin restarts with more MP; a Platinum Coin used to continue also adds a permanent +1 to base attack and defense [gf:8585 §Useless/Useful Items, d0wner v1.1]; the walkthrough gives the steps: a Bronze Coin restores full HP and a quarter of MP, Silver half, Gold all, Platinum all plus +1 base Strength and Defense [gf:8509 §Game Over, krystalklyr v1.3]
 - Roughly three Platinum Coins exist per playthrough; in the field one gives two stat raises, sold it funds three [gf:38095 §Coins, SIMSteven v1.0]
 - Coins sit at shiny ground spots around Carona that change with story progress, in chests (three Gold Coins in one Tower of Maya room), and as minigame prizes [gf:38095 §Coins, SIMSteven v1.0]
-- Coins can be bought at the church by praying and then donating: 1,000 G → 10 Bronze, 5,000 G → 5 Silver, 10,000 G → 2 Gold, 30,000 G → 1 Platinum [gf:8585 §Useless/Useful Items, d0wner v1.1]
+- Coins can be bought at the church by praying and then donating: 1,000 G → 10 Bronze, 5,000 G → 5 Silver, 10,000 G → 2 Gold, 30,000 G → 1 Platinum [gf:8585 §Useless/Useful Items, d0wner v1.1] [web:tartarus.rpgclassics.com/tof/items.shtml]
 - Rue's transformations are keyed by specific coins; both guides walk the same chains (Mandola → Ootang for a tree climb, Bubba + Stinger for a rock and a crawl-hole) [gf:38095 §Stones, SIMSteven v1.0] [gf:8585 §Rue's Sidequests, d0wner v1.1]
 
 ### Legendary set → an NPC kitchen that turns monster coins into permanent stats
@@ -94,7 +95,7 @@ verbs: Tool-gated, Traded
 pointers: [gf:38095 §Rare Wine, SIMSteven v1.0] [gf:8585 §Useless/Useful Items, d0wner v1.1] [gf:8585 §Magic Colors/Effects, d0wner v1.1]
 row: M264
 - Fire source: Burner (Mint) or a Goudon's flame attack (Rue); the MP is earned by casting early, which also raises max MP [gf:38095 §Rare Wine, SIMSteven v1.0]
-- The three blocks need about 110 MP; 106 is possible with no misses [gf:8585 §Magic Colors/Effects, d0wner v1.1]
+- The three blocks need about 110 MP; 106 is possible with no misses [gf:8585 §Magic Colors/Effects, d0wner v1.1] [web:tartarus.rpgclassics.com/tof/magic.shtml]
 - Hobbs's shop is in the back alley to the right of the pub; the discount applies to everything he sells [gf:8585 §Useless/Useful Items, d0wner v1.1]
 
 ### Mint's spell effects are hidden collectibles — and each one hides differently
@@ -107,7 +108,7 @@ pointers: [gf:8585 §Magic Colors/Effects, d0wner v1.1] [gf:8585 §Rue's Sideque
 row: M265
 - Colours after the two starting ones arrive in story order: Red, Green, Black, Yellow, Gold — none hidden [gf:8585 §Magic Colors/Effects, d0wner v1.1]
 - The walkthrough's own magic primer lists the same seven effects and says effects come from chests and events while colours come from the story [gf:8509 §Magic, krystalklyr v1.3]
-- Effects: Normal and Wide at the start; Super behind the three ice blocks (with the Rare Wine); Power on Skull Beast's body at the bottom of the spiral staircase after returning to the Underground Ruins; Circle in a chest under a cliff rock on the Carona Forest descent, blown up with Graviton, then a jump with almost no margin; Hyper from a rematch with Wygraf on Raging Mountain after the Tower of Maya and before Valen's Fortress; Cosmos from the story [gf:8585 §Magic Colors/Effects, d0wner v1.1]
+- Effects: Normal and Wide at the start; Super behind the three ice blocks (with the Rare Wine); Power on Skull Beast's body at the bottom of the spiral staircase after returning to the Underground Ruins; Circle in a chest under a cliff rock on the Carona Forest descent, blown up with Graviton, then a jump with almost no margin; Hyper from a rematch with Wygraf on Raging Mountain after the Tower of Maya and before Valen's Fortress; Cosmos from the story [gf:8585 §Magic Colors/Effects, d0wner v1.1] [web:tartarus.rpgclassics.com/tof/magic.shtml]
 - Rue's abilities (monster forms) are never hidden; his campaign gets item sidequests instead — the Star Stone behind a rock (Bubba to smash, Stinger to crawl, then kill the Little Bats) and the Moon Stone up the Ootang's tree [gf:8585 §Rue's Sidequests, d0wner v1.1]
 
 ### Bracers and belts (the shop IS the equipment ladder)
@@ -120,8 +121,9 @@ pointers: [gf:38095 §Tonio's Armor, SIMSteven v1.0] [gf:8509 §Item | Cost | De
 row: M295
 - Both heroes have one weapon all game, and each wiki page says its attack power is raised by buying bracers in Carona [wiki:threadsoffate.fandom.com/Arc Edge] [wiki:threadsoffate.fandom.com/Dual Rings]
 - The walkthrough's own table gives the same six tiers as the item FAQ: Bronze +4 1,000 G, Silver +8 3,000 G, Gold +12 3,500 G, Platinum +16 4,500 G, Mythril +20 5,500 G, Brave Bracer / Black Belt +24 6,500 G, bracers for Strength and belts for Defense [gf:8509 §Item | Cost | Description, krystalklyr v1.3] [gf:38095 §Tonio's Armor, SIMSteven v1.0]
-- The bonuses do not add up: buying the +8 bracer after the +4 leaves the bonus at +8 [gf:8509 §Donation | Coins | Description, krystalklyr v1.3]
+- The bonuses do not add up: buying the +8 bracer after the +4 leaves the bonus at +8 [gf:8509 §Donation | Coins | Description, krystalklyr v1.3] [web:tartarus.rpgclassics.com/tof/items.shtml]
 - Once a tier is bought, every inferior model is dropped from the shop's list [wiki:threadsoffate.fandom.com/Carona]
+- The old piece is sold back automatically, at half its price, when the next is bought [web:tartarus.rpgclassics.com/tof/items.shtml]
 - The later tiers turn up as the story moves: the Gold pair back in Carona, the Platinum pair by Raging Mountain, the Mythril pair at Maya's arrival and the Brave Bracer and Black Belt last [gf:8509 §Item | Cost | Description, krystalklyr v1.3] [gf:38095 §Tonio's Armor, SIMSteven v1.0]
 - The same counter buys monster coins, stones and rare finds [gf:8509 §Donation | Coins | Description, krystalklyr v1.3] [wiki:threadsoffate.fandom.com/Carona]
 
@@ -207,6 +209,8 @@ row: g092
 - Carona's tavern sells Milk for 50 G (10% MP), Rootbeer for 120 G (25%) and Tropical Delight for 220 G (50%), the prices the Brooch cuts to 10, 30 and 50 G [gf:8509 §Town of Carona, krystalklyr v1.3] [gf:38095 §Unique Items, SIMSteven v1.0]
 
 ## Unverified or contradicted
+- **What the Rare Wine sells for.** M264's note named 6,000 G, which is Marcum's second offer for the statue or the brooch. The shrine has him offer 2,000 G for the wine and 4,000 G after a refusal; the note no longer names a figure [web:tartarus.rpgclassics.com/tof/sidequests.shtml]
+- **The jump to the Circle effect and the timing of Hyper.** d0wner calls the jump almost without margin; the shrine calls it a bit tricky. Both put the Hyper rematch after the Tower of Maya, and only d0wner gives it an end [gf:8585 §Magic Colors/Effects, d0wner v1.1] [web:tartarus.rpgclassics.com/tof/magic.shtml]
 - Tonio's Armor table lists the Gold, Platinum, Mythril and Brave BRACERS as "Defense +"; the section's own opening and the wiki say bracers raise attack — read as a copy error [gf:38095 §Tonio's Armor, SIMSteven v1.0]
 - The set breaks after "ten meals" in one guide and "about a dozen" in the other [gf:38095 §Legendary Items, SIMSteven v1.0] [gf:8585 §Legendary Stuff, d0wner v1.1]
 - The barman is "Jergen" in one guide and "Jargen"/"Jargon" in the other; the codex uses Jergen [gf:38095 §Legendary Items, SIMSteven v1.0] [gf:8585 §Legendary Stuff, d0wner v1.1]
@@ -247,3 +251,4 @@ The 2026-09-21 expansion pass adds two rows:
 - 2026-09-05: M262–M265 and g090–g092 added; M117 and M118 given `refs` and a sharper note. Threads of Fate goes from 2 mechanics / 0 minigames to 6 / 3.
 - 2026-09-15: the largest plain-text walkthrough, 8509, read under the owner's rule (the listing flags no guide); its Coverage line says what was read. It confirms three facts as a third author, adds how parameters grow without levels, and disagrees on two points recorded above. No row was edited.
 - 2026-09-21: the expansion pass adds M295 (Tonio's bracer and belt ladder) and M296 (the three one-off treasures with two buyers each). The walkthrough was read again for both; it gives the whole equipment ladder as a second author, states that the tiers do not stack, and lists each treasure's two payoffs on one line. Threads of Fate goes from 6 mechanics / 3 minigames to 8 / 3.
+- 2026-12-24: the one-source pass. The RPGClassics shrine backs M262's prices, M264's 110 MP, M265's hiding places and M295's rule that a tier replaces the last. Rod's growth and coins in g090 and the arena cut-offs in g091 still rest on the item FAQ.

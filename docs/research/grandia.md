@@ -18,6 +18,10 @@ deck-swabbing minigame but none for the skill or IP systems, so those rest on Ga
 | 13587 | Skill Guide | Tricrokra | 1.01 | 09/18/2001 | In-Depth Guides | 45 | https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/13587 |
 | 63755 | Guide and Walkthrough | Shotgunnova | — | — | Full Game Guides | 410 | https://gamefaqs.gamespot.com/ps/197483-grandia/faqs/63755 |
 | wiki | Mana Egg; Grandia; Deck Swabbing | — | — | — | grandia.fandom.com | — | https://grandia.fandom.com/wiki/Mana_Egg |
+| web | Grandia, update 7 (battle system) | Let's Play Archive | — | — | lparchive.org | — | https://lparchive.org/Grandia/Update%2007/ |
+| web | Grandia | Hardcore Gaming 101 | — | — | www.hardcoregaming101.net | — | https://www.hardcoregaming101.net/grandia/ |
+| web | Walkthrough | RPGClassics shrine | — | — | shrines.rpgclassics.com | — | http://shrines.rpgclassics.com/psx/grandia/ |
+| web | Grandia (video game) | Wikipedia | — | — | en.wikipedia.org | — | https://en.wikipedia.org/wiki/Grandia_(video_game) |
 
 Coverage 6812: single page, 434,150 chars, 10,098 lines, 304 sections. Read: Weapon and Magic Skills, Issuing Commands and
 the IP Bar block (lines 591–630). Greps: the IP and Com marks (14 hits), camera, rotation and compass (16), rotate (2),
@@ -76,9 +80,11 @@ row: M139
 pointers: [gf:6812 §IP Bar, Dalez v2.25] [gf:6812 §Issuing Commands, Dalez v2.25] [gf:63755 §I. CONTROLS (CNTR), Shotgunnova]
 row: M140
 - The IP bar sits in the lower right and carries an icon for every ally and enemy; icons travel right at a speed set by the unit's action level [gf:6812 §IP Bar, Dalez v2.25]
-- A unit issues its command when its icon reaches the "Com" mark, and the move or spell only fires when the icon reaches the "Act" mark after it [gf:6812 §IP Bar, Dalez v2.25] [gf:6812 §Issuing Commands, Dalez v2.25]
-- Combo is the ordinary attack and strikes twice; Critical charges for a second or two, hits for less, and can cancel an enemy's move [gf:6812 §Issuing Commands, Dalez v2.25]
+- A unit issues its command when its icon reaches the "Com" mark, and the move or spell only fires when the icon reaches the "Act" mark after it [gf:6812 §IP Bar, Dalez v2.25] [gf:6812 §Issuing Commands, Dalez v2.25] [web:lparchive.org/Grandia/Update%2007/]
+- Combo is the ordinary attack and strikes twice; Critical charges for a second or two, hits for less, and can cancel an enemy's move [gf:6812 §Issuing Commands, Dalez v2.25] [web:lparchive.org/Grandia/Update%2007/] [web:www.hardcoregaming101.net/grandia/]
 - Hitting a unit while it is in the middle of attacking does extra Counter damage [gf:6812 §Issuing Commands, Dalez v2.25]
+- The gap between choosing an action and acting is when a unit can be countered or cancelled, and enemies use it on the party too [web:www.hardcoregaming101.net/grandia/] [gf:6812 §Issuing Commands, Dalez v2.25]
+- A Critical also knocks its target back along the bar [web:lparchive.org/Grandia/Update%2007/]
 - Enemies do it back: a powerful hit while your character is charging can stop the move or spell outright [gf:6812 §Issuing Commands, Dalez v2.25]
 - Look reports what a unit is doing, and on a charging enemy it highlights its target on the IP bar [gf:6812 §Issuing Commands, Dalez v2.25]
 - L1 and R1 show current SP in battle, the resource the unlocked moves spend [gf:63755 §I. CONTROLS (CNTR), Shotgunnova] [gf:6812 §Issuing Commands, Dalez v2.25]
@@ -86,10 +92,11 @@ row: M140
 ### M141 The Adventure Ethos: A World Built to Reward Exploration
 pointers: [wiki:grandia.fandom.com/Grandia] [gf:6812 §Exploring, Dalez v2.25] [gf:63755 §19) GOD OF LIGHT MOUNTAIN (WK19), Shotgunnova]
 row: M141
-- The world believes exploring is finished because "The End of the World" was found, an insurmountable stone wall on a newly discovered continent, and the hero's father was an adventurer [wiki:grandia.fandom.com/Grandia]
+- The world believes exploring is finished because "The End of the World" was found, an insurmountable stone wall on a newly discovered continent, and the hero's father was an adventurer [wiki:grandia.fandom.com/Grandia] [web:en.wikipedia.org/wiki/Grandia_(video_game)] [web:www.hardcoregaming101.net/grandia/]
 - L1 and R1 rotate the camera on the field, though some rooms and whole dungeons disable it — the End of the World among them [gf:6812 §Exploring, Dalez v2.25] [gf:63755 §I. CONTROLS (CNTR), Shotgunnova] [gf:63755 §21) END OF THE WORLD (WK21), Shotgunnova]
 - Turning the camera is what reveals some pickups: 10G hidden in the Sult Ruins, the Light God Amulet near a chest on God of Light Mountain [gf:6812 §c. Sult Ruins, Dalez v2.25] [gf:63755 §19) GOD OF LIGHT MOUNTAIN (WK19), Shotgunnova]
 - The compass sits in the upper right at all times: its red bar is north and its arrow points at the destination, spinning faster as you near it [gf:6812 §Exploring, Dalez v2.25]
+- Following the compass is how the shrine's walkthrough steers through dungeons too [web:shrines.rpgclassics.com/psx/grandia/walkthrough.shtml]
 - Select gives a zoomed-out town view with green arrows for people, and Dungeon-Scope icons zoom out inside dungeons [gf:6812 §Exploring, Dalez v2.25] [gf:63755 §01) PORT TOWN OF PARM (WK01), Shotgunnova]
 - Money and items are strewn through the scenery, some of it semi-hidden behind rocks [gf:6812 §a. Valley of the Flying Dragon, Dalez v2.25]
 
@@ -136,3 +143,4 @@ row: g059
 ## Codex delta
 - 2026-09-18: M139–M141 and g059, all four Grandia rows, sourced from the Grandia Wiki and three GameFAQs authors; M139, M140 and M141 corrected.
 - 2026-09-21: the PS1 expansion pass probed this game and added no row. The Mana Egg trade is already in M139, the camera and the End of the World in M141, and Parm's four legendary treasures failed a second source (recorded above). The Grandia Wiki is series-wide: its Arm Wrestling page is Grandia II's minigame, Arrange Dice is Grandia III's, and the Adventurer's Society page carries only story.
+- 2026-12-24: the one-source pass. M140's marks, Combo and Critical, and M141's stone wall have second sources. M140 no longer says a counter does extra damage, and M141 no longer says the compass is always on screen; one walkthrough alone gives each.
