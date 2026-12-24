@@ -17,6 +17,8 @@ pub chapter is the only source read here that describes the three gambling rooms
 | 38538 | Guide and Walkthrough | PhamtonPain | 1.1 | 02/09/2008 | Full Game Guides | 569 | https://gamefaqs.gamespot.com/ps/196598-alundra/faqs/38538 |
 | 3691 | Guide and Walkthrough | HLaPierre | 2 | 12/03/1997 | Full Game Guides | 430 | https://gamefaqs.gamespot.com/ps/196598-alundra/faqs/3691 |
 | wiki | Alundra; Gilded Falcon; Life Vessel; Inoa Village; Riverside Pub | — | — | — | alundra.fandom.com | — | https://alundra.fandom.com/wiki/Alundra |
+| web | Missables, candle stands, the Snow King and Gilded Falcons | Gemelog | — | — | gemelog.jp | — | https://gemelog.jp/en/games/alundra/secrets/ |
+| web | Alundra | Wikipedia | — | — | en.wikipedia.org | — | https://en.wikipedia.org/wiki/Alundra |
 
 Coverage 38538: single page, 574,463 chars, 8,864 lines, 9 sections. Read: the Merrick's Shop entry (lines 8753–8792). Greps:
 Merrick (8 hits), the Gilded Falcon exchange (6), the casino games (10). Its list headings run to 92 characters, past the 40
@@ -55,16 +57,18 @@ row: M151
 - Each dive is its own dungeon belonging to one named villager: Wendell's, Olen's, Bonaire's, Kline's [gf:3691 §OOOOOOOOO OOOOOOOOO O O O O O OOOOOOOOO, HLaPierre v2] [wiki:alundra.fandom.com/Alundra]
 - Clearing the nightmare is what saves the sleeper: Alundra destroys the slime at the core of Wendell's dream and Wendell wakes in good health [wiki:alundra.fandom.com/Alundra]
 - It does not always work. Olen takes a fatal wound inside his own dream, Alundra is pushed out of his mind, and Olen dies in front of the party moments later [gf:3691 §OOOOOOOOO OOOOOOOOO O O O O O OOOOOOOOO, HLaPierre v2] [wiki:alundra.fandom.com/Alundra]
+- The nightmares can kill the people who dream them, and Alundra's part is to rid them of it [web:en.wikipedia.org/wiki/Alundra] [wiki:alundra.fandom.com/Alundra]
 - Villagers keep being murdered in their dreams as the game goes on, and some of them start blaming Alundra for it [wiki:alundra.fandom.com/Alundra]
 
 ### M152 Gilded Falcons & Life Vessels (One Per Dungeon)
 pointers: [wiki:alundra.fandom.com/Gilded Falcon] [wiki:alundra.fandom.com/Life Vessel] [gf:3691 §OOOOOOOOO OOOOOOOOO O O O O O OOOOOOOOO, HLaPierre v2]
 row: M152
 - There are 50 Gilded Falcons, typically one per dungeon, and some are permanently missable because of that [wiki:alundra.fandom.com/Gilded Falcon]
+- Eight dreams close for good after their last event, and any Vessel or Falcon left inside is lost [web:gemelog.jp/en/games/alundra/secrets/] [wiki:alundra.fandom.com/Gilded Falcon]
 - There are 40 Life Vessels, each adding one to maximum HP for a total of 50, again typically one per dungeon and again some missable [wiki:alundra.fandom.com/Life Vessel]
 - Falcons are handed to Captain Merrick for unique items [wiki:alundra.fandom.com/Gilded Falcon] [gf:3691 §OOOOOOOOO OOOOOOOOO O O O O O OOOOOOOOO, HLaPierre v2]
 - The ladder: Life Vessel at 15, Olga's Ring at 20, Life Vessel at 25, Silver Armlet at 30, Life Vessel at 35, Recovery Ring at 40, Life Vessel at 45 [gf:3691 §OOOOOOOOO OOOOOOOOO O O O O O OOOOOOOOO, HLaPierre v2] [wiki:alundra.fandom.com/Life Vessel]
-- All 50 Falcons buy the Spirit Wand, which does no damage but makes magic energy and prevents direct attacks [gf:38538 §The Village of Inoa, PhamtonPain v1.1]
+- All 50 Falcons buy the Spirit Wand, which does no damage but makes magic energy and prevents direct attacks [gf:38538 §The Village of Inoa, PhamtonPain v1.1] [wiki:alundra.fandom.com/Gilded Falcon]
 - Merrick's shop opens after the Ancient Shrine, and the exchange itself only starts once a sailor in the pub mentions he is looking for Falcons [gf:38538 §The Village of Inoa, PhamtonPain v1.1] [gf:3691 §OOOOOOOOO OOOOOOOOO O O O O O OOOOOOOOO, HLaPierre v2]
 - Two Life Vessels are bought rather than found: 500 gilder at the Inoa shop, 400 at Lurvy's smithy after buying the Leather Armour [wiki:alundra.fandom.com/Life Vessel]
 
@@ -121,3 +125,4 @@ row: g065
 ## Codex delta
 - 2026-09-18: M151–M153 and g065, all four Alundra rows, sourced from the Alundra Wiki and two GameFAQs walkthroughs; M151, M153 and g065 corrected, and M153 loses a verb tag.
 - 2026-09-21: the PS1 expansion pass probed this game and added no row. The Alundra Wiki's 183 pages hold nothing mechanical beyond what M151–M153 and g065 cover — its Elemental Rings page is a stub, and the rest are characters, places and equipment lists.
+- 2026-12-24: the one-source pass. Gemelog's guide backs what M152 and M153 say can be missed, and the wiki's own ladder the Spirit Wand. M151 says the nightmares can kill rather than calling a cure the only way.

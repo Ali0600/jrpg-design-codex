@@ -125,7 +125,7 @@ line per chain.
 
 ### M160 — Pictos & Lumina (mastery makes it party-wide)
 - Collection that converts into power · how · `the Lumina then becomes usable by ANY party member, without the physical Picto`
-- Mastery earned by use · how · `Equip one and win FOUR different battles with it and that character masters it`
+- Mastery earned by use · how · `Equip one and win FOUR battles with it and that character masters it`
 - Abilities that outlive the class · loop · `the effect unlocks permanently for the WHOLE party`
 
 ### M161 — Reactive timing defense (parry / dodge / jump / gradient counter)

@@ -15,6 +15,7 @@ Codex: `Xenogears` (1998, PlayStation) · GameFAQs: `/ps/199365-xenogears` confi
 | 58934 | Battle Mechanics FAQ | ForteGSOmega | 0.8 | 02/02/2010 | In-Depth Guides | 78 | https://gamefaqs.gamespot.com/ps/199365-xenogears/faqs/58934 |
 | 50268 | Guide and Walkthrough | Shotgunnova | — | — | Full Game Guides | 614 | https://gamefaqs.gamespot.com/ps/199365-xenogears/faqs/50268 |
 | 4408 | Battling FAQ (versus mode) | Dan_GC | 1.2 | 04/16/1999 | In-Depth Guides | 53 | https://gamefaqs.gamespot.com/ps/199365-xenogears/faqs/4408 |
+| web | Xenogears- Gear Stats | RPGDL forums | — | — | www.rpgdl.com | — | https://www.rpgdl.com/forums/index.php?topic=5251.0 |
 
 Coverage 4414: single page, 14,553 chars, 40 sections — 3 read at 100% (Introduction, the
 Character DeathBlows rules block, Fei's list); greps: learn, combo, Gear/fuel, Ether, Gear
@@ -143,8 +144,9 @@ row: M277
 - The Ether amp multiplies the character's own Ether stat by EtherAmp/4 [gf:58934 §Gear Parameters, ForteGSOmega v0.8]
 - Weight changes nothing directly, but a heavier Gear carries heavier accessories without losing Agility [gf:58934 §Gear Parameters, ForteGSOmega v0.8]
 - The walkthrough lists the upgrade slots by name per character — Fei starts with a G4-1200 Engine, WELT-01800 Frame and MS 3 Armor; Elly with V15-2000, VIER-01500, MS 15 — confirming parts, not levels [gf:50268 §TH' BASICS, Shotgunnova]
-- Booster induces SpeedUp but drains 2% of maximum Fuel every round it stays on, including the round it was switched on [gf:58934 §Gear Commands, ForteGSOmega v0.8]
+- Booster induces SpeedUp but drains 2% of maximum Fuel every round it stays on, including the round it was switched on [gf:58934 §Gear Commands, ForteGSOmega v0.8] [web:www.rpgdl.com/forums/index.php?topic=5251.0]
 - Charge restores Fuel by Attack Level and simultaneously guards, halving physical damage with 95% probability [gf:58934 §Gear Commands, ForteGSOmega v0.8]
+- Charge takes the place of Defend and works exactly like it while refuelling [web:www.rpgdl.com/forums/index.php?topic=5251.0] [gf:58934 §Gear Commands, ForteGSOmega v0.8]
 - The Charger accessories multiply that refill enormously — at Attack Level 0 it is 30 without one, 50 with an A Charger, 100 with S, 200 with X and 500 with Z; each Attack Level adds a further 20 [gf:58934 §Gear Commands, ForteGSOmega v0.8]
 - The Gear screen shows FL as current and maximum fuel capacity, and the status ailments mirror the on-foot ones — Poison on foot is Fuel Leak in a Gear [gf:50268 §TH' BASICS, Shotgunnova]
 - DeathBlower accessories grant an extra Gear Deathblow at Attack Level 1 that costs less fuel than normal [gf:50268 §FAQ, Shotgunnova]
@@ -241,3 +243,4 @@ Nothing further read this pass; the walkthrough's shop appendix was not opened.
 - 2026-09-15: the Most Recommended walkthrough, 50268, read under the owner's rule; its Coverage line says what was read. It adds the Combo command's AP cap, how Gear Attack Levels open Deathblows, the mode's special cases and a badge trade. No row was edited.
 - 2026-09-17: the sources pass. M104–M105 sourced from Ranma's and fidormula's Deathblow guides, ForteGSOmega's Battle Mechanics FAQ and Shotgunnova's walkthrough, all already in this digest.
 - 2026-09-21: the PS1 expansion pass added no row. Its one un-rowed lead, three badges traded to the old Chu-Chu for a Charger A and a Power Ring S, rests on Shotgunnova alone, and the Xeno wikis were already recorded as lore-only, so no second source was open to it.
+- 2026-12-24: the one-source pass. A stat topic on the RPGDL forums gives the same 2% a turn for Booster and the same guard for Charge, which backs M277. M276, M278 and g096 still rest on one guide each.
