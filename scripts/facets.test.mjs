@@ -441,3 +441,35 @@ test("a group at or under the cap, or empty, comes back whole", () => {
 test("the Browse cap is a whole number of at least ten", () => {
   assert.ok(Number.isInteger(BROWSE_CAP) && BROWSE_CAP >= 10, `BROWSE_CAP is ${BROWSE_CAP}`);
 });
+
+// ---------------------------------------------------------------- the words in a search box
+
+const { searchTerms, textMatches, byYearNewest } =
+  new Function(extractData(extractScript(HTML)) + "; return {searchTerms, textMatches, byYearNewest};")();
+const finds = (q, text) => textMatches(text, searchTerms(q));
+
+test("every word has to be there, in any order; quotes keep a phrase together", () => {
+  const row = "Upgrade the shop, and it sells a better WEAPON";
+  assert.equal(finds("weapon upgrade", row), true);
+  assert.equal(finds("upgrade weapon", row), true);
+  assert.equal(finds("weapon armour", row), false);
+  assert.equal(finds('"better weapon"', row), true);
+  assert.equal(finds('"weapon upgrade"', row), false);
+  assert.equal(finds('shop "better weapon"', row), true);
+  for (const nothing of ["", "   ", '"', '""', null, undefined]) assert.equal(finds(nothing, row), true, String(nothing));
+});
+
+test("a phone's curly quotes and a missing accent find the same rows as the plain spelling", () => {
+  assert.equal(finds("dragon\u2019s", "the Dragon's Neck"), true);
+  assert.equal(finds("dragon's", "the Dragon\u2019s Neck"), true);
+  assert.equal(finds("\u201cneck coliseum\u201d", "Dragon's Neck Coliseum"), true);
+  assert.equal(finds("pokemon", "Pok\u00e9mon"), true);
+  assert.equal(finds("pok\u00e9mon", "Pokemon"), true);
+  assert.deepEqual(parseGameQuery("theme:\u201ctime travel\u201d x"), parseGameQuery('theme:"time travel" x'));
+});
+
+test("a game with no known year sorts last and never upsets the others", () => {
+  const years = ["2010", "—", "2020", "c. 1998", "", null, 1997].map(year => ({ year }));
+  assert.deepEqual([...years].sort(byYearNewest).map(g => g.year).slice(0, 3), ["2020", "2010", 1997]);
+  assert.deepEqual([...years].reverse().sort(byYearNewest).map(g => g.year).slice(0, 3), ["2020", "2010", 1997]);
+});

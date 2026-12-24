@@ -65,6 +65,7 @@ test("the filter hides what the codex has unless asked, keeps a queued game visi
   assert.deepEqual(catalogueFilter(m, { genre: "action role-playing game" }), [], "Gone Fishing is in the codex");
   assert.deepEqual(catalogueFilter(m, { genre: "action role-playing game", showAll: true }).map(r => r.wd), ["Q8"]);
   assert.deepEqual(catalogueFilter(m, { q: "port" }).map(r => r.wd), ["Q9"], "a developer's name");
+  assert.deepEqual(catalogueFilter(m, { q: m.find(r => r.wd === "Q9").t.split(" ").reverse().join(" ") + " port" }).map(r => r.wd), ["Q9"], "words in any order, across title and studio");
   assert.deepEqual(catalogueFilter(m, { q: "HARBOR" }).map(r => r.wd), ["Q7", "Q9"], "a publisher's name, case aside");
   assert.deepEqual(catalogueFilter(m, { q: "lantern vale", showAll: true }).map(r => r.wd), ["Q4242", "Q7"], "spaces and case fold away");
   assert.deepEqual(catalogueFilter(m, { q: "nowhere" }), []);

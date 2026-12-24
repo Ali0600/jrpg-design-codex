@@ -272,4 +272,54 @@ describe("the codex in Chrome", { skip, concurrency: 4 }, () => {
     assert.match((await stored(a)).myGame.notes.combat, /A's words/);
     assert.match(await a.eval(`document.querySelector('${box}').value`), /A's words/);
   });
+
+  test("a search finds rows holding all its words, on every tab that has a search", async t => {
+    const { page } = await open(t, { saved: { overrides: { M001: { want: "Yes" } } } });
+    const n = (box, q, count) => page.eval(`(()=>{ const i = document.querySelector("${box}"); i.value = ${JSON.stringify(q)}; i.dispatchEvent(new Event("input")); return document.querySelectorAll("${count}").length; })()`);
+    for (const [box, count, two] of [["#q", "#cards .card", "weapon upgrade"], ["#mgq", "#mgCards .card", "card prize"], ["#gq", "#gameCards .card", "square tactics"]]) {
+      const forwards = await n(box, two, count), backwards = await n(box, two.split(" ").reverse().join(" "), count);
+      assert.ok(forwards > 0, box + " " + two);
+      assert.equal(backwards, forwards, box);
+    }
+    assert.equal(await n("#q", "M175", "#cards .card"), 1, "a row's id finds it");
+    const words = await page.eval(`BASE_MECHS[0].name.split(/[^A-Za-z]+/).filter(w=>w.length>3).reverse().slice(0,2).join(" ")`);
+    assert.equal(await n("#myq", words, "#myBoard .mine-row h4"), 1, "My Game: " + words);
+  });
+
+  test("every control has a name a screen reader can say", async t => {
+    const { page } = await open(t, { saved: { overrides: { M001: { want: "Yes" } } } });
+    await page.eval(`(document.querySelectorAll(".form").forEach(f=>f.classList.add("show")), document.querySelectorAll("details").forEach(d=>d.open=true), openSet.add("M001"), openGames.add(BASE_MECHS[0].game), renderCards())`);
+    const unnamed = [];
+    for (const name of ["games", "mechanics", "minigames", "mygame", "gallery", "pillars", "guide"]) {
+      await page.eval(`document.querySelector('.tab[data-view="${name}"]').click()`);
+      unnamed.push(...await page.eval(`[...document.querySelectorAll("#view-${name} button, #view-${name} a[href], #view-${name} input, #view-${name} select, #view-${name} textarea")]
+        .filter(e=> e.getClientRects().length && !(e.getAttribute("aria-label") || e.textContent.trim() && !/^(SELECT|TEXTAREA)$/.test(e.tagName) || [...(e.labels||[])].some(l=>l.textContent.trim()) || e.getAttribute("aria-hidden")))
+        .map(e=> "${name}: " + e.tagName + "#" + e.id + "." + e.className)`));
+    }
+    assert.deepEqual([...new Set(unnamed)], []);
+  });
+
+  test("arrow keys move between tabs, and only the open one is in the tab order", async t => {
+    const { page } = await open(t);
+    await tab(page, "games");
+    await page.press("ArrowRight", "ArrowRight", 39);
+    assert.deepEqual(await page.eval(`[document.activeElement.dataset.view, document.querySelector(".view.active").id, document.querySelectorAll('.tab[tabindex="0"]').length]`), ["mechanics", "view-mechanics", 1]);
+    await page.press("Home", "Home", 36); await page.press("ArrowLeft", "ArrowLeft", 37);
+    assert.equal(await page.eval(`document.querySelector(".view.active").id`), "view-guide");
+  });
+
+  test("a screenshot opens from the keyboard, holds the focus while open and gives it back", async t => {
+    const { page } = await open(t);
+    await page.eval(`document.querySelector("#gameCards [data-shot]").focus()`);
+    await page.press("Enter", "Enter", 13);
+    assert.equal(await page.eval(`document.querySelector("#lightbox").classList.contains("open") && document.querySelector("#lightbox").contains(document.activeElement)`), true);
+    for (let i = 0; i < 4; i++) { await page.press("Tab", "Tab", 9); assert.equal(await page.eval(`document.querySelector("#lightbox").contains(document.activeElement)`), true, `after ${i + 1} tabs`); }
+    await page.press("Escape", "Escape", 27);
+    assert.equal(await page.eval(`document.activeElement === document.querySelector("#gameCards [data-shot]")`), true);
+  });
+
+  test("the page asks for nothing it does not have", async t => {
+    const { page } = await open(t);
+    assert.equal(await page.eval(`!!document.querySelector('link[rel="icon"][href^="data:"]') && !!document.querySelector('meta[name="description"]').content`), true);
+  });
 });
