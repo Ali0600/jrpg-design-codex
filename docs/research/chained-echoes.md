@@ -43,7 +43,7 @@ Most Recommended), and it is read.
 
 The seven existing rows, sourced on 2026-09-16. No new rows: M072–M078 are edited in place.
 
-### M072 Reward Board (achievements that pay gear)
+### M072 Reward Board (achievements that pay)
 pointers: [gf:80256 §SYSTEM EXPLANATION: REWARD BOARD, Bkstunt_31 v1.20] [web:steamcommunity.com/sharedfiles/filedetails/?id=2899301183] [web:gamerant.com/beginner-tips-chained-echoes] [wiki:chainedechoes.fandom.com/Rusty Weapons]
 row: M072
 - Each field on the Reward Board is a task whose reward is claimed once it is done, and entering certain areas unlocks new parts of the board [gf:80256 §SYSTEM EXPLANATION: REWARD BOARD, Bkstunt_31 v1.20] [web:steamcommunity.com/sharedfiles/filedetails/?id=2899301183]

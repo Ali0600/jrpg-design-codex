@@ -68,7 +68,7 @@ row: M119
 - He holds one assimilated ability at a time; taking another replaces it [gf:3718 §5.III)FUSION ABILITY, YSF v13.0] [gf:6392 §ASSIMILATION, Nemesis]
 - Abilities range from attacks to movement, such as a pogo-stick hop over hazards, and hidden paths need them [wiki:bravefencermusashi.fandom.com/Fusion] [gf:3718 §5.III)FUSION ABILITY, YSF v13.0]
 
-### M120 Bincho rescue (town rebuilt person by person)
+### M120 Bincho rescue (a castle refilled person by person)
 pointers: [gf:3718 §Steward Ribson and the Palace members, YSF v13.0] [gf:3718 §5 Remaining Palace members, YSF v13.0] [gf:6392 §11. Bincho Field Locations, Nemesis] [wiki:squareenix.fandom.com/Brave Fencer Musashi]
 row: M120
 - 35 palace members are trapped in Bincho Fields around the kingdom, and freeing them is needed to advance [gf:3718 §Steward Ribson and the Palace members, YSF v13.0] [gf:6392 §11. Bincho Field Locations, Nemesis] [wiki:squareenix.fandom.com/Brave Fencer Musashi]

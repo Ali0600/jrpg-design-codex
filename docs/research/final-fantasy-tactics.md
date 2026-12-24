@@ -235,6 +235,7 @@ row: g067
 
 ## Unverified or contradicted
 
+- **The job tree's levels.** M154 gave the level each job needs (Knight at Squire 2, Samurai at Knight 4, Monk 5 and Dragoon 2). They come from one wiki page, which also says the North American PlayStation release asked for a level less almost everywhere, so they were wrong for the release the row describes. Cut 2026-12-24 [wiki:finalfantasy.fandom.com/Final Fantasy Tactics jobs]
 - **Who waits on floor ten.** JArtanto, writing about the PlayStation game, names the boss Elidibs and the prize the Serpentarius zodiac stone. The wiki, whose article now covers the remasters, calls the boss Serpentarius. The row names the stone, which both agree on, and not the boss [gf:3880 §Deep Dungeon, JArtanto v1.1] [wiki:finalfantasy.fandom.com/Midlight's Deep (Tactics)]
 - **The Behemoth King's Artemis Bow.** g066 said poaching a Behemoth King gives the Artemis Bow as its rare item. Both poaching tables read King Behemoth, with the Ultimus Bow as the COMMON result and Cherche as the rare one [gf:3884 §(preamble), MHobbs v1.3] [gf:3880 §b. The World of Poaching, JArtanto v1.1]
 - **The Wild Boar's Ribbon as a rare.** The Ribbon is the common result and the FS Bag the rare one, and the monster cannot be met in the wild at all — it has to be bred from a Uribo or a Porky [gf:3884 §(preamble), MHobbs v1.3] [gf:3880 §b. The World of Poaching, JArtanto v1.1]

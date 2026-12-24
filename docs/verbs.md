@@ -64,7 +64,7 @@ category and for every row the digest tagged.
 ### M028 — Paintings → vista treasure
 - Vista sketch · how · `it depicts a real location somewhere in the world. Travel there, identify the painted vantage point`
 
-### M029 — Unmarked world density (every landmark pays off)
+### M029 — Unmarked world density (every dungeon has its boss)
 - none · the brief names this the root of Visible but unreachable, but the row describes what dungeons hold, never that reaching one is the puzzle
 
 ### M030 — Golden Seeds & Sacred Tears
@@ -132,7 +132,7 @@ category and for every row the digest tagged.
 ### M071 — Ability-driven traversal (Ascend/Recall/Ultrahand)
 - none · abilities granted early make terrain permeable; the row argues against gating, and nothing is hidden
 
-### M072 — Reward Board (achievements that pay gear)
+### M072 — Reward Board (achievements that pay)
 - none · an achievements board that pays for discoveries rather than hiding any
 
 ### M076 — Sky Armor (mechs as traversal + second combat layer)
@@ -144,8 +144,8 @@ category and for every row the digest tagged.
 ### M082 — Rainbow Conches → tiered trade-in
 - Traded · how · `handing them to a collector NPC pays out escalating reward tiers`
 
-### M083 — Mirth (build a town from found plans)
-- none · found plans and recruits build a home base; no one is helped and nothing outside the base changes
+### M083 — Mirth (build a town from traded plans)
+- none · traded plans and recruits build a home base; no one is helped and nothing outside the base changes
 
 ### M084 — Falcon-Eyed Parrot (earned completion tracker)
 - Mastery reveal · how · `A relic earned via conch trade-ins puts a treasure-hunting parrot on the Vespertine, which hints at collectibles left to find`
@@ -158,7 +158,7 @@ category and for every row the digest tagged.
 - Tool-gated · how · `each form unlocking new terrain, more chocographs, and eventually the hidden Chocobo's Paradise`
 
 ### M091 — Stellazzio coins (riddle-clued treasure)
-- Inscription deduction · loop · `Read a verse → interpret it against places you know → find the coin`
+- Inscription deduction · loop · `read the lines on their backs in order → work out where the hidden thirteenth coin is`
 - Traded · how · `Turning coins in to Queen Stella pays escalating rewards`
 
 ### M092 — Triple Triad + regional rules + Card Mod
@@ -176,7 +176,7 @@ category and for every row the digest tagged.
 ### M109 — Land Make (you place the world yourself)
 - none · the player builds the map by placing found artifacts, a shape none of the 15 verbs names
 
-### M120 — Bincho rescue (town rebuilt person by person)
+### M120 — Bincho rescue (a castle refilled person by person)
 - Consequence · how · `Each one freed returns to the castle to help`
 
 ### M122 — Shard hunting (exploration assembles the world)
@@ -227,7 +227,7 @@ category and for every row the digest tagged.
 
 ### M166 — Georama (town-building)
 - Consequence · how · `satisfy each one's condition for moving in (one wants a tree beside his house, the baker a cart outside hers)`
-- A second layer · how · `because the town is rebuilt in the past, the rebuild restores its ruined FUTURE`
+- A second layer · how · `because the town is rebuilt in the present, the rebuild restores its ruined FUTURE`
 
 ### M168 — Invention (photograph -> Ideas -> build)
 - none · photographing the world banks ideas for crafting; Vista sketch runs the other way, from a picture to the place

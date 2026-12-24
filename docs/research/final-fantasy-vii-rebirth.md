@@ -93,7 +93,7 @@ row: M004
 - A core has to be made available by party level before SP can be spent on it [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/Skill-Trees]
 - Folios are unlocked at Maghnata Books shops and vending machines [wiki:finalfantasy.fandom.com/Folio]
 
-### M005 SP as a triple-duty resource
+### M005 SP as a double-duty resource
 pointers: [gf:81141 §Weapon Level, Uta v0.8.6] [wiki:finalfantasy.fandom.com/Folio] [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/Skill-Trees]
 row: M005
 - SP arrives 5 at a time on a level-up and +10 per manuscript [gf:81141 §Weapon Level, Uta v0.8.6] [wiki:finalfantasy.fandom.com/Folio]
