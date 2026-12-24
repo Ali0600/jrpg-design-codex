@@ -1,6 +1,6 @@
 # Claims that rest on one recorded source
 
-A full audit on 2026-12-24 compared every row with its game's digest. These 157 statements in 35 games are in a live
+A full audit on 2026-12-24 compared every row with its game's digest. These 145 statements in 33 games are in a live
 row while the digest records a single source for them. The rule is two (`docs/research/README.md`), so each one needs settling.
 None is known to be wrong. A second source may already say it without the digest having recorded that, so read it before cutting.
 
@@ -66,12 +66,6 @@ Digest: [`elden-ring`](research/elden-ring.md)
 - M031 · how · “The online message system lets players hint locations to each other.” — only [wiki:eldenring.fandom.com/Messages]
 - M031 · how · “sometimes one behind another: a hit or a roll dispels most, and one takes about 50 hits” — only [web:game8.co/games/Elden-Ring/archives/369065]
 
-## Final Fantasy IX
-
-Digest: [`final-fantasy-ix`](research/final-fantasy-ix.md)
-
-- M086 · how · “AP already earned is kept if the piece comes off” — only [gf:29957 §2.3 - Ability System, Andrew_Testa v96]
-
 ## Final Fantasy Tactics
 
 Digest: [`final-fantasy-tactics`](research/final-fantasy-tactics.md)
@@ -118,18 +112,6 @@ Digest: [`final-fantasy-vii-rebirth`](research/final-fantasy-vii-rebirth.md)
 Digest: [`final-fantasy-viii`](research/final-fantasy-viii.md)
 
 - g024 · p · “playable against nearly every NPC alive” — see line 259 of the digest
-
-## Final Fantasy X
-
-Digest: [`final-fantasy-x`](research/final-fantasy-x.md)
-
-- M037 · how · “or up to four already-activated nodes back” — only [gf:18197 §07.) WHAT'S SPHERE GRID? ---> A836, Split_Infinity v1.8]
-- M038 · how · “it has three empty ability slots and No AP in the first” — only [wiki:finalfantasy.fandom.com/Celestial Weapons]
-- M039 · how · “pays 99 Underdog's Secrets” — only [wiki:finalfantasy.fandom.com/Al Bhed Primer]
-- M040 · loop · “Recruit talent while exploring” — see line 331 of the digest
-- M041 · how · “across 13 areas” — only [wiki:finalfantasy.fandom.com/Monster Arena]
-- M043 · how · “Healer after 80 heals for Tidus, 60 for Yuna and 100 for Wakka” — only [gf:18197 §17.) ABOUT OVERDRIVE MODES, Split_Infinity v1.8]
-- g037 · p · “with recruiting” — see line 331 of the digest
 
 ## Golden Sun
 
@@ -218,11 +200,7 @@ Digest: [`persona-4`](research/persona-4.md)
 
 Digest: [`persona-5-royal`](research/persona-5-royal.md)
 
-- M044 · how · “Each of 23 confidants is a ranked relationship tied to an arcana. Rank-ups grant concrete abilities — the gun dealer Iwai's weapon customisation and discount, the doctor Takemi's discount” — only [gf:78335 §12. Hanged Man - Munehisa Iwai, Road_to_Dawn v0.95] [gf:78335 §13. Death - Tae Takemi, Road_to_Dawn v0.95]
-- M044 · how · “some unlock new personas for fusion, such as Vishnu from the Fool” — only [gf:78335 §0. Fool - Igor, Road_to_Dawn v0.95] [gf:78335 §1. Magician - Morgana, Road_to_Dawn v0.95]
-- M046 · how · “Makoto's first confidant rank needs Knowledge 3, her sixth Charm 5” — only [gf:78335 §2. Priestess - Makoto Niijima, Road_to_Dawn v0.95] [gf:78335 §3. Empress - Haru Okumura, Road_to_Dawn v0.95]
-- M047 · how · “filling it cuts that fee, down to half price at 100%” — only [gf:78384 §Persona Compendium PCRS, Paltheos v1.0]
-- M049 · how · “each stamp step adds 10% battle EXP or money, up to +100%” — only [gf:78212 §Stamp Trading, marendarade v1.1.3]
+- M047 · how · “filling it cuts that fee, down to half price at 100%” — only [gf:78384 §Persona Compendium PCRS, Paltheos v1.0] — **open:** the wiki's Compendium and Royal persona pages, read 2026-12-24, do not mention a discount; a second GameFAQs author is the likeliest source, and GameFAQs showed a verification page that day.
 
 ## Radiata Stories
 
