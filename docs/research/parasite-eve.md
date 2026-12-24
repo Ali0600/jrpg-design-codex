@@ -13,6 +13,9 @@ Codex: `Parasite Eve` (1998, PlayStation) · GameFAQs: `/ps/198265-parasite-eve`
 | 50263 | Game Mechanic Guide | PrinceThrakhath | 1.1 | 09/28/2007 | In-Depth Guides | 56 | https://gamefaqs.gamespot.com/ps/198265-parasite-eve/faqs/50263 |
 | 4082 | EX Mode Guide | KWee | 1.6 | 10/06/1999 | In-Depth Guides | 62 | https://gamefaqs.gamespot.com/ps/198265-parasite-eve/faqs/4082 |
 | 13947 | Guide and Walkthrough | mysticcat | 1.0 | 07/06/2004 | Full Game Guides | 240 | https://gamefaqs.gamespot.com/ps/198265-parasite-eve/faqs/13947 |
+| wiki | Chrysler Building | — | — | — | parasiteeve.fandom.com | — | https://parasiteeve.fandom.com/wiki/Chrysler_Building |
+| web | Items; EX Game | RPGClassics shrine | — | — | shrines.rpgclassics.com | — | http://shrines.rpgclassics.com/psx/pe/ |
+| web | Parasite Eve Part 4: Postgame Goodies | spoonshiro | — | — | www.spoonshiro.com | — | https://www.spoonshiro.com/2018/04/parasite-eve-part-4-postgame-goodies_33.html |
 
 Coverage 50263: single page, 56,172 chars, 48 sections — 3 read (What is a toolkit or super
 toolkit 100%, the reward table 54%, How are my bonus points determined 100%, plus the
@@ -103,6 +106,8 @@ pointers: [gf:50263 §What is a toolkit or super toolkit, PrinceThrakhath v1.1] 
 row: M280
 - A toolkit or super toolkit sets the count of tools or super tools to 999 while held, effectively infinite, and ordinary tools in the inventory are not consumed while a kit is equipped [gf:50263 §What is a toolkit or super toolkit, PrinceThrakhath v1.1]
 - Super tools are otherwise severely limited: seven are theoretically obtainable in round 1, but two to four is the realistic count [gf:50263 §Where do I get super tools, PrinceThrakhath v1.1]
+- Two lie in the main game, one in the Chinatown sewers or subway and one in the Museum [web:shrines.rpgclassics.com/psx/pe/items.shtml] [web:www.spoonshiro.com/2018/04/parasite-eve-part-4-postgame-goodies_33.html]
+- The RPGClassics item list adds six in the Chrysler Building and a steal from the last boss [web:shrines.rpgclassics.com/psx/pe/items.shtml]
 - The kits come only from the EX round, by looting rare trading cards from the Chrysler Building's storage rooms and using them on weapons and armour at Wayne's [gf:50263 §What is a toolkit or super toolkit, PrinceThrakhath v1.1]
 - A rare card adds two slots to one item, or one slot each to two items, and what the reward counts is how many times cards have been USED, not how many were found or held [gf:50263 §What is a toolkit or super toolkit, PrinceThrakhath v1.1]
 - Wayne's collection can only be viewed from day 4, after the police department is cleared and Ben is saved [gf:50263 §What is a toolkit or super toolkit, PrinceThrakhath v1.1]
@@ -131,6 +136,7 @@ than padded.
 
 ### Upgrades
 - The building is 77 floors: seven sections of ten plus a final section of seven, with a boss on every tenth floor and on floor 77 [gf:50263 §Chrysler Building mechanics, PrinceThrakhath v1.1] [gf:4082 §Chrysler Building, KWee v1.6]
+- Its floors are random except the first, every tenth and the last eight [wiki:parasiteeve.fandom.com/Chrysler Building] [web:www.spoonshiro.com/2018/04/parasite-eve-part-4-postgame-goodies_33.html]
 - Every floor in sections 1–7 contains an armory; each section has its own enemies and its own music, and section 8 is empty of enemies except the final boss [gf:50263 §Chrysler Building mechanics, PrinceThrakhath v1.1]
 - **The building alone does not reset between rounds**: bosses beaten in an earlier round stay beaten, and the enemies and armory items on those floors are gone [gf:50263 §Chrysler Building mechanics, PrinceThrakhath v1.1]
 - Rare trading cards are found through the tower, two per ten-floor stretch in the early sections — P38 on floors 1–10, Kasul and Bhawk on 11–20, Ppks and M1 on 21–30 [gf:4082 §Chrysler Building, KWee v1.6]
@@ -140,6 +146,8 @@ than padded.
 - Parasite Energy charges by fighting; the guide says no magic or item is needed to fill it [gf:13947 §Battle System, mysticcat v1.0]
 
 ## Unverified or contradicted
+- **How many Super Tools a round gives.** PrinceThrakhath counts two to four in practice; RPGClassics lists two in the main game and six more in the Chrysler Building. M115 and M280 now give only the main game's two, which RPGClassics and spoonshiro both place [gf:50263 §Where do I get super tools, PrinceThrakhath v1.1] [web:shrines.rpgclassics.com/psx/pe/items.shtml] [web:www.spoonshiro.com/2018/04/parasite-eve-part-4-postgame-goodies_33.html]
+- **What the Chrysler Building keeps.** The 107 layouts, the armouries that roll once a round and the bosses that stay dead come from PrinceThrakhath alone; M116's note no longer leans on them [gf:50263 §Chrysler Building mechanics, PrinceThrakhath v1.1]
 - **The two guides disagree on the toolkit threshold, and one explains the other's error.** PrinceThrakhath states 14 card USES and a minimum of 7 cards for the super toolkit, and says commercial guides wrongly print 14 and 10 because they confuse the number of cards with the number of times cards can be used — a card used on two separate items counts twice. KWee's guide gives the figures PrinceThrakhath calls wrong: "the whole 14 rare TCs" for the super tool kit and "only 12 or so" for the tool kit. The codex follows the use-count reading and records both [gf:50263 §What is a toolkit or super toolkit, PrinceThrakhath v1.1] [gf:4082 §Secrets, KWee v1.6]
 - The junk total (300) and the Ultimate Weapon reward came from one guide on 2026-09-06; the walkthrough read on 2026-09-15 confirms the 300 and the weapon, calling it a special weapon whose type the player picks [gf:4082 §Secrets, KWee v1.6] [gf:13947 §300 Junks, mysticcat v1.0]
 - The BP formula, the EX-day schedule and every Chrysler Building randomisation rule come from a single guide; the second source confirms the building's shape and the completion bonus but not the arithmetic [gf:50263 §How are my bonus points determined, PrinceThrakhath v1.1]
@@ -157,3 +165,4 @@ than padded.
 - (ids after the splice)
 - 2026-09-15: the Most Recommended walkthrough, 13947, read under the owner's rule; its Coverage line says what was read. It gives the junk secret a second author and adds the Tune-Up rules, survival armour's slots and the EX Game's shape. No row was edited.
 - 2026-09-21: the PS1 expansion pass probed this game and added no row. The digest's un-rowed facts are already inside the four rows — the Chrysler Building's re-rolling layouts and once-rolled armories are in M116's notes, the Tool and slot rules in M115, the rare-card counter in M280 — and the survival-armour trade and Parasite Energy charging by fighting each rest on the walkthrough alone. The Parasite Eve Wiki was read for the first time: its shooting gallery, M.I.S.T. Headquarters and Parasite Energy pages describe Parasite Eve II, not this game, so it offers no second source here.
+- 2026-12-24: the one-source pass. The Parasite Eve Wiki and spoonshiro back the 77 random floors. M279's Bonus Point arithmetic still rests on one guide.

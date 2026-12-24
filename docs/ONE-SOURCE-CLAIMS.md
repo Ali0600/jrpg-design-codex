@@ -1,6 +1,6 @@
 # Claims that rest on one recorded source
 
-A full audit on 2026-12-24 compared every row with its game's digest. These 77 statements in 26 games are in a live
+A full audit on 2026-12-24 compared every row with its game's digest. These 66 statements in 26 games are in a live
 row while the digest records a single source for them. The rule is two (`docs/research/README.md`), so each one needs settling.
 None is known to be wrong. A second source may already say it without the digest having recorded that, so read it before cutting.
 
@@ -23,11 +23,7 @@ Digest: [`alundra`](research/alundra.md)
 
 Digest: [`breath-of-fire-iv`](research/breath-of-fire-iv.md)
 
-- M142 · how · “two of them at unmarked '?' spots” — only [gf:9833 §9. Masters, Billy_Lee v4.30]
-- M143 · how · “(Wyvern→Weyr, Behemoth→Mammoth, Myrmidon→Knight, Mutant→Punk)” — only [gf:9833 §12-D: Evolving Dragons, Billy_Lee v4.30]
-- M144 · how · “blue is learnable, red is not, black is already known” — only [gf:9833 §3. Basics, Billy_Lee v4.30]
-- g060 · rt · “Holy Mantle for 3 RainbowTrout and 6 BrownTail; Flail for 3 Black Bass, 3 Blue Gill and 6 Piranha” — only [gf:9833 §Type Fish Points, Billy_Lee v4.30]
-- g060 · rt · “they cannot be spent on dragon upgrades” — only [gf:9928 §D. Mini-Game Madness, Raiu v1.5]
+- M144 · how · “blue is learnable, red is not, black is already known” — only [gf:9833 §3. Basics, Billy_Lee v4.30] — **open:** the wiki's skill list does not mention the colours. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
 ## Clair Obscur: Expedition 33
 
@@ -88,15 +84,12 @@ Digest: [`jade-cocoon`](research/jade-cocoon.md)
 
 Digest: [`legend-of-legaia`](research/legend-of-legaia.md)
 
-- M145 · how · “each with its own uses against a given enemy” — only [wiki:legaia.fandom.com/Tactical Arts System]
-- M146 · how · “The Ra-Seru itself visibly grows every time you revive a Genesis Tree, and its element decides which Hyper Arts its partner can learn.” — only [wiki:legaia.fandom.com/Seru] [wiki:legaia.fandom.com/Ra-Seru]
-- M146 · how · “killing the Seru with too much damage or launching it makes absorption less likely” — only [gf:4736 §5) Miracle Arts, Dan_GC v0.8]
-- M146 · how · “up to level nine” — only [gf:4736 §5) Miracle Arts, Dan_GC v0.8]
-- M147 · how · “a withered tree left in the Mist too long dies for good” — only [wiki:legaia.fandom.com/Genesis Tree]
-- M147 · how · “turns Seru-monsters back into people — unharmed, and not a day older — keeps Seru at bay, and makes the Ra-Seru that slept in the tree grow” — only [wiki:legaia.fandom.com/Genesis Tree] [wiki:legaia.fandom.com/Seru]
-- g062 · rt · “the same accessory is later sold at Vidna's fishing exchange for 50,000 points” — see line 173 of the digest
-- g063 · r · “winning the contest also pays 10,000G and a Swimsuit” — only [gf:53721 §Total: 181/260 69.61%, meth962 v1.11]
-- g063 · rt · “10,000G and a Swimsuit for Noa” — only [gf:53721 §Total: 181/260 69.61%, meth962 v1.11]
+- M145 · how · “each with its own uses against a given enemy” — only [wiki:legaia.fandom.com/Tactical Arts System] — **open:** only the Legaia Wiki says it among the pages read on 2026-12-24. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M146 · how · “The Ra-Seru itself visibly grows every time you revive a Genesis Tree, and its element decides which Hyper Arts its partner can learn.” — only [wiki:legaia.fandom.com/Seru] [wiki:legaia.fandom.com/Ra-Seru] — **open:** only the Legaia Wiki says it among the pages read on 2026-12-24. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M146 · how · “killing the Seru with too much damage or launching it makes absorption less likely” — only [gf:4736 §5) Miracle Arts, Dan_GC v0.8] — **open:** a web search found the same advice on a page that would not load. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M147 · how · “a withered tree left in the Mist too long dies for good” — only [wiki:legaia.fandom.com/Genesis Tree] — **open:** only the Legaia Wiki says it among the pages read on 2026-12-24. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M147 · how · “turns Seru-monsters back into people — unharmed, and not a day older — keeps Seru at bay, and makes the Ra-Seru that slept in the tree grow” — only [wiki:legaia.fandom.com/Genesis Tree] [wiki:legaia.fandom.com/Seru] — **open:** only the Legaia Wiki says it among the pages read on 2026-12-24. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- g062 · rt · “the same accessory is later sold at Vidna's fishing exchange for 50,000 points” — see line 173 of the digest — **open:** the RPGClassics shrine confirms the Icon can be missed, not the 50,000-point sale. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
 
 ## Ni no Kuni: Wrath of the White Witch
 
@@ -116,12 +109,8 @@ Digest: [`paper-mario-ttyd`](research/paper-mario-ttyd.md)
 
 Digest: [`parasite-eve`](research/parasite-eve.md)
 
-- M115 · notes · “Super Tools are effectively limited to two to four a round” — only [gf:50263 §Where do I get super tools, PrinceThrakhath v1.1]
-- M116 · how · “the 77-floor randomized Chrysler Building” — see line 145 of the digest
-- M116 · notes · “floors 1-9 of each section re-roll from 107 layouts EVERY time you enter, so mapping is pointless, but armory CONTENTS roll once per round, so a missed cache is still there when the corridor around it has changed - the layout is disposable and the loot is not. And the building is the only part of the game that does not reset between rounds: bosses stay dead and their floors stay looted, so the tower is the one place where progress is cumulative across playthroughs.” — only [gf:50263 §Chrysler Building mechanics, PrinceThrakhath v1.1]
-- M279 · how · “Every monster carries a fixed Bonus Point value and a separate BP-damage value. What you bank when you level is the creature's BP minus its BP-damage figure times the number of times it wounded you, so the same enemy pays a clean fighter more than a mauled one. Neither the number of battles nor the speed of them changes anything.” — see line 145 of the digest
-- M279 · notes · “and grinding is explicitly worthless because battle count never enters the formula” — only [gf:50263 §How are my bonus points determined, PrinceThrakhath v1.1]
-- M280 · how · “where super tools are otherwise limited to two to four a round” — only [gf:50263 §Where do I get super tools, PrinceThrakhath v1.1]
+- M279 · how · “Every monster carries a fixed Bonus Point value and a separate BP-damage value. What you bank when you level is the creature's BP minus its BP-damage figure times the number of times it wounded you, so the same enemy pays a clean fighter more than a mauled one. Neither the number of battles nor the speed of them changes anything.” — see line 145 of the digest — **open:** no page read on 2026-12-24 gives the arithmetic. GameFAQs showed a verification page on 2026-12-24, so a second guide could not be read.
+- M279 · notes · “and grinding is explicitly worthless because battle count never enters the formula” — only [gf:50263 §How are my bonus points determined, PrinceThrakhath v1.1] — **open:** as above.
 
 ## Persona 4
 

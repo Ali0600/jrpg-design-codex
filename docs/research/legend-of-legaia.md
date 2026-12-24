@@ -19,6 +19,7 @@ Dan_GC's Misc FAQ and meth962's walkthrough.
 | 4736 | Misc FAQ | Dan_GC | 0.8 | 05/23/1999 | In-Depth Guides | 58 | https://gamefaqs.gamespot.com/ps/197766-legend-of-legaia/faqs/4736 |
 | 53721 | Guide and Walkthrough | meth962 | 1.11 | 12/20/2014 | Full Game Guides | 354 | https://gamefaqs.gamespot.com/ps/197766-legend-of-legaia/faqs/53721 |
 | wiki | Tactical Arts System; Seru; Ra-Seru; Genesis Tree | — | — | — | legaia.fandom.com | — | https://legaia.fandom.com/wiki/Tactical_Arts_System |
+| web | Magic; Sol | RPGClassics shrine | — | — | shrines.rpgclassics.com | — | http://shrines.rpgclassics.com/psx/legaia/ |
 
 Coverage 37808: single page, 316,961 chars, 4,348 lines, 96 sections. Read: the Muscle Dome block and its prize list (lines
 1600–1647). Greps: the Muscle Dome, War God Icon, Gold Card and Speed Chain (10 hits), Jette, the Chicken King and the disco
@@ -98,6 +99,7 @@ pointers: [wiki:legaia.fandom.com/Seru] [wiki:legaia.fandom.com/Ra-Seru] [gf:473
 row: M146
 - A Ra-Seru bonds to its partner and strengthens their primary arm for combat [wiki:legaia.fandom.com/Seru] [wiki:legaia.fandom.com/Ra-Seru]
 - Defeating a Seru lets the Ra-Seru absorb its power for later use, and calling on that power repeatedly levels it up, making it stronger and adding effects [wiki:legaia.fandom.com/Seru]
+- An absorbed Seru gains effects at levels 3, 5, 7 and 9, and nine is the top [gf:4736 §5) Miracle Arts, Dan_GC v0.8] [web:shrines.rpgclassics.com/psx/legaia/magic.shtml]
 - Absorbing is not automatic: how the Seru is killed matters, and killing it with too much damage or launching it lowers the chance [gf:4736 §5) Miracle Arts, Dan_GC v0.8]
 - Each character has a best Art and Super Art for absorbing — Vahn's Power Punch and Maximum Blow, Noa's Tough Love and Love You, Gala's Black Rain and Heaven's Drop [gf:4736 §5) Miracle Arts, Dan_GC v0.8]
 - Seru and Ra-Seru magic level to nine at most [gf:4736 §5) Miracle Arts, Dan_GC v0.8]
@@ -140,7 +142,8 @@ row: g063
 |---|---|---|
 | The Gold Card, the cheapest thing on the Muscle Dome counter | what opens the Sol Fever Disco | [gf:37808 §Gold Card | Access the Sol Fever Disco, A_I_e_x] [gf:4736 §8. Muscle Dome stuff, Dan_GC v0.8] |
 | Dancing well for the Disco King | the Speed Chain accessory | [gf:4736 §5. Speed Chain, Dan_GC v0.8] [gf:53721 §Total: 181/260 69.61%, meth962 v1.11] |
-| Winning the contest | 10,000G and a Swimsuit for Noa | [gf:53721 §Total: 181/260 69.61%, meth962 v1.11] |
+| Winning the contest | a Swimsuit for Noa | [gf:53721 §Total: 181/260 69.61%, meth962 v1.11] [web:shrines.rpgclassics.com/psx/legaia/sol.shtml] |
+| The same win | 10,000G, by one guide | [gf:53721 §Total: 181/260 69.61%, meth962 v1.11] |
 
 ## Exploration & upgrade facts
 
@@ -171,3 +174,4 @@ row: g063
 ## Codex delta
 - 2026-09-18: M145–M147, g062 and g063, all five Legend of Legaia rows, sourced from the Legaia Wiki and three GameFAQs authors; M145, g062 and g063 corrected.
 - 2026-09-21: the PS1 expansion pass probed this game and added no row. The Legaia Wiki's War God Icon page ties the accessory to the Muscle Dome's Master Course (g062) and says nothing of Sol's fishing exchange, whose prices still rest on meth962 alone; NPCs teaching Arts is already in M145.
+- 2026-12-24: the one-source pass. The RPGClassics shrine backs level nine and Noa's Swimsuit; g063 no longer claims the 10,000G that one guide alone gives.
