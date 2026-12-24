@@ -63,6 +63,7 @@ row: M266
 - The quest is unlocked by finding a diagram, not by being given it: the guide says the diagrams are not pointed out and you must explore and find one to unlock the quest and its tracking [gf:71896 §Scavenger Hunt: Viper School Gear, sokkus v0.90]
 - The wiki says the same in its own words: collecting the first weapon schematic starts a new Scavenger Hunt secondary quest [wiki:witcher.fandom.com/Viper School Gear]
 - Viper diagrams: Diagram: Serpentine Silver Sword inside the White Orchard Cemetery church (AARD the door, kill a level 7 Wraith, loot the bodies with Witcher Sense); Diagram: Serpentine Steel Sword in the ruins on the hill west of the Ransacked Village fast-travel point, approached from the southwest up a leaning brickwork wall [gf:71896 §Scavenger Hunt: Viper School Gear, sokkus v0.90]
+- The wiki has the same two places: a chapel in the White Orchard cemetery guarded by a Wraith, and an old watchtower near the Ransacked Village reached by climbing a pile of fallen bricks [wiki:witcher.fandom.com/Scavenger Hunt: Viper School Gear]
 - In the base game the Viper set is only the two swords; its full armour arrives with Hearts of Stone and has no quest attached at all [wiki:witcher.fandom.com/Viper School Gear]
 
 ### Witcher gear: one found diagram, then five upgrade tiers of the same six pieces
@@ -134,6 +135,8 @@ Unverified below. Nothing else in this game's guide list carries a payout table.
 Nothing read this pass — the guide's shop and merchant material sits in the 17 unread pages.
 
 ## Unverified or contradicted
+- **The Viper hunt's details.** One guide makes the Wraith level 7 and the way up a leaning brickwork ramp; the wiki gives the hunt level 6 and calls the way up a pile of bricks [gf:71896 §Scavenger Hunt: Viper School Gear, sokkus v0.90] [wiki:witcher.fandom.com/Scavenger Hunt: Viper School Gear]
+- **Which tiers carry the set bonus.** The Witcher Wiki lists the three- and six-piece bonuses for the Griffin set without limiting them, and Witcher Workshop shows them on every tier; a player's guide found them only on Grandmaster gear [wiki:witcher.fandom.com/Griffin School Gear] [web:witcherworkshop.com/items/sets/griffin/] [web:witcher3guide.wordpress.com/2021/01/25/griffin-school-witcher-gear/]
 - The guide's contents list exactly one Scavenger Hunt (Viper), while the wiki documents several school sets including Griffin and Manticore with their own hunts — the guide is version 0.90 and its walkthrough is incomplete, so treat 1 as that guide's coverage and not the game's total [gf:71896 §Table of Contents, sokkus v0.90] [wiki:witcher.fandom.com/Griffin School Gear]
 - **2026-09-17, Gwent's starting deck and every shop's stock.** M132 called the starting deck deliberately weak and said checking every shop's card stock becomes second nature. Neither the wiki nor Game8 says so, and both are cut from the row [wiki:witcher.fandom.com/Gwent] [web:game8.co/games/Witcher3/archives/275443]
 - Gwent's rewards for beating each opponent were not harvested; the 5 "Gwent:" quests in the contents are player-hunt quests, and no card-by-card payout table was read. A minigame row with an `rt` table needs a dedicated pass [gf:71896 §Table of Contents, sokkus v0.90]
@@ -154,3 +157,4 @@ Nothing read this pass — the guide's shop and merchant material sits in the 17
 - (ids after the splice)
 - 2026-09-15: the Triage record added. `pick()` returns nothing because every Full Game Guide is HTML, so the owner's rule reads no walkthrough here, and no row was edited.
 - 2026-09-17: M132 (Gwent, from the original PS1-era batch) sourced from the Witcher Wiki and Game8, since no GameFAQs guide covers its cards; the claims of a deliberately weak starting deck and of checking every shop were cut.
+- 2026-12-24: the one-source pass. M267's bonuses at three and six pieces have two more sources. M266's level 7 and its leaning wall are due a rewording from the next day's changelog entry.

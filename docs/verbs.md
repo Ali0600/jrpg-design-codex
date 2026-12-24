@@ -405,7 +405,7 @@ category and for every row the digest tagged.
 - none · a dish is learned by tasting it where it is served, and no verb names eating as the way a reward is found
 
 ### M285 — Hidden jobs that exist only between two story beats
-- Latent geometry · how · `a faint blue trail on the road that gives away a hidden cliffside path`
+- Latent geometry · how · `a hidden way along a sea cliff that ends at a torn map`
 
 ### M286 — A collection book that pays for every row, every page, and a last page you can only trade for
 - none · collectables picked up across an area fill a checklist, a shape no verb names; the last page's trades are the subject of M288

@@ -1,6 +1,6 @@
 # Claims that rest on one recorded source
 
-A full audit on 2026-12-24 compared every row with its game's digest. These 100 statements in 28 games are in a live
+A full audit on 2026-12-24 compared every row with its game's digest. These 89 statements in 27 games are in a live
 row while the digest records a single source for them. The rule is two (`docs/research/README.md`), so each one needs settling.
 None is known to be wrong. A second source may already say it without the digest having recorded that, so read it before cutting.
 
@@ -45,13 +45,7 @@ Digest: [`dragon-quest-vii`](research/dragon-quest-vii.md)
 
 Digest: [`elden-ring`](research/elden-ring.md)
 
-- M029 · how · “Caelid Catacombs' Cemetery Shade pays the Kindred of Rot Ashes” — only [web:game8.co/games/Elden-Ring/archives/370639]
-- M029 · how · “No landmark shows on the map until it has been discovered.” — only [wiki:eldenring.fandom.com/Landmarks]
-- M030 · how · “Fully upgraded to +12, the Flask of Crimson Tears restores 810 HP against 250 at +0.” — only [wiki:eldenring.fandom.com/Flask of Crimson Tears]
-- M030 · how · “Sacred Tears, kept in churches, raise their potency” — only [wiki:eldenring.fandom.com/Sacred Tear]
-- M030 · how · “found at the base of glowing saplings” — only [wiki:eldenring.fandom.com/Golden Seed] [wiki:eldenring.fandom.com/Sacred Tear]
-- M031 · how · “The online message system lets players hint locations to each other.” — only [wiki:eldenring.fandom.com/Messages]
-- M031 · how · “sometimes one behind another: a hit or a roll dispels most, and one takes about 50 hits” — only [web:game8.co/games/Elden-Ring/archives/369065]
+- M029 · how · “No landmark shows on the map until it has been discovered.” — only [wiki:eldenring.fandom.com/Landmarks] — **open:** Fextralife's map pages, read 2026-12-24, do not say how a landmark appears. The row was already edited that day, so any cut waits for the next day's entry.
 
 ## Final Fantasy Tactics
 
@@ -205,8 +199,7 @@ Digest: [`the-legend-of-zelda-tears-of-the-kingdom`](research/the-legend-of-zeld
 
 Digest: [`witcher-3`](research/witcher-3.md)
 
-- M266 · how · “guarded by a level 7 Wraith, and in a ruined tower reached by a leaning wall used as a ramp” — only [gf:71896 §Scavenger Hunt: Viper School Gear, sokkus v0.90]
-- M267 · how · “Set bonuses pay at three pieces and again at six” — only [wiki:witcher.fandom.com/Griffin School Gear]
+- M266 · how · “guarded by a level 7 Wraith, and in a ruined tower reached by a leaning wall used as a ramp” — only [gf:71896 §Scavenger Hunt: Viper School Gear, sokkus v0.90] — **open:** the two sources agree on the places but not on these details. The row was already edited on 2026-12-24, so from 2026-12-25 change it to "guarded by a Wraith, and in a ruined tower reached by climbing its fallen brickwork".
 
 ## Threads of Fate
 
@@ -221,15 +214,6 @@ Digest: [`threads-of-fate`](research/threads-of-fate.md)
 - g090 · p · “after every win his Strength and Defense rise by 4 and his HP by 40” — only [gf:38095 §Rod, SIMSteven v1.0]
 - g090 · r · “then Gold / Silver / Bronze at 10 / 15 / 20 wins on his final weapon” — only [gf:38095 §Rod, SIMSteven v1.0]
 - g091 · r · “Gold Coin with more than 75% of the timer left, Silver at 50–75%, Bronze at 25–50%” — see line 214 of the digest
-
-## Trails in the Sky
-
-Digest: [`trails-in-the-sky`](research/trails-in-the-sky.md)
-
-- M284 · how · “Pot O' Meat, from a border gate's mess hall, restores 5,000 HP and revives the whole party” — only [gf:62079 §Recipes, Berserker_Blade v1.10]
-- M285 · how · “a notebook in a chest under a vacuum cleaner in a bandit hideout, a faint blue trail on the road that gives away a hidden cliffside path” — only [gf:62079 §Sky Bandit's hideout, Berserker_Blade v1.10] [gf:62079 §Secret of the Old Map, Berserker_Blade v1.10]
-- M285 · how · “eleven across the game” — see line 77 of the digest
-- M285 · how · “new ones appear just before the main job is reported and expire after a named story step. Each is graded in Bracer Points by how it was done, with bonus points for the right dialogue choice or an unseen approach and points lost for being spotted.” — only [gf:62079 §Sidequests, Berserker_Blade v1.10]
 
 ## Wild ARMs
 
