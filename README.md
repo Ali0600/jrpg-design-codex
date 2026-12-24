@@ -40,7 +40,10 @@ reads as verified.
   item into one of six systems of the game you are designing. Each system has its own
   design notes, and you mark which of the five design pillars each item serves. The board
   counts every pillar's support and how much you have not judged yet, and names the
-  directors, designers, writers and composers who recur across the games you picked
+  directors, designers, writers and composers who recur across the games you picked.
+  **Export design brief** downloads the board as a Markdown brief: a section per system with
+  your notes and its mechanics, then the unsorted ones, your saved minigame ideas and the
+  support behind each pillar
 - **Discovery verbs** — a 15-verb taxonomy of *how* a reward is found (guarded, traded,
   tool-gated, a second layer…). It lets you ask "who else solved this shape?" Every tag
   quotes the line of the card that earns it, and the quotes live in
@@ -107,6 +110,10 @@ The codex is not only an input. Its research was distilled into an original game
   party-wide once mastered
 - **[`GAME_PROMPT.md`](GAME_PROMPT.md)** — the earlier Waystone brief, kept for reference
 
+**Export design brief** on the My Game tab writes the next one's raw material from your own
+shortlist. The file holds your private notes, so git ignores `jrpg-design-brief*.md`; rename it
+to commit it.
+
 ## Repository layout
 
 ```
@@ -168,7 +175,7 @@ still match the data.
 
 `--selftest` then injects 129 sabotages into the data in memory — a duplicated ID, an
 out-of-range score, a broken reference — and requires every one to fire. CI also runs a
-268-case offline suite. A validator that has only
+274-case offline suite. A validator that has only
 ever passed cannot tell you the data is sound. It can only tell you it ran.
 
 Research a game through the MediaWiki API. Fandom answers bots with a 403 over HTML, but
