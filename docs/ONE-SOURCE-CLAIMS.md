@@ -1,6 +1,6 @@
 # Claims that rest on one recorded source
 
-A full audit on 2026-12-24 compared every row with its game's digest. These 129 statements in 28 games are in a live
+A full audit on 2026-12-24 compared every row with its game's digest. These 114 statements in 28 games are in a live
 row while the digest records a single source for them. The rule is two (`docs/research/README.md`), so each one needs settling.
 None is known to be wrong. A second source may already say it without the digest having recorded that, so read it before cutting.
 
@@ -70,22 +70,7 @@ Digest: [`final-fantasy-tactics`](research/final-fantasy-tactics.md)
 
 Digest: [`final-fantasy-vii-rebirth`](research/final-fantasy-vii-rebirth.md)
 
-- M002 · how · “still unspent — 25 SP for level 2, 335 for level 8 — so a weapon” — only [gf:81141 §Weapon Level, Uta v0.8.6]
-- M004 · how · “Folios are unlocked at Maghnata Books shops and vending machines out in the world.” — only [wiki:finalfantasy.fandom.com/Folio]
-- M006 · how · “the Moogle Emporium (6 Moogle Medals) and the Gold Saucer's GP exchange (100 GP)” — only [gf:81141 §Folios & Manuscripts, Uta v0.8.6]
-- M008 · how · “Most abilities cost one charge, some two, and a charge is lost if the character is interrupted mid-cast.” — only [wiki:finalfantasy.fandom.com/Final Fantasy VII Rebirth battle system]
-- M009 · how · “takes increased damage, starting at 160%” — only [wiki:finalfantasy.fandom.com/Stagger (VII Rebirth)]
-- M010 · how · “fills a character's synergy gauge, five segments under their name; a full gauge buys a cinematic Synergy Ability from the command menu, each carrying a bonus such as a temporary third ATB charge or unlimited MP” — only [web:game8.co/...Skill-Trees-Synergy-Abilities]
-- M015 · how · “Each fight carries three optional objectives, and meeting them is how the fight pays out in full” — only [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/World-Intel]
-- M017 · how · “clearing all three grows the summon's materia to ★4 on its own, with new abilities” — only [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/World-Intel]
-- M019 · how · “Collecting the protorelics of all six regions opens one more Phenomenon Intel, to Gilgamesh Island and its secret boss, which also asks for every summon materia first.” — only [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/Bosses-Gilgamesh]
-- M022 · how · “but they're locked to the region they were earned in: points from the Grasslands never carry to Junon” — only [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/World-Intel]
-- M025 · how · “manuscripts among them at 100 GP” — only [gf:81141 §Barret's Folio, Uta v0.8.6] [gf:81141 §Yuffie's Folio, Uta v0.8.6]
-- M032 · how · “an innate race skill, such as Piko's Speed Burst. Most gear is bought with Golden Plumes at tack shops (2 plumes a piece for the Shinra Avian set)” — only [gf:81141 §Shinra Avian Gear, Uta v0.8.6] [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/Minigames-Chocobo-Racing]
-- M033 · how · “Each level of the materia also raises a stat, starting with +5% max HP.” — only [gf:81141 §Command Materia, Uta v0.8.6]
-- M033 · how · “a count of enemies Assessed in a region (10 in Junon, 25 in Corel)” — only [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/Materia-Enemy-Skill]
-- M034 · how · “fifteen more fights, all on Hard mode” — only [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/Combat-Simulator]
-- M036 · how · “All 88 open a special chest holding the One-Winged Angel piano sheet, and donating everything earns the 7-Star Hotel trophy.” — only [gf:81141 §Johnny's Treasure Trove, Uta v0.8.6] [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/Johnnys-Treasure-Trove]
+- M032 · how · “an innate race skill, such as Piko's Speed Burst. Most gear is bought with Golden Plumes at tack shops (2 plumes a piece for the Shinra Avian set)” — only [gf:81141 §Shinra Avian Gear, Uta v0.8.6] [web:game8.co/games/Final-Fantasy-VII-Rebirth/archives/Minigames-Chocobo-Racing] — **open:** the wiki confirms Golden Plumes, not Piko's Speed Burst or the 2-plume price. The row was already edited on 2026-12-24, so any cut waits for the next day's entry.
 
 ## Final Fantasy VIII
 
